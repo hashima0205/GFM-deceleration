@@ -6,9 +6,9 @@ function solvepart(y,s,a,b;strict=false,step=.02)
        saveat=ts,save_everystep=false,dense=false,maxiters=p["maxiters"])
 end
 
-function run_case(row;strict=false,horizon=nothing,save=true,output=joinpath(ROOT,"studies/time_domain/outputs"))
+function compute_case(row;strict=false,horizon=nothing,save=true,output=joinpath(ROOT,"studies/time_domain/data"))
  c=load_config(joinpath(ROOT,"src/parameters.toml"),row)
- tag=row["case"]*(strict ? "_strict" : "");dir=joinpath(output,tag)
+ tag=row["case"];dir=joinpath(output,tag)
  h=horizon===nothing ? parse(Float64,row["horizon"]) : horizon
  prepare_output(dir,row;kind="case",options=Dict("strict"=>strict,"horizon"=>h))
  p=STUDY["solver"]
@@ -64,4 +64,27 @@ function run_case(row;strict=false,horizon=nothing,save=true,output=joinpath(ROO
  println("CASE_DONE ",tag," ",join([m[2] for m in machines],',')," remote_turns=",sum(m[3] for m in machines[2:4])/3," wall_s=",time()-tick);flush(stdout)
  finish_output(dir)
  (;row,c,dir,parts,target,machines)
+end
+
+# Replace a case only after its complete numerical run succeeds.
+function run_case(row;strict=false,horizon=nothing,save=true,output=joinpath(ROOT,"studies/time_domain/data"))
+    mkpath(output)
+    staging=mktempdir(output;prefix=".run-$(row["case"])-")
+    destination=joinpath(output,row["case"]);previous=joinpath(staging,"previous")
+    try
+        result=compute_case(row;strict,horizon,save,output=staging)
+        recordpath=joinpath(result.dir,"run_record.toml");record=TOML.parsefile(recordpath)
+        record["files"]=Dict(relpath(joinpath(destination,basename(k)),ROOT)=>v for (k,v) in record["files"])
+        open(recordpath,"w") do io;TOML.print(io,record);end
+        ispath(destination) && mv(destination,previous)
+        try
+            mv(result.dir,destination)
+        catch
+            ispath(previous) && mv(previous,destination)
+            rethrow()
+        end
+        merge(result,(dir=destination,))
+    finally
+        rm(staging;recursive=true,force=true)
+    end
 end

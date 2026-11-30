@@ -15,7 +15,7 @@ The fault is represented at the Bus 4 end of L7. The reference A/B/C runs apply 
 | [Time domain](studies/time_domain/) | A/B/C time responses and Case C power-flow comparison | [Study guide](studies/time_domain/README.md) |
 | [Basin](studies/basin/) | VSM Case C: initial-state section and fault-duration comparison | [Study guide and data status](studies/basin/README.md) |
 
-`studies/` contains these two studies. Each keeps its own settings, scripts, reference data, figures, and ignored `outputs/`. Shared equations, physical parameters, solver settings, and classification rules are in [src](src/). Model documentation and the system drawing are in [docs](docs/).
+`studies/` contains these two studies. Each keeps its own scripts, numerical results in `data/`, and plots in `figures/`. Shared equations, physical parameters, solver settings, and classification rules are in [src](src/). Model documentation and the system drawing are in [docs](docs/).
 
 The paper's 376-point Basin figure is included, but its point/trajectory CSV archive has not yet been supplied to this repository. Replotting that figure requires importing the archive described in the Basin guide. The old 43-point section is not used as a replacement.
 
@@ -52,4 +52,4 @@ OPENBLAS_NUM_THREADS=1 julia +1.12.5 --project=. studies/time_domain/run.jl
 OPENBLAS_NUM_THREADS=1 julia +1.12.5 --project=. src/check.jl
 ```
 
-New files go into the corresponding study's `outputs/`; reference data/figures are protected. Use `--output` to select a new run directory when results already exist. The [paper map](docs/paper-map.md) lists all figure commands and the Basin data dependency. [Model and assumptions](docs/model.md) · [Third-party components](docs/third-party.md).
+For time-domain studies, `run.jl` saves numerical results to `data/<case>/`; `plot.py` and `power_flow.py` read them and write PDFs/PNGs to `figures/`. A successful run replaces the selected case's data, and plotting replaces its figures. Use `--data DIR` and the plotting option `--figures DIR` for separate experiments. See the study guides for details. The [paper map](docs/paper-map.md) lists all figure commands and the Basin data dependency. [Model and assumptions](docs/model.md) · [Third-party components](docs/third-party.md).

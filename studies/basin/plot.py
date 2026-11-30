@@ -73,7 +73,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("recover", nargs="?", default=HERE/"data/recovery.csv")
     parser.add_argument("rotate", nargs="?", default=HERE/"data/negative_rotation.csv")
-    parser.add_argument("output", nargs="?", type=Path, default=HERE/"outputs/vsm_basin_fault_duration", help="Output path without a file extension")
+    parser.add_argument("output", nargs="?", type=Path, default=HERE/"figures/vsm_basin_fault_duration", help="Output path without a file extension")
     parser.add_argument("--states", type=Path, default=HERE/"data/points.csv", help="Case C initial-state classification CSV")
     args = parser.parse_args()
     for path in [args.states,args.recover,args.rotate]:
@@ -139,8 +139,8 @@ def main():
     fig.text(.53,.009,"Curves are projections of full-state trajectories. Coordinates are means over buses 2, 3 and 7.",
              ha="center",fontsize=7.8)
     destination=args.output.resolve()
-    for protected in [HERE/'data',HERE/'figures']:
-        if destination.is_relative_to(protected.resolve()):raise ValueError('Choose an output outside reference data/figures')
+    for protected in [HERE/'data']:
+        if destination.is_relative_to(protected.resolve()):raise ValueError('Figure output cannot replace numerical data')
     args.output.parent.mkdir(parents=True, exist_ok=True)
     for suffix in (".png",".pdf"):
         fig.savefig(str(args.output)+suffix,dpi=350,bbox_inches="tight",pad_inches=.09)

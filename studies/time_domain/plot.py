@@ -25,8 +25,8 @@ def control_title(row):
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--results',type=Path,default=Path(__file__).parent/'data')
-    p.add_argument('--output',type=Path,default=Path(__file__).parent/'outputs')
+    p.add_argument('--data',type=Path,default=Path(__file__).parent/'data')
+    p.add_argument('--figures',type=Path,default=Path(__file__).parent/'figures')
     a=p.parse_args()
     with (Path(__file__).parent/'cases.csv').open() as f:
         cases=[row['case'] for row in csv.DictReader(f)]
@@ -34,8 +34,8 @@ def main():
     fig,axes=plt.subplots(1,len(cases),figsize=(7.2,2.6),sharex=True,sharey=True,squeeze=False)
     axes=axes[0]
     for ax,case in zip(axes,cases):
-        folder=verify(a.results/case)
-        row,config=case_info(case)
+        folder=verify(a.data/case)
+        row,config=case_info(case,a.data)
         title=control_title(row)
         buses=[int(m['bus']) for m in config['machines']]
         if len(buses)!=len(MACHINE_COLORS) or len(buses)!=len(MACHINE_STYLES):
@@ -52,5 +52,5 @@ def main():
     axes[0].set_ylabel(r'$\delta_i(t)-\delta_i^{\mathrm{pre}}$ [rad]')
     fig.legend(*axes[0].get_legend_handles_labels(),loc='upper center',ncol=4,bbox_to_anchor=(.5,1.06),frameon=False)
     fig.subplots_adjust(wspace=.12,bottom=.22,top=.82)
-    save_figure(fig,a.output/'time_response_ABC')
+    save_figure(fig,a.figures/'time_response_ABC')
 if __name__=='__main__':main()

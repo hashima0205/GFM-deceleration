@@ -1,2 +1,0 @@
-snapshot,case,time_absolute_s,t_post_s,stage,is_equilibrium,control_conditions,H_s,D1,D2,load_G_pu,capacitor_B_pu,fault_G_pu
-common_pre_equilibrium,common,0.0,-1.15,pre,1,Common equilibrium of A/B/C,,0,,2.268230115233306,1.0,0

@@ -3,4 +3,4 @@
 - [time_domain](time_domain/): the three A/B/C simulations, their time responses, and Case C power flows.
 - [basin](basin/): the VSM initial-state section and fault-duration comparison.
 
-Run commands from the repository root. Inputs and results are kept with the study they serve. Generated files go into each study's ignored `outputs/`. Shared physical/model settings are in [src](../src/); exploratory runs are not part of this publication tree.
+Run commands from the repository root. Inputs and results are kept with the study they serve. Numerical results go into each study's `data/`; plotting writes to `figures/`. Shared physical/model settings are in [src](../src/); exploratory runs are not part of this publication tree.

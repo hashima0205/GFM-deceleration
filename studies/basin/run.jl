@@ -53,14 +53,14 @@ function section_points(row,points,settings,dir,horizon,limit)
 end
 function main()
     settings=TOML.parsefile(joinpath(@__DIR__,"settings.toml"));selection=[settings["case"]]
-    mode="all";points=joinpath(@__DIR__,"data/points.csv");output=joinpath(@__DIR__,"outputs");horizon=settings["horizon_s"];limit=nothing;i=1
+    mode="all";points=joinpath(@__DIR__,"data/points.csv");output=joinpath(@__DIR__,"data");horizon=settings["horizon_s"];limit=nothing;i=1
     while i<=length(ARGS)
         a=ARGS[i];i+=1;i<=length(ARGS) || error("Missing value for $a")
         v=ARGS[i]
         if a=="--case";selection=split(v,',')
         elseif a=="--mode";mode=v
         elseif a=="--points";points=abspath(v)
-        elseif a=="--output";output=abspath(v)
+        elseif a=="--data";output=abspath(v)
         elseif a=="--horizon";horizon=parse(Float64,v)
         elseif a=="--limit";limit=parse(Int,v)
         else;error("Unknown argument $a")

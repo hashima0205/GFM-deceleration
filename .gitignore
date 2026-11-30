@@ -1,7 +1,8 @@
 .work/
-**/outputs/
 __pycache__/
 *.pyc
 .julia/
 .venv/
 .cache/
+studies/time_domain/data/.run-*/
+studies/time_domain/data/*/states.csv.gz

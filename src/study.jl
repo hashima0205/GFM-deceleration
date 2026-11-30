@@ -33,6 +33,14 @@ function assert_hashes(hashes,label)
     end
 end
 function verify_reference(folder)
+    path=joinpath(folder,"run_record.toml")
+    if isfile(path)
+        record=TOML.parsefile(path)
+        assert_hashes(record["code"],"run code")
+        assert_hashes(record["inputs"],"run inputs")
+        assert_hashes(record["files"],"saved data")
+        return
+    end
     manifest=TOML.parsefile(joinpath(ROOT,"studies/time_domain/data/manifest.toml"))
     # Reference data identify the preserved publication runs; new runs record current code separately.
     prefix=relpath(folder,ROOT)*"/"
@@ -43,7 +51,7 @@ function verify_reference(folder)
 end
 function prepare_output(dir,row;kind,section=nothing,resume=false,options=Dict())
     destination=abspath(dir)
-    for study in ["time_domain","basin"], protected in ["data","figures"]
+    for study in ["time_domain","basin"], protected in ["figures"]
         p=joinpath(ROOT,"studies",study,protected)
         (destination==p || startswith(destination,p*"/")) && error("Reference directory is read-only: $p")
     end
@@ -54,7 +62,7 @@ function prepare_output(dir,row;kind,section=nothing,resume=false,options=Dict()
     section===nothing || (record["section_text"]=read(joinpath(ROOT,section),String))
     path=joinpath(dir,"run_record.toml")
     if isdir(dir) && !isempty(readdir(dir))
-        resume && isfile(path) || error("Output exists: $dir. Choose a new --output directory.")
+        resume && isfile(path) || error("Output exists: $dir. Choose a new --data directory.")
         previous=TOML.parsefile(path)
         all(get(previous,k,nothing)==v for (k,v) in record) || error("Input/code/options mismatch in $dir")
     else

@@ -1,6 +1,8 @@
 "source_commit" = "0d316b3a664fe7f0baf3c9a385a50ee20a4a49b8"
 "layout_baseline" = "82574a32e6e738a5dc28f16e6c62e881476e0b37"
-"description" = "Preserved A/B/C publication observations and two audited Case C flow snapshots. No reference waveform was recalculated during study cleanup. Current model bindings are validated by same-state baseline comparisons and compact equation/classification checks."
+"description" = "Preserved A/B/C publication observations. Flow snapshots are derived directly from these observations; there is no separate static snapshot dataset. Each recomputed case carries its own run_record.toml, which takes precedence over this original archive manifest."
+"config_text" = "G = 2.268230115233306\nB = 1.0\nfault_G = 20.0\nfault_on = 1.0\nclearing = 1.15\nlines = [[0.1209434790198695, 0.4513672085462936], [0.05140712362360391, 0.1918539972342641], [0.259303579454355, 0.9677341331081263], [0.11711269009163834, 0.4370705096330626], [0.13550735345681714, 0.5057203279000357], [0.1209434790198695, 0.4513672085462936], [0.1437883583902893, 0.5366254590494824], [0.11927144935600034, 0.44512710888897156], [0.04050376292684206, 0.15116210114069928], [0.1531473639659886, 0.5715537433663126], [0.02888605414090633, 0.1078042216840478]]\n\n[[machines]]\n\"bus\" = 1.0\n\"droop₊Kq\" = 0.05\n\"droop₊Pset\" = 0.5\n\"droop₊Qset\" = 0.16370094127236381\n\"droop₊Vset\" = 1.0\n\"droop₊τ_q\" = 0.02\n\"droop₊ω0\" = 376.99111843077515\n\"vsrc₊C\" = 0.1086\n\"vsrc₊CC1_F\" = 1.0\n\"vsrc₊CC1_Fcoupl\" = 1.0\n\"vsrc₊CC1_KI\" = 0.0018\n\"vsrc₊CC1_KP\" = 0.9817\n\"vsrc₊I_max\" = 1.2\n\"vsrc₊Lf\" = 0.0196\n\"vsrc₊Lg\" = 0.0209\n\"vsrc₊R_virt\" = 0.0\n\"vsrc₊Rf\" = 0.0139\n\"vsrc₊Rg\" = 0.01\n\"vsrc₊VC_F\" = 1.0\n\"vsrc₊VC_Fcoupl\" = 1.0\n\"vsrc₊VC_KI\" = 0.0273\n\"vsrc₊VC_KP\" = 1.4476\n\"vsrc₊X_virt\" = 0.0\n\"vsrc₊filter₊connected\" = 1.0\n\"vsrc₊ω0\" = 376.99111843077515\n\n[[machines]]\n\"bus\" = 2.0\n\"droop₊Kq\" = 0.05\n\"droop₊Pset\" = 0.4\n\"droop₊Qset\" = 0.197690040391902\n\"droop₊Vset\" = 1.0\n\"droop₊τ_q\" = 0.02\n\"droop₊ω0\" = 376.99111843077515\n\"vsrc₊C\" = 0.1086\n\"vsrc₊CC1_F\" = 1.0\n\"vsrc₊CC1_Fcoupl\" = 1.0\n\"vsrc₊CC1_KI\" = 0.0018\n\"vsrc₊CC1_KP\" = 0.9817\n\"vsrc₊I_max\" = 1.2\n\"vsrc₊Lf\" = 0.0196\n\"vsrc₊Lg\" = 0.0209\n\"vsrc₊R_virt\" = 0.0\n\"vsrc₊Rf\" = 0.0139\n\"vsrc₊Rg\" = 0.01\n\"vsrc₊VC_F\" = 1.0\n\"vsrc₊VC_Fcoupl\" = 1.0\n\"vsrc₊VC_KI\" = 0.0273\n\"vsrc₊VC_KP\" = 1.4476\n\"vsrc₊X_virt\" = 0.0\n\"vsrc₊filter₊connected\" = 1.0\n\"vsrc₊ω0\" = 376.99111843077515\n\n[[machines]]\n\"bus\" = 3.0\n\"droop₊Kq\" = 0.05\n\"droop₊Pset\" = 0.4\n\"droop₊Qset\" = 0.11248584940369824\n\"droop₊Vset\" = 1.0\n\"droop₊τ_q\" = 0.02\n\"droop₊ω0\" = 376.99111843077515\n\"vsrc₊C\" = 0.1086\n\"vsrc₊CC1_F\" = 1.0\n\"vsrc₊CC1_Fcoupl\" = 1.0\n\"vsrc₊CC1_KI\" = 0.0018\n\"vsrc₊CC1_KP\" = 0.9817\n\"vsrc₊I_max\" = 1.2\n\"vsrc₊Lf\" = 0.0196\n\"vsrc₊Lg\" = 0.0209\n\"vsrc₊R_virt\" = 0.0\n\"vsrc₊Rf\" = 0.0139\n\"vsrc₊Rg\" = 0.01\n\"vsrc₊VC_F\" = 1.0\n\"vsrc₊VC_Fcoupl\" = 1.0\n\"vsrc₊VC_KI\" = 0.0273\n\"vsrc₊VC_KP\" = 1.4476\n\"vsrc₊X_virt\" = 0.0\n\"vsrc₊filter₊connected\" = 1.0\n\"vsrc₊ω0\" = 376.99111843077515\n\n[[machines]]\n\"bus\" = 7.0\n\"droop₊Kq\" = 0.05\n\"droop₊Pset\" = 0.4\n\"droop₊Qset\" = 0.05232080478579085\n\"droop₊Vset\" = 1.0\n\"droop₊τ_q\" = 0.02\n\"droop₊ω0\" = 376.99111843077515\n\"vsrc₊C\" = 0.1086\n\"vsrc₊CC1_F\" = 1.0\n\"vsrc₊CC1_Fcoupl\" = 1.0\n\"vsrc₊CC1_KI\" = 0.0018\n\"vsrc₊CC1_KP\" = 0.9817\n\"vsrc₊I_max\" = 1.2\n\"vsrc₊Lf\" = 0.0196\n\"vsrc₊Lg\" = 0.0209\n\"vsrc₊R_virt\" = 0.0\n\"vsrc₊Rf\" = 0.0139\n\"vsrc₊Rg\" = 0.01\n\"vsrc₊VC_F\" = 1.0\n\"vsrc₊VC_Fcoupl\" = 1.0\n\"vsrc₊VC_KI\" = 0.0273\n\"vsrc₊VC_KP\" = 1.4476\n\"vsrc₊X_virt\" = 0.0\n\"vsrc₊filter₊connected\" = 1.0\n\"vsrc₊ω0\" = 376.99111843077515\n"
+"study_text" = "\n[\"network\"]\n\"gfm_buses\" = [1, 2, 3, 7]\n\"remote_buses\" = [2, 3, 7]\n\"slack_bus\" = 6\n\"load_bus\" = 5\n\"fault_bus\" = 4\n\"opened_lines\" = [7]\n\"branches\" = [[1, 4], [4, 6], [5, 6], [3, 5], [2, 3], [2, 5], [4, 5], [2, 8], [2, 7], [7, 8], [5, 8]]\n\"command_norm_regularizer\" = 1e-06\n\n[\"solver\"]\n\"reltol\" = 1e-09\n\"abstol\" = 1e-11\n\"dtmax_s\" = 0.005\n\"maxiters\" = 100000000\n\"strict_reltol\" = 1e-10\n\"strict_abstol\" = 1e-12\n\"strict_dtmax_s\" = 0.0025\n\"pre_save_s\" = 0.01\n\"fault_save_s\" = 0.0005\n\"post_save_s\" = 0.02\n\n[\"classification\"]\n\"tail_max_s\" = 50.0\n\"tail_divisor\" = 3.0\n\"recovery_df_Hz\" = 0.0001\n\"recovery_phase_rad\" = 0.002\n\"recovery_width_rad\" = 0.005\n\"running_min_turns\" = 2.0\n\"running_tail_start\" = 0.4\n\"running_windows\" = 3\n\"running_window_turns\" = 0.2\n\"running_rate_turns_per_s\" = 0.0001\n\n[\"cases\"]\n\"main\" = [\"A\", \"B\", \"C\"]\n\n[\"initialization\"]\n\"minimum_prefault_load_voltage_pu\" = 0.98\n\n[\"seeds\"]\n\n[\"seeds\".\"main\"]\n\"pre\" = \"src/pre_seed.csv\"\n\"post\" = \"src/post_seed.csv\"\n"
 
 ["model"]
 "src/model.jl" = "6c06eefbbf83768cc304096f6750313ca9615e56f2ed18796900d9236bfb31b0"
@@ -10,7 +12,6 @@
 "src/analysis.jl" = "d2d4c892a0fad9de65fd3a4ec8caabd4597787077974dbccbd4bd3356480e514"
 "src/parameters.toml" = "5fddd23186015d7bb2dd5d018cdf334ccd561aada804331d57152f2687dfc409"
 "src/settings.toml" = "19913de7c98b89c07e446013468c276fe8103d4c24379e9eecb56a431ecd59c9"
-"studies/time_domain/cases.csv" = "6fb6902292f951db5457785874cfd1a32fa238dd54398b7f75bf385e52cedca1"
 
 ["files"]
 "studies/time_domain/data/A/equilibria.csv" = "1f2da3c5ffcfcac18cb664a59a8c73f398d2a2ccbe0b037554208eec8beee5e8"
@@ -37,15 +38,41 @@
 "studies/time_domain/data/C/pre_root.csv" = "4d0da8109cbb48f427a8526f9f47e9670da4063ca194d40a8edda21603a67551"
 "studies/time_domain/data/C/settings.toml" = "162cbb6c52a6968ec02cbe28cc3dfa2196f58ef7aa57c009f80318b277daae13"
 "studies/time_domain/data/C/validation.csv" = "97308065b839ff895aa4580d2cb1dc867cb3e9de2d2adfd520a533bce4c78a4a"
-"studies/time_domain/data/flows/post_1s/audit.json" = "3d86eb165f894f6f9d52d628aecbefcb2d8e531a70465177874f394df4e061d3"
-"studies/time_domain/data/flows/post_1s/branches.csv" = "3ef88158f02be97c954e4092bd56f0c16a3c481ea1fc94e81e84a138ba482c54"
-"studies/time_domain/data/flows/post_1s/bus_powers.csv" = "bc7a47809f8ce894afc50e9454a01101088926ce82c2dc36d5434e8123958a04"
-"studies/time_domain/data/flows/post_1s/line_powers.csv" = "7cf2ab5da2fb01313f388908ab110d58b6b73ab2b4bdaff8c16363dcc1fb0ae8"
-"studies/time_domain/data/flows/post_1s/metadata.csv" = "8f8b6dae05c794ffab0ad88b33efa96bb524e197dae4213b4d7a79c44d417f15"
-"studies/time_domain/data/flows/post_1s/voltages.csv" = "5ebc808710aed458ca50fa1e9a3dc53a51afee8147892be9934a7acb1eda0def"
-"studies/time_domain/data/flows/pre/audit.json" = "26cd89404d6ffd1fd3799eafe8dc79fd9f69e763ed11a4adb1c953ce97671cc2"
-"studies/time_domain/data/flows/pre/branches.csv" = "22e0863a09af462f849e288bd9b07e1a5cf7b7d036fbd7848ca2b3cc368d86c5"
-"studies/time_domain/data/flows/pre/bus_powers.csv" = "99e546a12f2a64d7ab8a168a82bd5b705ce970e21819e01aeeffd6a60dbacd3e"
-"studies/time_domain/data/flows/pre/line_powers.csv" = "970021d03b90bb84394ad242f42409c8e3598f309658d4df730674ec621300c2"
-"studies/time_domain/data/flows/pre/metadata.csv" = "15b49320d397c070d4f6580bb5a7d96736ddb3119deb58b46465c8171b57fb15"
-"studies/time_domain/data/flows/pre/voltages.csv" = "b8cfcce9f050d82dc0364f3cf09617ed2c2310734a1b03e3c3465f5fbf7cf0ce"
+
+["cases"]
+
+["cases"."A"]
+"case" = "A"
+"control" = "Droop"
+"mp" = "0.05"
+"taup" = "0.02"
+"H" = ""
+"D1" = "0"
+"D2" = "0"
+"omega_d" = ""
+"horizon" = "1000"
+"config" = "parameters.toml"
+
+["cases"."B"]
+"case" = "B"
+"control" = "Droop"
+"mp" = "0.05"
+"taup" = "1.0"
+"H" = ""
+"D1" = "0"
+"D2" = "0"
+"omega_d" = ""
+"horizon" = "1000"
+"config" = "parameters.toml"
+
+["cases"."C"]
+"case" = "C"
+"control" = "VSM"
+"mp" = "0.05"
+"taup" = ""
+"H" = "2.5"
+"D1" = "0"
+"D2" = "100"
+"omega_d" = "50"
+"horizon" = "1000"
+"config" = "parameters.toml"

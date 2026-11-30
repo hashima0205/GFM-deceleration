@@ -12,7 +12,7 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from matplotlib.patches import Circle, FancyArrowPatch
 
-from postprocess import ROOT,study,verify,save_figure
+from postprocess import study
 
 # The circuit is deliberately specific to the four-GFM/eight-bus study.
 TOPOLOGY={j:tuple(p) for j,p in enumerate(study()["network"]["branches"],1)}
@@ -24,12 +24,10 @@ BUS_LABELS={1:(5,15.65,'center'),4:(11,15.65,'center'),6:(21.2,15.05,'left'),7:(
 P_COLOR='#155d9c';Q_COLOR='#16806a';INK='#111111'
 
 
-def load_snapshot(folder:Path):
-    """Return audited bus/line powers from actual complex voltages and impedances."""
-    folder=verify(folder)
-    v=pd.read_csv(folder/'voltages.csv').set_index('bus')
-    edges=pd.read_csv(folder/'branches.csv').sort_values('line').copy()
-    meta=pd.read_csv(folder/'metadata.csv').iloc[0].to_dict()
+def audit_snapshot(voltages,branches,meta):
+    """Audit and calculate bus/line powers from a reconstructed network snapshot."""
+    v=voltages.set_index('bus')
+    edges=branches.sort_values('line').copy()
     if set(v.index)!=set(range(1,9)) or len(v)!=8 or len(edges)!=11 or set(edges.line)!=set(TOPOLOGY):raise ValueError('Expected this study\'s eight buses and eleven branches')
     U={b:complex(v.loc[b,'U_r_pu'],v.loc[b,'U_i_pu']) for b in range(1,9)}
     if not all(np.isfinite([z.real,z.imag]).all() for z in U.values()):raise ValueError('Nonfinite bus voltages')

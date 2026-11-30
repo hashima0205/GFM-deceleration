@@ -8,7 +8,6 @@ This study corresponds to the paper's single VSM Case C phase-plane figure. With
 - `import_data.py`: import just the required data from the author's ZIP/extracted archive.
 - `data/`: equilibrium/saddle projections and, after import, the point/trajectory CSVs.
 - `figures/`: the supplied paper [PDF](figures/vsm_basin_fault_duration.pdf) and [PNG](figures/vsm_basin_fault_duration.png).
-- `outputs/`: new results and figures (ignored by Git).
 
 ## Current data status
 
@@ -33,12 +32,12 @@ OPENBLAS_NUM_THREADS=1 julia +1.12.5 --project=. studies/basin/run.jl --mode tra
 OPENBLAS_NUM_THREADS=1 JULIA_NUM_THREADS=8 julia +1.12.5 --project=. studies/basin/run.jl
 ```
 
-`--case A,B,C` permits additional control cases without adding study directories. Section computation requires a point CSV with `case`, `angle_rad`, and `frequency_deviation_hz` columns containing the chosen cases. Use `--points FILE` for a new sampling design, `--mode section` or `--mode trajectories` to run only one task, and `--output DIR` for another run. `--horizon` and `--limit` support short execution checks; their outputs are not publication classifications.
+`--case A,B,C` permits additional control cases without adding study directories. Section computation requires a point CSV with `case`, `angle_rad`, and `frequency_deviation_hz` columns containing the chosen cases. Use `--points FILE` for a new sampling design, `--mode section` or `--mode trajectories` to run only one task, and `--data DIR` for another run. `--horizon` and `--limit` support short execution checks; their outputs are not publication classifications.
 
-Each case writes a single section CSV, two trajectory CSVs and a summary under `outputs/<case>/`. Initial/final states are retained in the section table. The plot entry is the paper's Case C renderer. To redraw newly computed paths with the imported background:
+Each case writes a single section CSV, two trajectory CSVs and a summary under `data/<case>/`. Existing case directories are preserved; use `--data DIR` for another run. Initial/final states are retained in the section table. The plot entry is the paper's Case C renderer. To redraw newly computed paths with the imported background:
 
 ```bash
-python studies/basin/plot.py studies/basin/outputs/C/C_duration_0.5.csv studies/basin/outputs/C/C_duration_0.15.csv studies/basin/outputs/recomputed --states studies/basin/data/points.csv
+python studies/basin/plot.py studies/basin/data/C/C_duration_0.5.csv studies/basin/data/C/C_duration_0.15.csv studies/basin/figures/vsm_basin_fault_duration --states studies/basin/data/points.csv
 ```
 
 ## Section definition and interpretation
