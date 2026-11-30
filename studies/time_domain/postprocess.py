@@ -1,7 +1,7 @@
 """Read saved calculation data with its recorded settings, and write figures."""
 from pathlib import Path
 import hashlib,tomllib
-ROOT=Path(__file__).resolve().parents[1]
+ROOT=Path(__file__).resolve().parents[2]
 REFERENCE=ROOT/'studies/time_domain/data'
 _verified=set()
 def sha(path):return hashlib.sha256(Path(path).read_bytes()).hexdigest()

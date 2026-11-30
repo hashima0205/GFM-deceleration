@@ -1,12 +1,10 @@
 """Redraw the paper's A/B/C time responses from saved observations."""
 from pathlib import Path
-import argparse,csv,sys
+import argparse,csv
 import pandas as pd
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
-ROOT=Path(__file__).resolve().parents[2]
-sys.path.insert(0,str(ROOT/'src'))
 from postprocess import verify,save_figure,case_info
 
 # Presentation settings: edit these here; numerical settings belong to cases.csv.

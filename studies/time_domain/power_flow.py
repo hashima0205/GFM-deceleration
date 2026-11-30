@@ -1,10 +1,8 @@
 """Draw pre-fault / post-clearing power flows directly from a time-domain run."""
 from pathlib import Path
-import argparse,sys,tomllib
+import argparse,tomllib
 import numpy as np
 import pandas as pd
-ROOT=Path(__file__).resolve().parents[2]
-sys.path.insert(0,str(ROOT/'src'))
 from network_plot import audit_snapshot,draw_single_line
 from postprocess import verify,case_info,save_figure
 
