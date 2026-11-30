@@ -1,6 +1,8 @@
 """Redraw the paper's A/B/C time responses from saved observations."""
 from pathlib import Path
 import argparse,csv,tomllib
+import numpy as np
+from matplotlib.ticker import MaxNLocator, MultipleLocator
 import pandas as pd
 import matplotlib
 matplotlib.use('Agg')
@@ -25,45 +27,155 @@ def save_figure(fig,path):
     for ext in ['pdf','png']:fig.savefig(path.with_suffix('.'+ext),dpi=300,bbox_inches='tight')
     plt.close(fig)
 
-# Presentation settings: edit these here; numerical settings belong to cases.csv.
-TIME_RANGE = (-0.2, 8.0)
-MACHINE_COLORS = ("#202020", "#0072B2", "#D55E00", "#009E73")
-MACHINE_STYLES = ("-", "--", ":", "-.")
+# Paper presentation settings. Time is absolute, matching the upstream figures.
+POST_CLEARING_WINDOW = 8.0
+BUS_STYLES = {
+    1: ("#202020", "o", "-"),
+    2: ("#005d91", "s", "--"),
+    3: ("#9c4300", "^", ":"),
+    7: ("#00634c", "D", "-."),
+}
+COLUMN_WIDTH = 3.50
+WIDE_WIDTH = 7.16
 
 
 def control_title(row):
     if row['control'] == 'Droop':
-        return r'Droop, $\tau_p=' + f"{float(row['taup']):.2f}" + '$ s'
-    if row['control'] == 'VSM':
-        return r'VSM, $H=' + f"{float(row['H']):g}" + '$ s'
-    raise ValueError(f"Unknown control: {row['control']}")
+        return f"{row['case']}: Droop, " + r'$\tau_p=' + f"{float(row['taup']):g}" + '$ s'
+    return f"{row['case']}: VSM, " + r'$H=' + f"{float(row['H']):g}" + '$ s'
+
+
+def read_window(folder, stop):
+    fields = ['t_absolute_s', *[f'b{b}_{field}' for b in BUS_STYLES
+              for field in ['delta_rad', 'U_pu', 'Ig_pu', 'Pcap_pu']]]
+    chunks = []
+    for part in pd.read_csv(folder/'observations.csv.gz', usecols=fields, chunksize=2048,
+                            float_precision='round_trip'):
+        chunks.append(part[part.t_absolute_s <= stop + 1e-10])
+        if part.t_absolute_s.iloc[-1] > stop:
+            break
+    return pd.concat(chunks, ignore_index=True)
+
+
+def setup_axis(ax, config, stop):
+    ax.axvspan(config['fault_on'], config['clearing'], color='#e6e6e6', lw=0, zorder=0)
+    for event in [config['fault_on'], config['clearing']]:
+        ax.axvline(event, color='.48', ls=':', lw=.55, zorder=1)
+    ax.set_xlim(0, stop)
+    ax.xaxis.set_major_locator(MultipleLocator(2))
+    ax.xaxis.set_minor_locator(MultipleLocator(1))
+    ax.yaxis.set_major_locator(MaxNLocator(4))
+    ax.grid(axis='y', color='.86', lw=.4)
+    ax.set_axisbelow(True)
+
+
+def traces(ax, data, field):
+    t = data.t_absolute_s.to_numpy()
+    for j, (bus, (color, marker, style)) in enumerate(BUS_STYLES.items()):
+        values = data[f'b{bus}_{field}'].to_numpy()
+        if field == 'delta_rad':
+            values = values - values[0]
+        marks = np.searchsorted(t, 1.7 + .20*j + 1.61*np.arange(5))
+        marks = marks[marks < len(t)].tolist()
+        ax.plot(t, values, color=color, ls=style, lw=.95, marker=marker,
+                markersize=2.8, markeredgewidth=.6, markerfacecolor='white',
+                markevery=marks, label=f'Bus {bus}', zorder=3)
+
+
+def phase_panel(ax, case, row, config, data, stop):
+    setup_axis(ax, config, stop)
+    traces(ax, data, 'delta_rad')
+    # The recovery case needs a finer scale; B/C use the same scale.
+    ax.set_ylim((-1.55, .45) if case == 'A' else (-30, 2))
+    ax.set_title(control_title(row), loc='left', fontsize=8, pad=3)
+    ax.set_ylabel(r'$\Delta\delta_i$ (rad)')
+
+
+def electrical_panel(ax, field, config, data, stop):
+    setup_axis(ax, config, stop)
+    traces(ax, data, field)
+    labels = {'U_pu': r'$|U_i|$ (pu)', 'Ig_pu': r'$|I_{g,i}|$ (pu)',
+              'Pcap_pu': r'$P_i$ (pu)'}
+    ax.set_ylabel(labels[field])
+    if field == 'Pcap_pu':
+        for command in sorted({m['droop₊Pset'] for m in config['machines']}):
+            ax.axhline(command, color='.6', lw=.55, ls=(0, (2, 3)), zorder=1)
+    if field == 'U_pu':
+        ax.set_title('C: VSM', loc='left', fontsize=8, pad=3)
+
+
+def add_legend(fig, ax):
+    fig.legend(*ax.get_legend_handles_labels(), loc='upper center', ncol=4,
+               bbox_to_anchor=(.55, 1.0), frameon=False, fontsize=7.3,
+               handlelength=1.8, handletextpad=.4, columnspacing=.9)
+
+
+def draw_columns(rows, configs, data, stop, output):
+    fig, axes = plt.subplots(3, 1, figsize=(COLUMN_WIDTH, 3.8), sharex=True)
+    for ax, case in zip(axes, ['A', 'B', 'C']):
+        phase_panel(ax, case, rows[case], configs[case], data[case], stop)
+    axes[-1].set_xlabel(r'Time, $t$ (s)')
+    add_legend(fig, axes[0])
+    fig.subplots_adjust(left=.18, right=.98, bottom=.11, top=.88, hspace=.40)
+    save_figure(fig, output/'time_response_ABC')
+
+    fig, axes = plt.subplots(3, 1, figsize=(COLUMN_WIDTH, 3.8), sharex=True)
+    for ax, field in zip(axes, ['U_pu', 'Ig_pu', 'Pcap_pu']):
+        electrical_panel(ax, field, configs['C'], data['C'], stop)
+    axes[-1].set_xlabel(r'Time, $t$ (s)')
+    add_legend(fig, axes[0])
+    fig.subplots_adjust(left=.18, right=.98, bottom=.11, top=.88, hspace=.40)
+    save_figure(fig, output/'vsm_electrical_response')
+
+
+def draw_wide(rows, configs, data, stop, output):
+    fig, axes = plt.subplots(3, 2, figsize=(WIDE_WIDTH, 3.8), sharex=True)
+    for ax, case in zip(axes[:, 0], ['A', 'B', 'C']):
+        phase_panel(ax, case, rows[case], configs[case], data[case], stop)
+    for ax, field in zip(axes[:, 1], ['U_pu', 'Ig_pu', 'Pcap_pu']):
+        electrical_panel(ax, field, configs['C'], data['C'], stop)
+    for ax in axes[-1]:
+        ax.set_xlabel(r'Time, $t$ (s)')
+    add_legend(fig, axes[0, 0])
+    fig.subplots_adjust(left=.085, right=.99, bottom=.11, top=.88, hspace=.40, wspace=.27)
+    save_figure(fig, output/'time_response_overview')
 
 
 def main():
-    p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--data',type=Path,default=Path(__file__).parent/'data')
-    p.add_argument('--figures',type=Path,default=Path(__file__).parent/'figures')
-    a=p.parse_args()
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument('--data', type=Path, default=Path(__file__).parent/'data')
+    p.add_argument('--figures', type=Path, default=Path(__file__).parent/'figures')
+    p.add_argument('--layout', choices=['column', 'wide', 'both'], default='column')
+    a = p.parse_args()
     with (Path(__file__).parent/'cases.csv').open() as f:
-        cases=[row['case'] for row in csv.DictReader(f)]
-    plt.rcParams.update({'font.size':9,'font.family':'DejaVu Sans','pdf.fonttype':42,'axes.spines.top':False,'axes.spines.right':False})
-    fig,axes=plt.subplots(1,len(cases),figsize=(7.2,2.6),sharex=True,sharey=True,squeeze=False)
-    axes=axes[0]
-    for ax,case in zip(axes,cases):
-        folder=a.data/case
-        row,config=case_info(case,a.data)
-        title=control_title(row)
-        buses=[int(m['bus']) for m in config['machines']]
-        if len(buses)!=len(MACHINE_COLORS) or len(buses)!=len(MACHINE_STYLES):
-            raise ValueError('Set one plotting color and line style per GFM')
-        data=pd.read_csv(folder/'observations.csv.gz')
-        lo,hi=TIME_RANGE;view=data[data.t_post_s.between(lo,hi)]
-        for bus,color,style in zip(buses,MACHINE_COLORS,MACHINE_STYLES):
-            ax.plot(view.t_post_s,view[f'b{bus}_delta_rad']-data[f'b{bus}_delta_rad'].iloc[0],color=color,ls=style,lw=1.25,label=f'Bus {bus}')
-        for t in [config['fault_on']-config['clearing'],0]:ax.axvline(t,color='.65',ls=':',lw=.7)
-        ax.set(title=f'({case.lower()}) {title}',xlabel='Time from clearing [s]',xlim=(lo,hi));ax.grid(alpha=.18)
-    axes[0].set_ylabel(r'$\delta_i(t)-\delta_i^{\mathrm{pre}}$ [rad]')
-    fig.legend(*axes[0].get_legend_handles_labels(),loc='upper center',ncol=4,bbox_to_anchor=(.5,1.06),frameon=False)
-    fig.subplots_adjust(wspace=.12,bottom=.22,top=.82)
-    save_figure(fig,a.figures/'time_response_ABC')
-if __name__=='__main__':main()
+        cases = [row['case'] for row in csv.DictReader(f)]
+    if cases != ['A', 'B', 'C']:
+        raise ValueError('The paper layout expects cases A, B and C in that order')
+    rows, configs, data = {}, {}, {}
+    for case in cases:
+        rows[case], configs[case] = case_info(case, a.data)
+    reference = configs['C']
+    stop = round(reference['clearing'] + POST_CLEARING_WINDOW, 12)
+    for case in cases:
+        if any(configs[case][k] != reference[k] for k in ['fault_on', 'clearing']):
+            raise ValueError('The comparison expects the same fault times for all cases')
+        if [int(m['bus']) for m in configs[case]['machines']] != list(BUS_STYLES):
+            raise ValueError('Set plotting styles for each GFM bus')
+        data[case] = read_window(a.data/case, stop)
+        if data[case].t_absolute_s.iloc[-1] < stop - 1e-8:
+            raise ValueError(f'{case}: need saved observations through {stop:g} s')
+    plt.rcParams.update({'font.family': 'STIXGeneral', 'mathtext.fontset': 'stix',
+                         'font.size': 8, 'legend.fontsize': 7.3, 'pdf.fonttype': 42,
+                         'axes.spines.top': False, 'axes.spines.right': False,
+                         'axes.linewidth': .65, 'axes.labelpad': 3,
+                         'xtick.major.width': .65, 'ytick.major.width': .65,
+                         'xtick.major.size': 3, 'ytick.major.size': 3,
+                         'xtick.major.pad': 2.5, 'ytick.major.pad': 2.5})
+    if a.layout in ['column', 'both']:
+        draw_columns(rows, configs, data, stop, a.figures)
+    if a.layout in ['wide', 'both']:
+        draw_wide(rows, configs, data, stop, a.figures)
+
+
+if __name__ == '__main__':
+    main()
