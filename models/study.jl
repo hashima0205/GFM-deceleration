@@ -18,7 +18,7 @@ compress(path)=run(`gzip -f $path`)
 filehash(path)=bytes2hex(sha256(read(path)))
 function code_identity()
     files=sort(filter(p->endswith(p,".jl"),readdir(joinpath(ROOT,"models");join=true)))
-    append!(files,[joinpath(ROOT,p) for p in ["studies/time_domain/run.jl","studies/basin/run.jl","Project.toml","Manifest.toml"]])
+    append!(files,[joinpath(ROOT,p) for p in ["studies/time_domain/run.jl","studies/basin/run.jl","JuliaProject.toml","JuliaManifest.toml"]])
     Dict(relpath(p,ROOT)=>filehash(p) for p in files)
 end
 function input_identity(row;section=nothing)

@@ -25,16 +25,16 @@ Prerequisites: Julia **1.12.5**, Python **3.12+** with `venv` and `pip`, a Bash-
 
 | File | Purpose |
 |---|---|
-| [Project.toml](Project.toml) | Julia dependencies and compatibility requirements |
-| [Manifest.toml](Manifest.toml) | Exact resolved Julia dependency versions, including transitive dependencies |
-| [requirements.txt](requirements.txt) | Pinned Python plotting/data packages, including SciPy for Basin triangulation |
+| [JuliaProject.toml](JuliaProject.toml) | Julia dependencies and compatibility requirements |
+| [JuliaManifest.toml](JuliaManifest.toml) | Exact resolved Julia dependency versions, including transitive dependencies |
+| [requirements-python.txt](requirements-python.txt) | Pinned Python plotting/data packages, including SciPy for Basin triangulation |
 
 ```bash
 juliaup add 1.12.5
 julia +1.12.5 --project=. -e 'using Pkg; Pkg.instantiate()'
 python3 -m venv .venv
 . .venv/bin/activate
-python -m pip install -r requirements.txt
+python -m pip install -r requirements-python.txt
 ```
 
 If Julia 1.12.5 was installed directly, use that installation's `julia` instead of `julia +1.12.5`. Keep both Julia environment files. `--project=.` selects this repository; `Pkg.instantiate()` installs its recorded dependencies. No installation as a registered Julia package is needed. Activate `.venv` in each new shell for Python commands.
