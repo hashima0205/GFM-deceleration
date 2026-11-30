@@ -82,6 +82,6 @@ function load_config(path,case)
 end
 
 include("network.jl")
-include("dynamics.jl")
+include("gfm_dynamics.jl")
 include("equilibria.jl")
 end

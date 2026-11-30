@@ -1,7 +1,6 @@
 # Shared numerical entry for time-domain and Basin studies. Loading starts no runs.
 include("model.jl")
 using .GFMModel, OrdinaryDiffEq, DelimitedFiles, LinearAlgebra, TOML
-include("analysis.jl")
 
 function solvepart(y,s,a,b;strict=false,step=.02)
  p=STUDY["solver"]

@@ -28,8 +28,6 @@ function compute_case(row;strict=false,horizon=nothing,save=true,output=joinpath
   push!(events,(name,maximum(abs.(initial-sol.u[1])),c.control=="VSM" ? maximum(abs.(initial[53:56]-sol.u[1][53:56])) : 0.0,sol.destats.naccept,sol.destats.nreject))
   y=copy(sol.u[end]);println("STAGE_DONE ",tag," ",name," wall_s=",time()-tick);flush(stdout)
  end
- post=parts[end];machines=classify(post.sol.t.-c.clearing,post.sol.u,post_s,target)
- writecsv(joinpath(dir,"machines.csv"),["bus","classification","turns","tail_mean_df_Hz","tail_max_abs_df_Hz","phase_error_rad","phase_width_rad","min_window_turns","max_window_turns"],machines)
  writecsv(joinpath(dir,"events.csv"),["stage","differential_jump","washout_jump","accepted_internal_steps","rejected_internal_steps"],events)
  if save
   sf=joinpath(dir,"states.csv");of=joinpath(dir,"observations.csv")
@@ -55,8 +53,8 @@ function compute_case(row;strict=false,horizon=nothing,save=true,output=joinpath
   writecsv(joinpath(dir,"validation.csv"),["max_algebraic_residual","max_differential_jump","max_washout_jump","reltol","abstol","dtmax_s","regular_post_save_s","horizon_s","runtime_s"],[(maxalg,maximum(e[2] for e in events),maximum(e[3] for e in events),strict ? p["strict_reltol"] : p["reltol"],strict ? p["strict_abstol"] : p["abstol"],strict ? p["strict_dtmax_s"] : p["dtmax_s"],p["post_save_s"],h,time()-tick)])
  end
  open(joinpath(dir,"settings.toml"),"w") do io;TOML.print(io,Dict("case"=>row,"strict"=>strict,"actual_horizon_s"=>h));end
- println("CASE_DONE ",tag," ",join([m[2] for m in machines],',')," remote_turns=",sum(m[3] for m in machines[2:4])/3," wall_s=",time()-tick);flush(stdout)
- (;row,c,dir,parts,target,machines)
+ println("CASE_DONE ",tag," wall_s=",time()-tick);flush(stdout)
+ (;row,c,dir,parts,target)
 end
 
 # Replace a case only after its complete numerical run succeeds.

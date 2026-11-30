@@ -20,9 +20,9 @@ The dashed callout expands the lower GFM at Bus 2 into the common model used by 
 - Voltage control generates a dq current command; the circular limiter acts on that command before the current controller.
 - The current controller's voltage command `v*_dq` drives the LCL filter. The averaged converter applies this command directly as the inverter-side filter voltage (no converter states, PWM or DC side), so it has no block of its own.
 - The LCL filter injects its grid-side current `Ig` into the network, and the algebraic network solution returns the terminal-bus voltage `VT` (`voltage()` in [network.jl](../models/network.jl)): current out, voltage in.
-- The internal angle defines the local dq frame. Measured signals are those used in `machine()` of [dynamics.jl](../models/dynamics.jl): the current controller uses `If` (error) and `VC` (feedforward); the voltage controller uses `VC` (error) and `Ig` (feedforward and virtual impedance, currently zero). Power calculation is the algebraic `P + jQ = VC conj(Ig)`; the power filters belong to the primary control.
+- The internal angle defines the local dq frame. Measured signals are those used in `machine()` of [gfm_dynamics.jl](../models/gfm_dynamics.jl): the current controller uses `If` (error) and `VC` (feedforward); the voltage controller uses `VC` (error) and `Ig` (feedforward and virtual impedance, currently zero). Power calculation is the algebraic `P + jQ = VC conj(Ig)`; the power filters belong to the primary control.
 
-The view groups PI integrators, feedforward terms, and coordinate transformations into functional blocks; it adds no simulated states. Measured quantities are uppercase, as in the manuscript; lowercase dq signals are commands in the local control frame. Exact equations are in [dynamics.jl](../models/dynamics.jl), with conventions and scope in the [model guide](model.md).
+The view groups PI integrators, feedforward terms, and coordinate transformations into functional blocks; it adds no simulated states. Measured quantities are uppercase, as in the manuscript; lowercase dq signals are commands in the local control frame. Exact equations are in [gfm_dynamics.jl](../models/gfm_dynamics.jl), with conventions and scope in the [model guide](model.md).
 
 ## Redraw
 

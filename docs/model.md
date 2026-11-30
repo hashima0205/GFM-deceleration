@@ -6,11 +6,11 @@ The balanced averaged model contains four grid-forming inverters at buses 1/2/3/
 |---|---|
 | Typed parameters, state ordering, coordinate definitions | [model.jl](../models/model.jl), [parameters.toml](../models/parameters.toml) |
 | Network stages and exact algebraic-voltage solution | [network.jl](../models/network.jl) |
-| LCL, PI loops, limiter, Droop, VSM and washout | [dynamics.jl](../models/dynamics.jl) |
+| LCL, PI loops, limiter, Droop, VSM and washout | [gfm_dynamics.jl](../models/gfm_dynamics.jl) |
 | Equilibria, observations, Jacobian and spectrum | [equilibria.jl](../models/equilibria.jl) |
 | Shared time integration | [simulation.jl](../models/simulation.jl) |
 | Time-domain switching schedule and CSV output | [run.jl](../studies/time_domain/run.jl) |
-| Finite-time classifications | [analysis.jl](../models/analysis.jl) |
+| Finite-time classifications | [Basin run.jl](../studies/basin/run.jl) |
 | Basin coordinates and initial-state section | [run.jl](../studies/basin/run.jl) |
 | Shared I/O and run records | [io.jl](../studies/io.jl) |
 

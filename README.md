@@ -15,7 +15,7 @@ The fault is represented at the Bus 4 end of L7. The reference A/B/C runs apply 
 | [Time domain](studies/time_domain/) | A/B/C time responses and Case C power-flow comparison | [Study guide](studies/time_domain/README.md) |
 | [Basin](studies/basin/) | VSM Case C: initial-state section and fault-duration comparison | [Study guide and data status](studies/basin/README.md) |
 
-`studies/` contains these two studies. Each keeps its own scripts, numerical results in `data/`, and plots in `figures/`. Shared equations, physical parameters, solver settings, and classification rules are in [models](models/). Model documentation and the system drawing are in [docs](docs/).
+`studies/` contains these two studies. Each keeps its own scripts, numerical results in `data/`, and plots in `figures/`. Shared equations, physical parameters, solver settings are in [models](models/). Model documentation and the system drawing are in [docs](docs/).
 
 The paper's 376-point Basin figure is included, but its point/trajectory CSV archive has not yet been supplied to this repository. Replotting that figure requires importing the archive described in the Basin guide. The old 43-point section is not used as a replacement.
 
@@ -48,7 +48,7 @@ python studies/time_domain/plot_time_series.py
 # Recompute the three publication cases, or select just C with --case C.
 OPENBLAS_NUM_THREADS=1 julia +1.12.5 --project=. studies/time_domain/run.jl
 
-# Check equations and the full saved 1000 s classifications.
+# Check model equations and network voltages.
 OPENBLAS_NUM_THREADS=1 julia +1.12.5 --project=. models/check.jl
 ```
 

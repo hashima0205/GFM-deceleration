@@ -62,9 +62,6 @@ def main():
             ax.plot(view.t_post_s,view[f'b{bus}_delta_rad']-data[f'b{bus}_delta_rad'].iloc[0],color=color,ls=style,lw=1.25,label=f'Bus {bus}')
         for t in [config['fault_on']-config['clearing'],0]:ax.axvline(t,color='.65',ls=':',lw=.7)
         ax.set(title=f'({case.lower()}) {title}',xlabel='Time from clearing [s]',xlim=(lo,hi));ax.grid(alpha=.18)
-        labels=pd.read_csv(folder/'machines.csv').classification
-        outcome='Negative rotation' if 'negative_running' in labels.values else 'Recovery' if labels.isin(['recovery','recovery_after_slip']).all() else 'Unresolved'
-        ax.text(.04,.06,outcome,transform=ax.transAxes,fontsize=8)
     axes[0].set_ylabel(r'$\delta_i(t)-\delta_i^{\mathrm{pre}}$ [rad]')
     fig.legend(*axes[0].get_legend_handles_labels(),loc='upper center',ncol=4,bbox_to_anchor=(.5,1.06),frameon=False)
     fig.subplots_adjust(wspace=.12,bottom=.22,top=.82)

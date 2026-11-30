@@ -21,18 +21,6 @@
 "fault_save_s" = 0.0005
 "post_save_s" = 0.02
 
-["classification"]
-"tail_max_s" = 50.0
-"tail_divisor" = 3.0
-"recovery_df_Hz" = 0.0001
-"recovery_phase_rad" = 0.002
-"recovery_width_rad" = 0.005
-"running_min_turns" = 2.0
-"running_tail_start" = 0.4
-"running_windows" = 3
-"running_window_turns" = 0.2
-"running_rate_turns_per_s" = 0.0001
-
 ["cases"]
 "main" = ["A", "B", "C"]
 
