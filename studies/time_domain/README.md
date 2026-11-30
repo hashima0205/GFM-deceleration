@@ -3,9 +3,8 @@
 This study contains the paper's A/B/C comparison and the Case C pre-fault / clearing +1 s power-flow pair. A and B use Droop with `tau_p = 0.02 s` and `1 s`; C uses VSM with `H = 2.5 s`, `D1 = 0`, `D2 = 100`, `omega_D = 50 s^-1`. See [cases.csv](cases.csv).
 
 - `run.jl`: recompute A/B/C using the shared model.
-- `plot.py`: redraw the time-response comparison.
+- `plot.py`: redraw the time-response comparison; display range, colors and line styles are defined at its top. Case names and control parameters are read from the case/run metadata.
 - `power_flow.py`: redraw the two saved, audited Case C power-flow snapshots.
-- `settings.toml`: time-plot presentation settings.
 - `data/`: preserved publication observations, equilibria, per-machine classifications and flow snapshots. The full native trajectories can be regenerated; they are not duplicated in this archive.
 - `figures/`: reference figures used by the manuscript.
 - `outputs/`: new calculations and plots (ignored by Git).
