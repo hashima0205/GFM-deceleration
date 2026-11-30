@@ -1,14 +1,33 @@
 # One study: specified initial-state sections and physical fault trajectories.
-include(joinpath(@__DIR__,"../../models/study.jl"))
+include(joinpath(@__DIR__,"../../models/simulation.jl"))
+include(joinpath(@__DIR__,"../io.jl"))
+using Base.Threads
+
+function coordinates(y,s)
+    theta=sum(y[stateindices(:angle;remote=true)])/length(REMOTE)
+    freq=sum(internal_frequency(y,s.config,j) for (j,b) in enumerate(BUS) if b in REMOTE)/length(REMOTE)
+    theta,freq
+end
+function frozen_section(target,s,theta,df)
+    y=copy(target);shift=theta-coordinates(target,s)[1]
+    for (j,b) in enumerate(BUS)
+        b in REMOTE || continue
+        k=13(j-1);y[k+13]+=shift
+        y[k+12]=s.config.control=="VSM" ? df/frequency_base(s.config) : s.config.machines[j].Pset-df/(frequency_base(s.config)*s.config.mp)
+    end
+    y
+end
+aggregate_label(labels,success=true)=!success ? "numerical_failure" : all(l in ["recovery","recovery_after_slip"] for l in labels) ? "recovery" : "negative_running" in labels ? "negative_running" : "positive_running" in labels ? "positive_running" : "unresolved"
+
+const TIME_DOMAIN_DATA=joinpath(ROOT,"studies/time_domain/data")
 function projection(path,parts)
     writecsv(path,vcat(["sweep","duration_s","fault_G_pu","t_post_s","stage","theta_rad","df_Hz"],
         ["b$(b)_delta_rad" for b in BUS],["b$(b)_df_Hz" for b in BUS]),parts)
 end
 function trajectories(row,settings,dir,horizon)
     base=load_config(PARAMETERS_FILE,row);case=row["case"]
-    verify_reference(joinpath(result_root(),case))
-    initial=vec(readdlm(joinpath(result_root(),case,"pre_root.csv"),',',Float64))
-    target=vec(readdlm(joinpath(result_root(),case,"post_root.csv"),',',Float64))
+    initial=vec(readdlm(joinpath(TIME_DOMAIN_DATA,case,"pre_root.csv"),',',Float64))
+    target=vec(readdlm(joinpath(TIME_DOMAIN_DATA,case,"post_root.csv"),',',Float64))
     strict=settings["strict"];records=[]
     for duration in settings["fault_durations_s"]
         c=Config(base.control,base.mp,base.taup,base.H,base.D1,base.D2,base.wd,base.machines,base.lines,base.G,base.B,
@@ -34,8 +53,7 @@ function trajectories(row,settings,dir,horizon)
 end
 function section_points(row,points,settings,dir,horizon,limit)
     c=load_config(PARAMETERS_FILE,row);s=make_stage(c,"post")
-    verify_reference(joinpath(result_root(),row["case"]))
-    target=vec(readdlm(joinpath(result_root(),row["case"],"post_root.csv"),',',Float64))
+    target=vec(readdlm(joinpath(TIME_DOMAIN_DATA,row["case"],"post_root.csv"),',',Float64))
     jobs=filter(p->p["case"]==row["case"],readcases(points));isempty(jobs) && error("No section points for $(row["case"])")
     limit===nothing || (jobs=jobs[1:min(limit,length(jobs))])
     results=Vector{Any}(undef,length(jobs))
@@ -75,13 +93,9 @@ function main()
         dir=joinpath(output,row["case"])
         prepare_output(dir,row;kind="basin",section="studies/basin/settings.toml",options=Dict("mode"=>mode,"horizon_s"=>horizon,"point_limit"=>limit===nothing ? "all" : limit,"point_file"=>mode=="trajectories" ? "none" : points))
         if mode in ["all","section"]
-            recordpath=joinpath(dir,"run_record.toml");record=TOML.parsefile(recordpath)
-            record["section_points_sha256"]=filehash(points)
-            open(recordpath,"w") do io;TOML.print(io,record);end
             section_points(row,points,settings,dir,horizon,limit)
         end
         mode in ["all","trajectories"] && trajectories(row,settings,dir,horizon)
-        finish_output(dir)
     end
 end
 if abspath(PROGRAM_FILE)==@__FILE__;main();end

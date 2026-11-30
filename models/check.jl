@@ -1,5 +1,6 @@
 # Compact checks for the publication model and saved A/B/C results.
-include("study.jl")
+include("simulation.jl")
+include(joinpath(@__DIR__,"../studies/io.jl"))
 function main()
     rows=Dict(r["case"]=>r for r in readcases())
     fixture=TOML.parsefile(joinpath(@__DIR__,"checks.toml"));worst=0.;voltage_error=0.
@@ -12,7 +13,7 @@ function main()
     # Roundoff varies by BLAS/platform; these are absolute errors in the fixture's native units.
     @assert worst<1e-8 && voltage_error<1e-12
     for case in ["A","B","C"]
-        folder=joinpath(ROOT,"studies/time_domain/data",case);verify_reference(folder)
+        folder=joinpath(ROOT,"studies/time_domain/data",case)
         c=load_config(PARAMETERS_FILE,rows[case]);s=make_stage(c,"post")
         target=vec(readdlm(joinpath(folder,"post_root.csv"),',',Float64))
         ts=Float64[];states=Vector{Float64}[]

@@ -8,9 +8,11 @@ The balanced averaged model contains four grid-forming inverters at buses 1/2/3/
 | Network stages and exact algebraic-voltage solution | [network.jl](../models/network.jl) |
 | LCL, PI loops, limiter, Droop, VSM and washout | [dynamics.jl](../models/dynamics.jl) |
 | Equilibria, observations, Jacobian and spectrum | [equilibria.jl](../models/equilibria.jl) |
-| Integration and switching schedule | [simulation.jl](../models/simulation.jl) |
-| Initial-state sections and finite-time classifications | [analysis.jl](../models/analysis.jl) |
-| Shared I/O and run records | [study.jl](../models/study.jl) |
+| Shared time integration | [simulation.jl](../models/simulation.jl) |
+| Time-domain switching schedule and CSV output | [run.jl](../studies/time_domain/run.jl) |
+| Finite-time classifications | [analysis.jl](../models/analysis.jl) |
+| Basin coordinates and initial-state section | [run.jl](../studies/basin/run.jl) |
+| Shared I/O and run records | [io.jl](../studies/io.jl) |
 
 Power is measured as `P + jQ = Vc conj(Ig)` at the filter capacitor and grid-side current. Positive P/Q denote injection. Internal angles are unwrapped in the fixed infinite-bus frame. The 1.2 pu limiter acts on current commands, rather than clipping physical currents. PI integrators continue evolving during saturation; no anti-windup loop is included. Inner-loop decoupling uses nominal frequency.
 
