@@ -43,7 +43,7 @@ If Julia 1.12.5 was installed directly, use that installation's `julia` instead 
 
 ```bash
 # Redraw the saved A/B/C time responses; no Julia integration needed.
-python studies/time_domain/plot.py
+python studies/time_domain/plot_time_series.py
 
 # Recompute the three publication cases, or select just C with --case C.
 OPENBLAS_NUM_THREADS=1 julia +1.12.5 --project=. studies/time_domain/run.jl
@@ -52,4 +52,4 @@ OPENBLAS_NUM_THREADS=1 julia +1.12.5 --project=. studies/time_domain/run.jl
 OPENBLAS_NUM_THREADS=1 julia +1.12.5 --project=. models/check.jl
 ```
 
-For time-domain studies, `run.jl` saves numerical results to `data/<case>/`; `plot.py` and `power_flow.py` read them and write PDFs/PNGs to `figures/`. A successful run replaces the selected case's data, and plotting replaces its figures. Use `--data DIR` and the plotting option `--figures DIR` for separate experiments. See the study guides for details. The [paper map](docs/paper-map.md) lists all figure commands and the Basin data dependency. [Model and assumptions](docs/model.md) · [Third-party components](docs/third-party.md).
+For time-domain studies, `run.jl` saves numerical results to `data/<case>/`; `plot_time_series.py` and `plot_power_flow.py` read them and write PDFs/PNGs to `figures/`. A successful run replaces the selected case's data, and plotting replaces its figures. Use `--data DIR` and the plotting option `--figures DIR` for separate experiments. See the study guides for details. The [paper map](docs/paper-map.md) lists all figure commands and the Basin data dependency. [Model and assumptions](docs/model.md) · [Third-party components](docs/third-party.md).
