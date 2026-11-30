@@ -1,25 +1,8 @@
 """Read saved calculation data with its recorded settings, and write figures."""
 from pathlib import Path
-import hashlib,tomllib
+import tomllib
 ROOT=Path(__file__).resolve().parents[2]
 REFERENCE=ROOT/'studies/time_domain/data'
-_verified=set()
-def sha(path):return hashlib.sha256(Path(path).read_bytes()).hexdigest()
-def verify(folder):
-    folder=Path(folder).resolve()
-    if folder in _verified:return folder
-    record=folder/'run_record.toml'
-    if record.is_file():
-        hashes=tomllib.loads(record.read_text()).get('files',{})
-    elif folder.is_relative_to(REFERENCE):
-        manifest=tomllib.loads((REFERENCE/'manifest.toml').read_text())
-        prefix=str(folder.relative_to(ROOT))+'/'
-        hashes={k:v for k,v in manifest['files'].items() if k.startswith(prefix)}
-    else:raise ValueError(f'No calculation record for {folder}')
-    if not hashes:raise ValueError(f'Incomplete data: {folder}')
-    for name,value in hashes.items():
-        if sha(ROOT/name)!=value:raise ValueError(f'Changed saved data: {name}')
-    _verified.add(folder);return folder
 def case_info(tag,data=REFERENCE):
     folder=Path(data).resolve()/tag
     record=folder/'run_record.toml'

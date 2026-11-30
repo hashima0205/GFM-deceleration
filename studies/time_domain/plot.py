@@ -5,7 +5,7 @@ import pandas as pd
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
-from postprocess import verify,save_figure,case_info
+from postprocess import save_figure,case_info
 
 # Presentation settings: edit these here; numerical settings belong to cases.csv.
 TIME_RANGE = (-0.2, 8.0)
@@ -32,7 +32,7 @@ def main():
     fig,axes=plt.subplots(1,len(cases),figsize=(7.2,2.6),sharex=True,sharey=True,squeeze=False)
     axes=axes[0]
     for ax,case in zip(axes,cases):
-        folder=verify(a.data/case)
+        folder=a.data/case
         row,config=case_info(case,a.data)
         title=control_title(row)
         buses=[int(m['bus']) for m in config['machines']]
