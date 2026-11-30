@@ -3,7 +3,7 @@
 This study contains the paper's A/B/C comparison and the Case C pre-fault / clearing +1 s power-flow pair. A and B use Droop with `tau_p = 0.02 s` and `1 s`; C uses VSM with `H = 2.5 s`, `D1 = 0`, `D2 = 100`, `omega_D = 50 s^-1`. See [cases.csv](cases.csv).
 
 ```text
-cases.csv + src/parameters.toml + src/settings.toml
+cases.csv + models/parameters.toml + models/settings.toml
                        ↓ run.jl
                   data/A, B, C
                        ↓ plot.py / power_flow.py
@@ -32,4 +32,4 @@ python studies/time_domain/power_flow.py
 
 Use `--case C` or `--case A,B`, `--strict`, and `--horizon <seconds>` as needed. The publication horizon is 1000 s after clearing; a short horizon is only an execution check. For experiments that should retain the supplied data, use `run.jl --data /tmp/gfm-data`; both plotting scripts accept `--data /tmp/gfm-data --figures /tmp/gfm-figures`. Power-flow plotting requires a saved sample at clearing +1 s (or `--post-time <seconds>`).
 
-`cases.csv` selects control parameters and horizons. Shared physical parameters and numerical settings are in [src](../../src/). Every new case has a `run_record.toml` recording settings, code/input identities and data hashes. Plot labels and network reconstruction use its recorded parameters. The originally supplied data use `data/manifest.toml` instead. Changing input files does not change saved data; rerun Julia to apply those changes.
+`cases.csv` selects control parameters and horizons. Shared physical parameters and numerical settings are in [models](../../models/). Every new case has a `run_record.toml` recording settings, code/input identities and data hashes. Plot labels and network reconstruction use its recorded parameters. The originally supplied data use `data/manifest.toml` instead. Changing input files does not change saved data; rerun Julia to apply those changes.

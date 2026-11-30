@@ -4,13 +4,13 @@ The balanced averaged model contains four grid-forming inverters at buses 1/2/3/
 
 | Component | Implementation |
 |---|---|
-| Typed parameters, state ordering, coordinate definitions | [model.jl](../src/model.jl), [parameters.toml](../src/parameters.toml) |
-| Network stages and exact algebraic-voltage solution | [network.jl](../src/network.jl) |
-| LCL, PI loops, limiter, Droop, VSM and washout | [dynamics.jl](../src/dynamics.jl) |
-| Equilibria, observations, Jacobian and spectrum | [equilibria.jl](../src/equilibria.jl) |
-| Integration and switching schedule | [simulation.jl](../src/simulation.jl) |
-| Initial-state sections and finite-time classifications | [analysis.jl](../src/analysis.jl) |
-| Shared I/O and run records | [study.jl](../src/study.jl) |
+| Typed parameters, state ordering, coordinate definitions | [model.jl](../models/model.jl), [parameters.toml](../models/parameters.toml) |
+| Network stages and exact algebraic-voltage solution | [network.jl](../models/network.jl) |
+| LCL, PI loops, limiter, Droop, VSM and washout | [dynamics.jl](../models/dynamics.jl) |
+| Equilibria, observations, Jacobian and spectrum | [equilibria.jl](../models/equilibria.jl) |
+| Integration and switching schedule | [simulation.jl](../models/simulation.jl) |
+| Initial-state sections and finite-time classifications | [analysis.jl](../models/analysis.jl) |
+| Shared I/O and run records | [study.jl](../models/study.jl) |
 
 Power is measured as `P + jQ = Vc conj(Ig)` at the filter capacitor and grid-side current. Positive P/Q denote injection. Internal angles are unwrapped in the fixed infinite-bus frame. The 1.2 pu limiter acts on current commands, rather than clipping physical currents. PI integrators continue evolving during saturation; no anti-windup loop is included. Inner-loop decoupling uses nominal frequency.
 

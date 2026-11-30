@@ -7,7 +7,7 @@ function solvepart(y,s,a,b;strict=false,step=.02)
 end
 
 function compute_case(row;strict=false,horizon=nothing,save=true,output=joinpath(ROOT,"studies/time_domain/data"))
- c=load_config(joinpath(ROOT,"src/parameters.toml"),row)
+ c=load_config(joinpath(ROOT,"models/parameters.toml"),row)
  tag=row["case"];dir=joinpath(output,tag)
  h=horizon===nothing ? parse(Float64,row["horizon"]) : horizon
  prepare_output(dir,row;kind="case",options=Dict("strict"=>strict,"horizon"=>h))

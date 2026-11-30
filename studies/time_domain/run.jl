@@ -1,4 +1,4 @@
-include(joinpath(@__DIR__,"../../src/study.jl"))
+include(joinpath(@__DIR__,"../../models/study.jl"))
 function main()
     selection=["A","B","C"];output=joinpath(@__DIR__,"data");horizon=nothing;strict=false;i=1
     while i<=length(ARGS)

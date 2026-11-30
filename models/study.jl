@@ -4,7 +4,7 @@ using .GFMModel, OrdinaryDiffEq, DelimitedFiles, LinearAlgebra, TOML, SHA
 using Base.Threads
 const ROOT=normpath(joinpath(@__DIR__,".."))
 const CASES_FILE=joinpath(ROOT,"studies/time_domain/cases.csv")
-const PARAMETERS_FILE=joinpath(ROOT,"src/parameters.toml")
+const PARAMETERS_FILE=joinpath(ROOT,"models/parameters.toml")
 function readcases(file=CASES_FILE)
     lines=readlines(file);headers=split(lines[1],',')
     [Dict(String(k)=>String(v) for (k,v) in zip(headers,split(l,','))) for l in lines[2:end] if !isempty(strip(l))]
@@ -17,12 +17,12 @@ end
 compress(path)=run(`gzip -f $path`)
 filehash(path)=bytes2hex(sha256(read(path)))
 function code_identity()
-    files=sort(filter(p->endswith(p,".jl"),readdir(joinpath(ROOT,"src");join=true)))
+    files=sort(filter(p->endswith(p,".jl"),readdir(joinpath(ROOT,"models");join=true)))
     append!(files,[joinpath(ROOT,p) for p in ["studies/time_domain/run.jl","studies/basin/run.jl","Project.toml","Manifest.toml"]])
     Dict(relpath(p,ROOT)=>filehash(p) for p in files)
 end
 function input_identity(row;section=nothing)
-    files=["src/parameters.toml","src/settings.toml","src/pre_seed.csv","src/post_seed.csv","studies/time_domain/cases.csv"]
+    files=["models/parameters.toml","models/settings.toml","models/pre_seed.csv","models/post_seed.csv","studies/time_domain/cases.csv"]
     section===nothing || push!(files,section)
     Dict(p=>filehash(joinpath(ROOT,p)) for p in files)
 end
@@ -55,10 +55,10 @@ function prepare_output(dir,row;kind,section=nothing,resume=false,options=Dict()
         p=joinpath(ROOT,"studies",study,protected)
         (destination==p || startswith(destination,p*"/")) && error("Reference directory is read-only: $p")
     end
-    for p in [joinpath(ROOT,"src"),joinpath(ROOT,"docs")]
+    for p in [joinpath(ROOT,"models"),joinpath(ROOT,"docs")]
         (destination==p || startswith(destination,p*"/")) && error("Source directory is read-only: $p")
     end
-    record=Dict("kind"=>kind,"case"=>row,"inputs"=>input_identity(row;section),"code"=>code_identity(),"options"=>options,"config_text"=>read(PARAMETERS_FILE,String),"study_text"=>read(joinpath(ROOT,"src/settings.toml"),String))
+    record=Dict("kind"=>kind,"case"=>row,"inputs"=>input_identity(row;section),"code"=>code_identity(),"options"=>options,"config_text"=>read(PARAMETERS_FILE,String),"study_text"=>read(joinpath(ROOT,"models/settings.toml"),String))
     section===nothing || (record["section_text"]=read(joinpath(ROOT,section),String))
     path=joinpath(dir,"run_record.toml")
     if isdir(dir) && !isempty(readdir(dir))

@@ -2,7 +2,7 @@
 
 Run from the repository root: python docs/figures/system.py
 Writes vector PDF/SVG and a PNG preview next to this script. No simulation.
-Self-contained drawing code: only the branch list in src/settings.toml
+Self-contained drawing code: only the branch list in models/settings.toml
 is read, to check that the drawn topology still matches the study.
 """
 from pathlib import Path
@@ -173,7 +173,7 @@ CTR_XLIM,CTR_YLIM=(0,14.85),(.18,4.85)
 
 
 def draw():
-    cfg=tomllib.loads((ROOT/'src/settings.toml').read_text())
+    cfg=tomllib.loads((ROOT/'models/settings.toml').read_text())
     plt.rcParams.update({'font.family':'STIXGeneral','mathtext.fontset':'stix',
                          'pdf.fonttype':42,'svg.fonttype':'none'})
     W=3.5

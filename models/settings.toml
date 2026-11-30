@@ -42,5 +42,5 @@
 ["seeds"]
 
 ["seeds"."main"]
-"pre" = "src/pre_seed.csv"
-"post" = "src/post_seed.csv"
+"pre" = "models/pre_seed.csv"
+"post" = "models/post_seed.csv"

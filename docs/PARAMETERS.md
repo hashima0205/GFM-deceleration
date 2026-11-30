@@ -1,6 +1,6 @@
 # Complete common parameter definitions
 
-Canonical inputs are [common.toml](../src/parameters.toml) and [cases.csv](../studies/time_domain/cases.csv). Only the case-level outer-control settings differ between the main cases. The quantities below use the shared model per-unit bases.
+Canonical inputs are [common.toml](../models/parameters.toml) and [cases.csv](../studies/time_domain/cases.csv). Only the case-level outer-control settings differ between the main cases. The quantities below use the shared model per-unit bases.
 
 ## Network
 

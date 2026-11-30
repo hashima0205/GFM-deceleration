@@ -1,5 +1,5 @@
 # One study: specified initial-state sections and physical fault trajectories.
-include(joinpath(@__DIR__,"../../src/study.jl"))
+include(joinpath(@__DIR__,"../../models/study.jl"))
 function projection(path,parts)
     writecsv(path,vcat(["sweep","duration_s","fault_G_pu","t_post_s","stage","theta_rad","df_Hz"],
         ["b$(b)_delta_rad" for b in BUS],["b$(b)_df_Hz" for b in BUS]),parts)

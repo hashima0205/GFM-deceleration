@@ -2,7 +2,7 @@
 
 | Paper content | Study / inputs | Saved figure | Redraw command |
 |---|---|---|---|
-| System and GFM model | [Physical parameters](../src/parameters.toml), [network settings](../src/settings.toml) | [System PDF](figures/system.pdf) | `python docs/figures/system.py` |
+| System and GFM model | [Physical parameters](../models/parameters.toml), [network settings](../models/settings.toml) | [System PDF](figures/system.pdf) | `python docs/figures/system.py` |
 | A/B/C time responses | [Time-domain study](../studies/time_domain/), `cases.csv`, `data/A`, `data/B`, `data/C` | [Time-response PDF](../studies/time_domain/figures/time_response_ABC.pdf) | `python studies/time_domain/plot.py` |
 | Case C pre-fault / clearing +1 s flows | Time-domain `data/C/observations.csv.gz` (network reconstructed at each snapshot) | [Pre-fault](../studies/time_domain/figures/C_pre_equilibrium.pdf), [post-fault](../studies/time_domain/figures/C_post_1s.pdf) | `python studies/time_domain/power_flow.py` |
 | VSM Case C basin / fault duration | [Basin study](../studies/basin/), `settings.toml` | [Basin PDF](../studies/basin/figures/vsm_basin_fault_duration.pdf) | `python studies/basin/plot.py` after CSV import |
