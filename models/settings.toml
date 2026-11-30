@@ -30,5 +30,5 @@
 ["seeds"]
 
 ["seeds"."main"]
-"pre" = "models/pre_seed.csv"
-"post" = "models/post_seed.csv"
+"pre" = "models/prefault_equilibrium_guess.csv"
+"post" = "models/postfault_equilibrium_guess.csv"

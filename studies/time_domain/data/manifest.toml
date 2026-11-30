@@ -11,7 +11,7 @@
 "models/gfm_dynamics.jl" = "c9ce2e694440f3e3055ed445c6af26706714b9c4db41d21a672d791f5b58fecd"
 "models/equilibria.jl" = "10cf2117a35b299e15fb53f1141a577d33c437a97539270819912666c634b2c7"
 "models/parameters.toml" = "5fddd23186015d7bb2dd5d018cdf334ccd561aada804331d57152f2687dfc409"
-"models/settings.toml" = "af1ff130abeb85f0aa6af4919d124c46c223d86b019710f06464c6c376f3b963"
+"models/settings.toml" = "ca431a0699e1a6312d7cd4db6b24a63fd8f8894833ed388e391870baaecb0ec9"
 
 ["files"]
 "studies/time_domain/data/A/equilibria.csv" = "1f2da3c5ffcfcac18cb664a59a8c73f398d2a2ccbe0b037554208eec8beee5e8"

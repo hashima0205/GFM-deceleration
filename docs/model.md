@@ -31,3 +31,5 @@ With `nu = (omega - omega0)/omega0`, `omega0 = 2 pi 60`, and `delta_dot = omega0
 Both use `tau_q Qf_dot = Q - Qf` and `Vref = Vset - Kq (Qf - Qset)`. When `D1 = D2 = 0`, the transformation `nu = mp (Pset - Pf)` gives `2H = tau_p/mp`; this identity alone is not independent validation.
 
 [Parameter and state details](PARAMETERS.md) · [Third-party components](third-party.md) · [Basin section definition](../studies/basin/README.md#section-definition-and-interpretation).
+
+The equilibrium solver starts from [prefault_equilibrium_guess.csv](../models/prefault_equilibrium_guess.csv) and [postfault_equilibrium_guess.csv](../models/postfault_equilibrium_guess.csv). These are initial guesses for the pre-fault and post-fault equilibria, respectively; each run saves the converged solutions as `data/<case>/pre_root.csv` and `post_root.csv`.
