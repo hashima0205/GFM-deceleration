@@ -1,11 +1,29 @@
 """Redraw the paper's A/B/C time responses from saved observations."""
 from pathlib import Path
-import argparse,csv
+import argparse,csv,tomllib
 import pandas as pd
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
-from postprocess import save_figure,case_info
+ROOT=Path(__file__).resolve().parents[2]
+REFERENCE=ROOT/'studies/time_domain/data'
+def case_info(tag,data=REFERENCE):
+    folder=Path(data).resolve()/tag
+    record=folder/'run_record.toml'
+    if record.is_file():
+        saved=tomllib.loads(record.read_text())
+        return saved['case'],tomllib.loads(saved['config_text'])
+    saved=tomllib.loads((REFERENCE/'manifest.toml').read_text())
+    return saved['cases'][tag],tomllib.loads(saved['config_text'])
+def safe_output(path):
+    path=Path(path).resolve()
+    protected=[ROOT/'models',ROOT/'docs',*[ROOT/'studies'/s/'data' for s in ['time_domain','basin']]]
+    if any(path.is_relative_to(p) for p in protected):raise ValueError(f'Figure output cannot replace numerical data or source: {path}')
+    path.parent.mkdir(parents=True,exist_ok=True);return path
+def save_figure(fig,path):
+    path=safe_output(path)
+    for ext in ['pdf','png']:fig.savefig(path.with_suffix('.'+ext),dpi=300,bbox_inches='tight')
+    plt.close(fig)
 
 # Presentation settings: edit these here; numerical settings belong to cases.csv.
 TIME_RANGE = (-0.2, 8.0)

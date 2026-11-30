@@ -7,10 +7,28 @@ import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from matplotlib.patches import Circle, FancyArrowPatch
-from postprocess import case_info,save_figure,study
+ROOT=Path(__file__).resolve().parents[2]
+REFERENCE=ROOT/'studies/time_domain/data'
+def case_info(tag,data=REFERENCE):
+    folder=Path(data).resolve()/tag
+    record=folder/'run_record.toml'
+    if record.is_file():
+        saved=tomllib.loads(record.read_text())
+        return saved['case'],tomllib.loads(saved['config_text'])
+    saved=tomllib.loads((REFERENCE/'manifest.toml').read_text())
+    return saved['cases'][tag],tomllib.loads(saved['config_text'])
+def safe_output(path):
+    path=Path(path).resolve()
+    protected=[ROOT/'models',ROOT/'docs',*[ROOT/'studies'/s/'data' for s in ['time_domain','basin']]]
+    if any(path.is_relative_to(p) for p in protected):raise ValueError(f'Figure output cannot replace numerical data or source: {path}')
+    path.parent.mkdir(parents=True,exist_ok=True);return path
+def save_figure(fig,path):
+    path=safe_output(path)
+    for ext in ['pdf','png']:fig.savefig(path.with_suffix('.'+ext),dpi=300,bbox_inches='tight')
+    plt.close(fig)
 
 # The circuit is deliberately specific to the four-GFM/eight-bus study.
-TOPOLOGY={j:tuple(p) for j,p in enumerate(study()["network"]["branches"],1)}
+TOPOLOGY={j:tuple(p) for j,p in enumerate(tomllib.loads((ROOT/"models/settings.toml").read_text())["network"]["branches"],1)}
 BARS={1:((5,11.7),(5,14.7)),4:((11,11.7),(11,14.7)),6:((17.5,15),(20.6,15)),7:((3.8,5.9),(3.8,9.6)),8:((8,9.5),(12.4,9.5)),2:((8,5.4),(12.4,5.4)),5:((16.6,9.5),(21,9.5)),3:((16.6,5.4),(21,5.4))}
 # Paths start at from_bus and end at to_bus, including the dogleg conductors.
 PATHS={1:[(5,13),(11,13)],2:[(11,13.9),(18,13.9),(18,15)],3:[(19.4,9.5),(19.4,15)],4:[(19.4,5.4),(19.4,9.5)],5:[(12,5.4),(12,4.2),(17.2,4.2),(17.2,5.4)],6:[(11.6,5.4),(11.6,6.7),(17.8,6.7),(17.8,9.5)],7:[(11,12.2),(17.8,12.2),(17.8,9.5)],8:[(10.4,5.4),(10.4,9.5)],9:[(8.8,5.4),(8.8,7),(3.8,7)],10:[(3.8,8.3),(8.5,8.3),(8.5,9.5)],11:[(17.2,9.5),(17.2,8.35),(11.6,8.35),(11.6,9.5)]}
