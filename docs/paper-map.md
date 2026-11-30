@@ -1,16 +1,12 @@
-# Manuscript-to-code correspondence
+# Paper-to-code map
 
-This initial map follows the current local manuscript, titled **Fault-induced Decelerating Loss of Synchronism in Multi-Grid-Forming Inverter Systems**. Figure numbers may change during revision; descriptive names and filenames identify the content. Final numerical agreement with the submission version remains to be reviewed.
-
-All paths below refer to the [paper study](../studies/). Run commands from the repository root.
-
-| Manuscript content | Settings / saved data | Saved figure | Reproduction entry point |
+| Paper content | Study / inputs | Saved figure | Redraw command |
 |---|---|---|---|
-| Eight-bus system and contingency | `inputs/common.toml`, `inputs/study.toml` | [system.pdf](figures/system.pdf) | `python docs/figures/system.py` |
-| Cases A/B/C and time responses | `inputs/cases.csv`; `results/A/`, `results/B/`, `results/C/` | [time_response_ABC.pdf](../studies/figures/paper/time_response_ABC.pdf) | `python studies/scripts/plot.py --only time` |
-| Case C power flow before the fault and 1 s after clearing | `results/power_flow/common_pre_equilibrium/`, `results/power_flow/C_post_1s/` | [pre-fault](../studies/figures/details/power_flow/C_pre_equilibrium.pdf), [post-fault](../studies/figures/details/power_flow/C_post_1s.pdf) | `python studies/scripts/plot_flow_comparison.py` |
-| Conditional initial-state sections and actual paths | `inputs/fault_basin.toml`; `results/fault_basins/` | [A](../studies/figures/paper/basin_A.pdf), [B](../studies/figures/paper/basin_B.pdf), [C](../studies/figures/paper/basin_C.pdf) | `python studies/scripts/plot.py --only basins` |
+| System and GFM model | [Physical parameters](../src/parameters.toml), [network settings](../src/settings.toml) | [System PDF](figures/system.pdf) | `python docs/figures/system.py` |
+| A/B/C time responses | [Time-domain study](../studies/time_domain/), `cases.csv`, `data/A`, `data/B`, `data/C` | [Time-response PDF](../studies/time_domain/figures/time_response_ABC.pdf) | `python studies/time_domain/plot.py` |
+| Case C pre-fault / clearing +1 s flows | Time-domain `data/flows/pre` and `data/flows/post_1s` | [Pre-fault](../studies/time_domain/figures/C_pre_equilibrium.pdf), [post-fault](../studies/time_domain/figures/C_post_1s.pdf) | `python studies/time_domain/power_flow.py` |
+| VSM Case C basin / fault duration | [Basin study](../studies/basin/), `settings.toml` | [Basin PDF](../studies/basin/figures/vsm_basin_fault_duration.pdf) | `python studies/basin/plot.py` after CSV import |
 
-To recompute time responses use `julia +1.12.5 --project=. studies/scripts/run.jl cases.csv A,B,C`. To recompute sections use `julia +1.12.5 --project=. studies/scripts/fault_basins.jl`. Section plots must be interpreted using the [section definitions](BASIN_VIEWS.md).
+The Basin row refers to the new 376-point figure. Its required archive is still missing; see the study's explicit data status. No old 43-point figure is substituted. Figure filenames identify manuscript content even if figure numbers change during editing.
 
-Supplementary damping comparisons, local sections, and historical source checks remain available inside the same study, with their scope described in the [detailed figure guide](DETAILS.md).
+Saved A/B/C observations are unchanged publication runs. New computations and figures go into each study's ignored `outputs/`. Historical validation runs, alternative initial-state sections and parameter searches are not part of the working publication tree.

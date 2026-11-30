@@ -1,13 +1,6 @@
-# Paper study
+# Publication studies
 
-Run all commands from the repository root. [Reproduction guide](../docs/reproduction.md) · [Paper-to-code map](../docs/paper-map.md).
+- [time_domain](time_domain/): the three A/B/C simulations, their time responses, and Case C power flows.
+- [basin](basin/): the VSM initial-state section and fault-duration comparison.
 
-| Location | Purpose |
-|---|---|
-| `inputs/` | Physical parameters, cases A/B/C, numerical settings, and prescribed initial-state sections |
-| `scripts/` | Simulation, plotting, and verification entry points |
-| `results/` | Saved states, observables, classifications, roots, and validation results |
-| `figures/` | Saved paper and supplementary figures; `catalog.toml` maps them to source datasets |
-| `provenance/` | Numerical identity catalogs, source fixtures, and technical audits |
-
-These directories form one study. They are retained together while the manuscript correspondence is reviewed; supplementary and historical checks are not presented as additional paper cases. New results go to the repository's `studies/outputs/` directory.
+Run commands from the repository root. Inputs and results are kept with the study they serve. Generated files go into each study's ignored `outputs/`. Shared physical/model settings are in [src](../src/); exploratory runs are not part of this publication tree.

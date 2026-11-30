@@ -2,89 +2,54 @@
 
 Implementation accompanying **Fault-induced Decelerating Loss of Synchronism in Multi-Grid-Forming Inverter Systems**.
 
-A common eight-bus model compares fault recovery and negative internal-angle rotation under Droop and virtual synchronous machine (VSM) control. The model retains LCL-filter and inner-controller dynamics, a current-command limiter, and network switching.
+Four grid-forming inverters in an eight-bus network are compared under Droop and VSM control. The model retains LCL filters, voltage/current PI controllers, a circular current-command limiter, and network switching.
 
-This repository is being aligned with the manuscript. The existing calculations and saved results are retained; the model explanation and manuscript-to-code correspondence are being organized. The documentation identifies the current scope and remaining verification.
+<p align="center"><img src="docs/figures/system.png" alt="Eight-bus network and GFM model" width="520"></p>
 
-## System and GFM model
+The fault is represented at the Bus 4 end of L7. The reference A/B/C runs apply it at 1.00 s and clear it at 1.15 s by removing the shunt and opening L7.
 
-<p align="center"><img src="docs/figures/system.png" alt="Pre-fault eight-bus network and GFM model" width="520"></p>
+## Paper and code
 
-All lines are connected in the pre-fault network. The lightning marker identifies the fault location at the Bus 4 end of L7; the fault is applied at 1.00 s and cleared at 1.15 s, when L7 (4–5) opens. The lower callout shows the common GFM control and electrical model. [Figure explanation and redraw command](docs/figure1.md).
+| Study | Paper content | Contents and commands |
+|---|---|---|
+| [Time domain](studies/time_domain/) | A/B/C time responses and Case C power-flow comparison | [Study guide](studies/time_domain/README.md) |
+| [Basin](studies/basin/) | VSM Case C: initial-state section and fault-duration comparison | [Study guide and data status](studies/basin/README.md) |
 
-## Start here
+`studies/` contains these two studies. Each keeps its own settings, scripts, reference data, figures, and ignored `outputs/`. Shared equations, physical parameters, solver settings, and classification rules are in [src](src/). Model documentation and the system drawing are in [docs](docs/).
 
-- [Model and assumptions](docs/model.md): what is simulated and where the equations are implemented.
-- [Reproduce the results](docs/reproduction.md): environment, commands, and output locations.
-- [Paper-to-code map](docs/paper-map.md): manuscript figures, inputs, saved data, and commands.
-
-## Repository layout
-
-| Location | Contents |
-|---|---|
-| [src](src/) | Shared model, integration, analysis, and plotting implementation |
-| [studies](studies/) | Paper study: settings, executable scripts, saved results, and figures |
-| [docs](docs/) | Model explanation, numerical verification, and reproducibility guidance |
-
-New calculations and plots go into `studies/outputs/` (ignored by Git); saved study data remain read-only.
+The paper's 376-point Basin figure is included, but its point/trajectory CSV archive has not yet been supplied to this repository. Replotting that figure requires importing the archive described in the Basin guide. The old 43-point section is not used as a replacement.
 
 ## Environment setup
 
-The simulation inputs, implementation, and saved reference results are included in this repository. Install the tools below, then run the setup commands from the repository root. No files from another research workspace are required. Internet access is needed for the initial installation of Julia and dependency packages.
+Prerequisites: Julia **1.12.5**, Python **3.12+** with `venv` and `pip`, a Bash-compatible shell, and `gzip`. On Windows, use WSL for these commands. Internet access is needed for the initial dependency installation. Run commands from the repository root.
 
-Prerequisites:
-
-- Julia **1.12.5**. The commands below use Juliaup to select this version.
-- Python **3.11 or later**, with `venv` and `pip`, for plotting and saved-data checks.
-- A Bash-compatible shell and the `gzip` executable for Julia simulation workflows. On Windows, use WSL for these commands.
-
-The environment is defined by three files:
-
-| File | Role |
+| File | Purpose |
 |---|---|
-| [Project.toml](Project.toml) | Declares the Julia dependencies and compatibility requirements used by Julia's package manager, `Pkg` |
-| [Manifest.toml](Manifest.toml) | Records the resolved Julia dependency versions, including transitive dependencies, for reproduction |
-| [requirements.txt](requirements.txt) | Pins the Python packages used for plotting and analysis |
-
-Keep both Julia files when reproducing the calculations. `--project=.` selects this repository's environment; `Pkg.instantiate()` installs the dependencies recorded in the manifest. These files manage the execution environment; the repository does not need to be installed as a registered Julia package.
-
-### Julia environment
-
-With Juliaup installed:
+| [Project.toml](Project.toml) | Julia dependencies and compatibility requirements |
+| [Manifest.toml](Manifest.toml) | Exact resolved Julia dependency versions, including transitive dependencies |
+| [requirements.txt](requirements.txt) | Pinned Python plotting/data packages, including SciPy for Basin triangulation |
 
 ```bash
 juliaup add 1.12.5
 julia +1.12.5 --project=. -e 'using Pkg; Pkg.instantiate()'
-```
-
-If Julia 1.12.5 is installed directly, replace `julia +1.12.5` with that installation's `julia` command.
-
-### Python environment
-
-```bash
 python3 -m venv .venv
 . .venv/bin/activate
 python -m pip install -r requirements.txt
 ```
 
-Activate `.venv` again in each new shell before running the Python commands. Python-only replotting does not require the Julia environment.
+If Julia 1.12.5 was installed directly, use that installation's `julia` instead of `julia +1.12.5`. Keep both Julia environment files. `--project=.` selects this repository; `Pkg.instantiate()` installs its recorded dependencies. No installation as a registered Julia package is needed. Activate `.venv` in each new shell for Python commands.
 
-## Run the calculations
-
-Redraw the saved time responses:
+## Reproduce
 
 ```bash
-python studies/scripts/plot.py --only time
+# Redraw the saved A/B/C time responses; no Julia integration needed.
+python studies/time_domain/plot.py
+
+# Recompute the three publication cases, or select just C with --case C.
+OPENBLAS_NUM_THREADS=1 julia +1.12.5 --project=. studies/time_domain/run.jl
+
+# Check equations and the full saved 1000 s classifications.
+OPENBLAS_NUM_THREADS=1 julia +1.12.5 --project=. src/check.jl
 ```
 
-This redraws saved time responses into `studies/outputs/figures/paper/`; it does not run a simulation.
-
-Recompute case C with the Julia environment prepared above:
-
-```bash
-OPENBLAS_NUM_THREADS=1 julia +1.12.5 --project=. studies/scripts/run.jl cases.csv C
-```
-
-The new simulation results are written to `studies/outputs/runs/C/`. The saved reference results are not overwritten. Dependency versions are pinned for reproduction, but floating-point results can differ slightly across platforms; use the documented numerical checks when comparing results.
-
-See the [reproduction guide](docs/reproduction.md) for phase-plane calculations and validation. Third-party component scope and license notices are in [third-party components](docs/third-party.md).
+New files go into the corresponding study's `outputs/`; reference data/figures are protected. Use `--output` to select a new run directory when results already exist. The [paper map](docs/paper-map.md) lists all figure commands and the Basin data dependency. [Model and assumptions](docs/model.md) · [Third-party components](docs/third-party.md).

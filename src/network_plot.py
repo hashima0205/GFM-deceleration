@@ -1,5 +1,5 @@
 """Single-line renderer for the shared eight-bus network; geometry derived from the VSM source.
-Power data are exported by studies/scripts/power_flow.py from saved states.
+The publication flow snapshots are drawn by studies/time_domain/power_flow.py.
 """
 from __future__ import annotations
 import argparse
@@ -174,19 +174,3 @@ def draw_single_line(buses,lines,meta,summary,*,schematic=False,flow='both',digi
         fig.text(.5,.023,f'GFM {summary["GFM_terminal_P_pu"]:.{digits}f} + grid {summary["slack_P_pu"]:+.{digits}f} = load {summary["load_P_pu"]:.{digits}f} + fault {summary["fault_P_pu"]:.{digits}f} + line losses {summary["line_P_loss_pu"]:.{digits}f} pu',ha='center',fontsize=9)
     fig.subplots_adjust(left=.015,right=.985,bottom=.095 if not schematic else .03,top=.91)
     return fig
-
-
-def main():
-    parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--input',type=Path,default=ROOT/'studies/results/power_flow/common_pre_equilibrium',help='Exported voltages.csv / branches.csv / metadata.csv directory')
-    parser.add_argument('--output',type=Path,default=ROOT/'studies/outputs/figures',help='Output directory; reference figures are not overwritten')
-    parser.add_argument('--schematic-only',action='store_true',help='Draw only circuit symbols and labels')
-    parser.add_argument('--flow',choices=['both','p','q','none'],default='both')
-    parser.add_argument('--digits',type=int,choices=range(2,7),default=3)
-    parser.add_argument('--title')
-    args=parser.parse_args();b,l,m,total=load_snapshot(args.input)
-    fig=draw_single_line(b,l,m,total,schematic=args.schematic_only,flow=args.flow,digits=args.digits,title=args.title)
-    save_figure(fig,ROOT/'studies/figures/details/power_flow'/args.input.name)
-    print('Created figure from',args.input)
-
-if __name__=='__main__':main()

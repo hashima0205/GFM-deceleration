@@ -7,5 +7,4 @@
 *.csv.gz binary
 *.png binary
 *.pdf binary
-/studies/provenance/reference_results/*.csv -text whitespace=cr-at-eol
 docs/licenses/PowerDynamics.txt conflict-marker-size=64

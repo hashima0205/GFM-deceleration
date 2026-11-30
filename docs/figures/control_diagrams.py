@@ -6,7 +6,7 @@ Run from any directory:
     python docs/figures/control_diagrams.py --output <dir>
 
 Requires only matplotlib. Produces compact monochrome 400 dpi PNG diagrams.
-Source: src/dynamics.jl (machine and rhs!), studies/inputs/common.toml.
+Source: src/dynamics.jl (machine and rhs!), src/parameters.toml.
 The diagrams show one inverter; parameters remain symbolic. P/Q are measured
 at Vc, Ig, not at the terminal bus. nu is per-unit frequency deviation.
 The shared inner-control diagram uses the present Rvirt = Xvirt = 0 setting.

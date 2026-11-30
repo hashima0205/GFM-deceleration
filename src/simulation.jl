@@ -6,8 +6,8 @@ function solvepart(y,s,a,b;strict=false,step=.02)
        saveat=ts,save_everystep=false,dense=false,maxiters=p["maxiters"])
 end
 
-function run_case(row;strict=false,horizon=nothing,save=true,output=joinpath(ROOT,"studies/outputs/runs"))
- c=load_config(joinpath(ROOT,"studies/inputs",row["config"]),row)
+function run_case(row;strict=false,horizon=nothing,save=true,output=joinpath(ROOT,"studies/time_domain/outputs"))
+ c=load_config(joinpath(ROOT,"src/parameters.toml"),row)
  tag=row["case"]*(strict ? "_strict" : "");dir=joinpath(output,tag)
  h=horizon===nothing ? parse(Float64,row["horizon"]) : horizon
  prepare_output(dir,row;kind="case",options=Dict("strict"=>strict,"horizon"=>h))
@@ -21,7 +21,7 @@ function run_case(row;strict=false,horizon=nothing,save=true,output=joinpath(ROO
  @assert max(ep,eq)<1e-8
  evpre=spectrum(y0,pre_s);evpost=spectrum(target,post_s)
  @assert maximum(real.(evpre))<0 && maximum(real.(evpost))<0
- if row["config"]=="common.toml";@assert c.B>0 && abs(voltages(y0,pre_s)[5])>=STUDY["initialization"]["minimum_prefault_load_voltage_pu"];end
+ if row["config"]=="parameters.toml";@assert c.B>0 && abs(voltages(y0,pre_s)[5])>=STUDY["initialization"]["minimum_prefault_load_voltage_pu"];end
  writecsv(joinpath(dir,"equilibria.csv"),["stage","residual","max_real_eigen","unstable_modes"],[("pre",ep,maximum(real.(evpre)),sum(real.(evpre).>1e-7)),("post",eq,maximum(real.(evpost)),sum(real.(evpost).>1e-7))])
  writedlm(joinpath(dir,"pre_root.csv"),y0,',');writedlm(joinpath(dir,"post_root.csv"),target,',')
  writedlm(joinpath(dir,"post_root_legacy.csv"),native_to_legacy(target,post_s),',')

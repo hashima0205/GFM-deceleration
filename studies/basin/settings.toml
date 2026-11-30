@@ -1,0 +1,7 @@
+case = "C"
+fault_durations_s = [0.15, 0.5]
+fault_conductance_pu = 20.0
+horizon_s = 1000.0
+strict = true
+expected_paper_points = 376
+projection_horizon_s = 30.0

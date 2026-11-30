@@ -1,2 +1,0 @@
-max_algebraic_residual,max_differential_jump,max_washout_jump,reltol,abstol,dtmax_s,regular_post_save_s,horizon_s,runtime_s
-6.268828864248303e-15,0.0,0.0,1.0e-9,1.0e-11,0.005,0.02,1000.0,21.327751874923706
