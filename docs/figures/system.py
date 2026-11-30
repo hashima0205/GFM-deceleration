@@ -149,7 +149,7 @@ def control(ax):
     wire(ax,[(xc+.6,bottom),(xc+.6,yl+hl/2)],arrow=True)
     text(ax,xc+.75,(bottom+yl+hl/2)/2,r'$v^*_{dq}$',6.8,ha='left')
     # Network interface: the grid-side filter current is injected, and the
-    # network solution returns the terminal-bus voltage (voltage() in network.jl).
+    # network solution returns the terminal-bus voltage (voltage() in network_model.jl).
     wire(ax,[(right,yl+.24),(right+.9,yl+.24)],arrow=True)
     wire(ax,[(right+.9,yl-.24),(right,yl-.24)],arrow=True)
     text(ax,right+.45,yl+.55,r'$I_{\rm g}$',6.8)

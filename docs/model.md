@@ -5,7 +5,7 @@ The balanced averaged model contains four grid-forming inverters at buses 1/2/3/
 | Component | Implementation |
 |---|---|
 | Typed parameters, state ordering, coordinate definitions | [model.jl](../models/model.jl), [parameters.toml](../models/parameters.toml) |
-| Network stages and exact algebraic-voltage solution | [network.jl](../models/network.jl) |
+| Network stages and exact algebraic-voltage solution | [network_model.jl](../models/network_model.jl) |
 | LCL, PI loops, limiter, Droop, VSM and washout | [gfm_dynamics.jl](../models/gfm_dynamics.jl) |
 | Equilibria, observations, Jacobian and spectrum | [equilibria.jl](../models/equilibria.jl) |
 | Shared time integration | [simulation.jl](../models/simulation.jl) |

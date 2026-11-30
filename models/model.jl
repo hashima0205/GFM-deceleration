@@ -81,7 +81,7 @@ function load_config(path,case)
            a["G"],a["B"],a["fault_G"],a["fault_on"],a["clearing"])
 end
 
-include("network.jl")
+include("network_model.jl")
 include("gfm_dynamics.jl")
 include("equilibria.jl")
 end
