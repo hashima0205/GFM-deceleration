@@ -3,7 +3,7 @@
 This study contains the paper's A/B/C comparison and the Case C pre-fault / clearing +1 s power-flow pair. A and B use Droop with `tau_p = 0.02 s` and `1 s`; C uses VSM with `H = 2.5 s`, `D1 = 0`, `D2 = 100`, `omega_D = 50 s^-1`. See [cases.csv](cases.csv).
 
 ```text
-cases.csv + models/parameters.toml + models/settings.toml
+cases.csv + models/parameters.toml
                        ↓ run.jl
                   data/A, B, C
                        ↓ plot_time_series.py / plot_power_flow.py

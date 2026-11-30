@@ -28,7 +28,7 @@ def save_figure(fig,path):
     plt.close(fig)
 
 # The circuit is deliberately specific to the four-GFM/eight-bus study.
-TOPOLOGY={j:tuple(p) for j,p in enumerate(tomllib.loads((ROOT/"models/settings.toml").read_text())["network"]["branches"],1)}
+TOPOLOGY={j:tuple(p) for j,p in enumerate(tomllib.loads((ROOT/"models/parameters.toml").read_text())["network"]["branches"],1)}
 BARS={1:((5,11.7),(5,14.7)),4:((11,11.7),(11,14.7)),6:((17.5,15),(20.6,15)),7:((3.8,5.9),(3.8,9.6)),8:((8,9.5),(12.4,9.5)),2:((8,5.4),(12.4,5.4)),5:((16.6,9.5),(21,9.5)),3:((16.6,5.4),(21,5.4))}
 # Paths start at from_bus and end at to_bus, including the dogleg conductors.
 PATHS={1:[(5,13),(11,13)],2:[(11,13.9),(18,13.9),(18,15)],3:[(19.4,9.5),(19.4,15)],4:[(19.4,5.4),(19.4,9.5)],5:[(12,5.4),(12,4.2),(17.2,4.2),(17.2,5.4)],6:[(11.6,5.4),(11.6,6.7),(17.8,6.7),(17.8,9.5)],7:[(11,12.2),(17.8,12.2),(17.8,9.5)],8:[(10.4,5.4),(10.4,9.5)],9:[(8.8,5.4),(8.8,7),(3.8,7)],10:[(3.8,8.3),(8.5,8.3),(8.5,9.5)],11:[(17.2,9.5),(17.2,8.35),(11.6,8.35),(11.6,9.5)]}
@@ -192,7 +192,8 @@ def snapshot(data,case,stage,post_time=1.0):
     folder=Path(data)/case
     row,cfg=case_info(case,data)
     record=folder/'run_record.toml'
-    if record.is_file():settings=tomllib.loads(tomllib.loads(record.read_text())['study_text'])
+    if 'network' in cfg:settings=cfg
+    elif record.is_file():settings=tomllib.loads(tomllib.loads(record.read_text())['study_text'])
     else:settings=tomllib.loads(tomllib.loads((Path(data)/'manifest.toml').read_text())['study_text'])
     network=settings['network'];buses=network['gfm_buses']
     fields=['stage','t_absolute_s','t_post_s',*[f'b{b}_{key}' for b in buses for key in ['Ig_r_pu','Ig_i_pu','U_r_pu','U_i_pu']]]

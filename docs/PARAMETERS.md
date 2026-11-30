@@ -1,6 +1,6 @@
 # Complete common parameter definitions
 
-Canonical inputs are [common.toml](../models/parameters.toml) and [cases.csv](../studies/time_domain/cases.csv). Only the case-level outer-control settings differ between the main cases. The quantities below use the shared model per-unit bases.
+Canonical inputs are [parameters.toml](../models/parameters.toml) and [cases.csv](../studies/time_domain/cases.csv). Only the case-level outer-control settings differ between the main cases. The quantities below use the shared model per-unit bases.
 
 ## Network
 
@@ -104,3 +104,5 @@ The legacy 66-state ordering is provided only for source comparison. In legacy-c
 `observations.csv.gz` contains individual internal angle/frequency, Vc, terminal U, If/Ig magnitudes, P/Q at the measurement and terminal positions, pre/post-limit dq current commands, limiter scale/active flag, Qf, native ν and VSM z. `Pfilter_pu` is NaN for VSM by design. Complex terminal U and Ig are also saved for independent network-power reconstruction. NaN in inactive, explicitly named fields is not a solver failure.
 
 The pre-fault stable state initializes every physical/PI/filter state; VSM z starts at ν=0. At fault application/clearing, all differential states are inherited exactly. The algebraic bus voltages may jump. The fault is applied in three explicit integration segments, with no time smoothing or shift of either switch.
+
+`models/parameters.toml` also contains the `[network]`, `[solver]`, `[initialization]` and `[seeds]` sections: topology, integration tolerances and sampling intervals, initialization checks, and equilibrium initial-guess paths. Basin-specific fault durations and classification thresholds remain in `studies/basin/settings.toml`.

@@ -1,3 +1,4 @@
+# Shared physical parameters, network topology and numerical settings.
 G = 2.268230115233306
 B = 1.0
 fault_G = 20.0
@@ -112,3 +113,38 @@ lines = [[0.1209434790198695, 0.4513672085462936], [0.05140712362360391, 0.19185
 "vsrc₊X_virt" = 0.0
 "vsrc₊filter₊connected" = 1.0
 "vsrc₊ω0" = 376.99111843077515
+
+# Network topology, solver and equilibrium initialization.
+["network"]
+"gfm_buses" = [1, 2, 3, 7]
+"remote_buses" = [2, 3, 7]
+"slack_bus" = 6
+"load_bus" = 5
+"fault_bus" = 4
+"opened_lines" = [7]
+"branches" = [[1, 4], [4, 6], [5, 6], [3, 5], [2, 3], [2, 5], [4, 5], [2, 8], [2, 7], [7, 8], [5, 8]]
+"command_norm_regularizer" = 1e-06
+
+["solver"]
+"reltol" = 1e-09
+"abstol" = 1e-11
+"dtmax_s" = 0.005
+"maxiters" = 100000000
+"strict_reltol" = 1e-10
+"strict_abstol" = 1e-12
+"strict_dtmax_s" = 0.0025
+"pre_save_s" = 0.01
+"fault_save_s" = 0.0005
+"post_save_s" = 0.02
+
+["cases"]
+"main" = ["A", "B", "C"]
+
+["initialization"]
+"minimum_prefault_load_voltage_pu" = 0.98
+
+["seeds"]
+
+["seeds"."main"]
+"pre" = "models/prefault_equilibrium_guess.csv"
+"post" = "models/postfault_equilibrium_guess.csv"

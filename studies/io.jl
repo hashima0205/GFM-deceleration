@@ -20,8 +20,7 @@ function prepare_output(dir,row;kind,section=nothing,options=Dict())
     isdir(dir) && !isempty(readdir(dir)) && error("Data exist: $dir. Choose another --data directory.")
     mkpath(dir)
     record=Dict("kind"=>kind,"case"=>row,"options"=>options,
-                "config_text"=>read(PARAMETERS_FILE,String),
-                "study_text"=>read(joinpath(ROOT,"models/settings.toml"),String))
+                "config_text"=>read(PARAMETERS_FILE,String))
     section===nothing || (record["section_text"]=read(joinpath(ROOT,section),String))
     open(joinpath(dir,"run_record.toml"),"w") do io;TOML.print(io,record);end
 end
