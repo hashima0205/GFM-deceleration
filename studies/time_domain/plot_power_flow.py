@@ -239,8 +239,10 @@ def main():
     p.add_argument('--case',default='C')
     p.add_argument('--post-time',type=float,default=1.0)
     a=p.parse_args()
-    for stage,name in [('pre',f'power_flow_{a.case}_prefault'),
-                       ('post',f'power_flow_{a.case}_postfault_{a.post_time:g}s')]:
+    control = case_info(a.case, a.data)[0]['control'].lower()
+    name_prefix = control if control == 'vsm' else f'{control}_{a.case.lower()}'
+    for stage,name in [('pre',f'power_flow_{name_prefix}_prefault'),
+                       ('post',f'power_flow_{name_prefix}_postfault_{a.post_time:g}s')]:
         result=snapshot(a.data,a.case,stage,a.post_time)
         save_figure(draw_single_line(*result),a.figures/name)
         print(f"{name}: power-balance residual {result[3]['P_balance_error_pu']:.3g} pu")
