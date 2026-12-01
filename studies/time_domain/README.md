@@ -55,11 +55,11 @@ python studies/time_domain/plot_time_series.py --layout both
 
 | Output (PDF and PNG) | Content |
 |---|---|
-| `figures/time_response_ABC` | A/B/C overlaid on one axis: arithmetic means of the unwrapped angle changes at buses 2/3/7. |
+| `figures/time_response_angle` | A/B/C overlaid on one axis: arithmetic means of the unwrapped angle changes at buses 2/3/7. |
 | `figures/vsm_electrical_response` | Case C terminal-voltage magnitude, grid-side-current magnitude and primary-control active-power feedback. |
 | `figures/time_response_overview` | Four-panel alternative: one mean-angle comparison and three Case C electrical panels. |
 
-These are layout candidates; the manuscript has not been replaced. Unlike the old manuscript figure, the horizontal axis now uses **absolute simulation time**, 0–9.15 s, matching the latest upstream plots. The gray band marks the 1.00–1.15 s fault. The angle is the continuous, unwrapped internal angle relative to the infinite bus, with each unit's pre-fault value subtracted: `delta_i(t) - delta_i(0)`. For each case, the plotted curve is the arithmetic mean of these angle changes over buses 2/3/7 (the three load-side GFMs), without wrapping or circular averaging. Bus 1 is excluded from the angle comparison and retained in the VSM electrical panels. No outcome classification is performed. This extends the upstream Droop mean-angle comparison to all three control cases on the same axis.
+These are layout candidates; the manuscript has not been replaced. Unlike the old manuscript figure, the horizontal axis now uses **absolute simulation time**, 0–10 s, matching the latest upstream plots. The gray band marks the 1.00–1.15 s fault. The angle is the continuous, unwrapped internal angle relative to the infinite bus, with each unit's pre-fault value subtracted: `delta_i(t) - delta_i(0)`. For each case, the plotted curve is the arithmetic mean of these angle changes over buses 2/3/7 (the three load-side GFMs), without wrapping or circular averaging. Bus 1 is excluded from the angle comparison and retained in the VSM electrical panels. No outcome classification is performed. This extends the upstream Droop mean-angle comparison to all three control cases on the same axis.
 
 `U_pu` is the GFM terminal-bus voltage magnitude; `Ig_pu` is the grid-side LCL current magnitude. `Pcap_pu = Re(VC * conj(Ig))` is the capacitor-side active power used by the primary controller and the paper's control equations, not the terminal power used in the power-flow diagrams. Gray horizontal dotted lines in the power panel mark the 0.5/0.4 pu active-power setpoints.
 
@@ -71,3 +71,5 @@ Suggested captions (adapt to the chosen layout):
 - **VSM electrical response:** Case C terminal-voltage magnitudes, grid-side-current magnitudes and capacitor-side active-power feedback. Colors, markers and line styles identify individual GFMs at buses 1/2/3/7; the angle-comparison legend instead identifies control cases. The dotted power references are the active-power setpoints. The current-reference limiter does not directly bound the plotted grid-side currents.
 
 The power-flow figures are named `power_flow_C_prefault.{pdf,png}` and `power_flow_C_postfault_1s.{pdf,png}`. They contain no figure title or control-setting header; the case and snapshot time belong in the manuscript caption. The post-fault filename measures time from fault clearing.
+
+The angle figure uses a compact 3.50 × 1.75 in canvas, time limits 0–10 s and angle limits −20 to 5 rad. “Mean angle change” means `(1/3) * sum(delta_i(t) - delta_i(0))` over buses 2, 3 and 7. The bar formerly denoted this arithmetic mean and Delta denoted subtraction of the pre-fault initial angle; the axis now spells out the quantity. Curves below −20 rad leave the visible window; the numerical values remain unchanged.

@@ -33,7 +33,7 @@ def save_figure(fig,path):
     plt.close(fig)
 
 # Paper presentation settings. Time is absolute, matching the upstream figures.
-POST_CLEARING_WINDOW = 8.0
+PLOT_STOP_S = 10.0
 BUS_STYLES = {
     1: ("#202020", "o", "-"),
     2: ("#005d91", "s", "--"),
@@ -50,21 +50,19 @@ COLUMN_WIDTH = 3.50
 WIDE_WIDTH = 7.16
 
 
-def control_title(row):
-    if row['control'] == 'Droop':
-        return f"{row['case']}: Droop, " + r'$\tau_p=' + f"{float(row['taup']):g}" + '$ s'
-    return f"{row['case']}: VSM, " + r'$H=' + f"{float(row['H']):g}" + '$ s'
-
-
 def read_window(folder, stop):
     fields = ['t_absolute_s', *[f'b{b}_{field}' for b in BUS_STYLES
               for field in ['delta_rad', 'U_pu', 'Ig_pu', 'Pcap_pu']]]
     chunks = []
     for part in pd.read_csv(folder/'observations.csv.gz', usecols=fields, chunksize=2048,
                             float_precision='round_trip'):
-        chunks.append(part[part.t_absolute_s <= stop + 1e-10])
         if part.t_absolute_s.iloc[-1] > stop:
+            # Retain the first sample beyond the edge so the line reaches stop
+            # even when stop lies between regular saved sampling instants.
+            end = part.t_absolute_s.searchsorted(stop, side='right') + 1
+            chunks.append(part.iloc[:end])
             break
+        chunks.append(part)
     return pd.concat(chunks, ignore_index=True)
 
 
@@ -108,10 +106,13 @@ def phase_comparison(ax, rows, configs, data, stop):
         ax.plot(t, mean_angle_change(data[case]), color=color, ls=style, lw=1.1,
                 marker=marker, markersize=2.8, markeredgewidth=.6,
                 markerfacecolor='white', markevery=marks,
-                label=control_title(rows[case]), zorder=3)
-    ax.set_ylim(-30, 2)
-    ax.set_ylabel(r'$\overline{\Delta\delta}$ (rad)')
-    ax.legend(loc='lower left', frameon=False, fontsize=7.3, handlelength=2.5)
+                label=(f'{case}: ' + r'$\tau_p=' + f"{float(rows[case]['taup']):g}" + '$ s')
+                      if rows[case]['control'] == 'Droop' else f'{case}: VSM', zorder=3)
+    ax.set_ylim(-20, 5)
+    ax.set_yticks([-20, -10, 0, 5])
+    ax.set_ylabel('Mean angle change (rad)')
+    ax.legend(loc='upper left', ncol=3, frameon=False, fontsize=7,
+              handlelength=1.5, handletextpad=.4, columnspacing=.8)
 
 
 def electrical_panel(ax, field, config, data, stop):
@@ -134,11 +135,11 @@ def add_legend(fig, ax):
 
 
 def draw_columns(rows, configs, data, stop, output):
-    fig, ax = plt.subplots(figsize=(COLUMN_WIDTH, 2.35))
+    fig, ax = plt.subplots(figsize=(COLUMN_WIDTH, 1.75))
     phase_comparison(ax, rows, configs, data, stop)
     ax.set_xlabel(r'Time, $t$ (s)')
-    fig.subplots_adjust(left=.18, right=.98, bottom=.19, top=.96)
-    save_figure(fig, output/'time_response_ABC')
+    fig.subplots_adjust(left=.18, right=.98, bottom=.27, top=.97)
+    save_figure(fig, output/'time_response_angle')
 
     fig, axes = plt.subplots(3, 1, figsize=(COLUMN_WIDTH, 3.8), sharex=True)
     for ax, field in zip(axes, ['U_pu', 'Ig_pu', 'Pcap_pu']):
@@ -176,7 +177,7 @@ def main():
     for case in cases:
         rows[case], configs[case] = case_info(case, a.data)
     reference = configs['C']
-    stop = round(reference['clearing'] + POST_CLEARING_WINDOW, 12)
+    stop = PLOT_STOP_S
     for case in cases:
         if any(configs[case][k] != reference[k] for k in ['fault_on', 'clearing']):
             raise ValueError('The comparison expects the same fault times for all cases')
