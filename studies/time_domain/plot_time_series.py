@@ -1,7 +1,6 @@
 """Redraw the paper's A/B/C time responses from saved observations."""
 from pathlib import Path
 import argparse,csv,tomllib,tempfile
-import numpy as np
 from matplotlib.ticker import MaxNLocator, MultipleLocator
 import pandas as pd
 import matplotlib
@@ -35,16 +34,16 @@ def save_figure(fig,path):
 # Paper presentation settings. Time is absolute, matching the upstream figures.
 PLOT_STOP_S = 10.0
 BUS_STYLES = {
-    1: ("#202020", "o", "-"),
-    2: ("#005d91", "s", "--"),
-    3: ("#9c4300", "^", ":"),
-    7: ("#00634c", "D", "-."),
+    1: ("#202020", "-"),
+    2: ("#005d91", "--"),
+    3: ("#9c4300", ":"),
+    7: ("#00634c", "-."),
 }
 REMOTE_BUSES = (2, 3, 7)
 CASE_STYLES = {
-    "A": ("#202020", "o", "-"),
-    "B": ("#005d91", "s", "--"),
-    "C": ("#9c4300", "^", "-."),
+    "A": ("#202020", "-"),
+    "B": ("#005d91", "--"),
+    "C": ("#9c4300", "-."),
 }
 COLUMN_WIDTH = 3.50
 WIDE_WIDTH = 7.16
@@ -80,15 +79,12 @@ def setup_axis(ax, config, stop):
 
 def traces(ax, data, field):
     t = data.t_absolute_s.to_numpy()
-    for j, (bus, (color, marker, style)) in enumerate(BUS_STYLES.items()):
+    for bus, (color, style) in BUS_STYLES.items():
         values = data[f'b{bus}_{field}'].to_numpy()
         if field == 'delta_rad':
             values = values - values[0]
-        marks = np.searchsorted(t, 1.7 + .20*j + 1.61*np.arange(5))
-        marks = marks[marks < len(t)].tolist()
-        ax.plot(t, values, color=color, ls=style, lw=.95, marker=marker,
-                markersize=2.8, markeredgewidth=.6, markerfacecolor='white',
-                markevery=marks, label=f'Bus {bus}', zorder=3)
+        ax.plot(t, values, color=color, ls=style, lw=.95,
+                label=f'Bus {bus}', zorder=3)
 
 
 def mean_angle_change(data):
@@ -98,19 +94,15 @@ def mean_angle_change(data):
 
 def phase_comparison(ax, rows, configs, data, stop):
     setup_axis(ax, configs['C'], stop)
-    for j, case in enumerate(['A', 'B', 'C']):
+    for case in ['A', 'B', 'C']:
         t = data[case].t_absolute_s.to_numpy()
-        color, marker, style = CASE_STYLES[case]
-        marks = np.searchsorted(t, 2.0 + .2*j + 1.8*np.arange(4))
-        marks = marks[marks < len(t)].tolist()
+        color, style = CASE_STYLES[case]
         ax.plot(t, mean_angle_change(data[case]), color=color, ls=style, lw=1.1,
-                marker=marker, markersize=2.8, markeredgewidth=.6,
-                markerfacecolor='white', markevery=marks,
                 label=(f'{case}: ' + r'$\tau_p=' + f"{float(rows[case]['taup']):g}" + '$ s')
                       if rows[case]['control'] == 'Droop' else f'{case}: VSM', zorder=3)
     ax.set_ylim(-20, 5)
     ax.set_yticks([-20, -10, 0, 5])
-    ax.set_ylabel('Mean angle change (rad)')
+    ax.set_ylabel('Mean angle change / rad')
     ax.legend(loc='upper left', ncol=3, frameon=False, fontsize=7,
               handlelength=1.5, handletextpad=.4, columnspacing=.8)
 
@@ -118,8 +110,8 @@ def phase_comparison(ax, rows, configs, data, stop):
 def electrical_panel(ax, field, config, data, stop):
     setup_axis(ax, config, stop)
     traces(ax, data, field)
-    labels = {'U_pu': r'$|U_i|$ (pu)', 'Ig_pu': r'$|I_{g,i}|$ (pu)',
-              'Pcap_pu': r'$P_i$ (pu)'}
+    labels = {'U_pu': r'$|U_i|$ / pu', 'Ig_pu': r'$|I_{g,i}|$ / pu',
+              'Pcap_pu': r'$P_i$ / pu'}
     ax.set_ylabel(labels[field])
     if field == 'Pcap_pu':
         for command in sorted({m['droop₊Pset'] for m in config['machines']}):
@@ -135,16 +127,16 @@ def add_legend(fig, ax):
 
 
 def draw_columns(rows, configs, data, stop, output):
-    fig, ax = plt.subplots(figsize=(COLUMN_WIDTH, 1.75))
+    fig, ax = plt.subplots(figsize=(COLUMN_WIDTH, 1.35))
     phase_comparison(ax, rows, configs, data, stop)
-    ax.set_xlabel(r'Time, $t$ (s)')
-    fig.subplots_adjust(left=.18, right=.98, bottom=.27, top=.97)
+    ax.set_xlabel('Time / s')
+    fig.subplots_adjust(left=.18, right=.98, bottom=.32, top=.96)
     save_figure(fig, output/'time_response_angle')
 
     fig, axes = plt.subplots(3, 1, figsize=(COLUMN_WIDTH, 3.8), sharex=True)
     for ax, field in zip(axes, ['U_pu', 'Ig_pu', 'Pcap_pu']):
         electrical_panel(ax, field, configs['C'], data['C'], stop)
-    axes[-1].set_xlabel(r'Time, $t$ (s)')
+    axes[-1].set_xlabel('Time / s')
     add_legend(fig, axes[0])
     fig.subplots_adjust(left=.18, right=.98, bottom=.11, top=.88, hspace=.40)
     save_figure(fig, output/'vsm_electrical_response')
@@ -157,7 +149,7 @@ def draw_wide(rows, configs, data, stop, output):
                          ['U_pu', 'Ig_pu', 'Pcap_pu']):
         electrical_panel(ax, field, configs['C'], data['C'], stop)
     for ax in axes[-1]:
-        ax.set_xlabel(r'Time, $t$ (s)')
+        ax.set_xlabel('Time / s')
     add_legend(fig, axes[0, 1])
     fig.subplots_adjust(left=.085, right=.99, bottom=.11, top=.88, hspace=.28, wspace=.27)
     save_figure(fig, output/'time_response_overview')
