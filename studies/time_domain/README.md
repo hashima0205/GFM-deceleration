@@ -69,3 +69,5 @@ Suggested captions (adapt to the chosen layout):
 
 - **Angles:** Mean unwrapped internal-angle changes for A (Droop, `taup = 0.02 s`), B (Droop, `taup = 1 s`), and C (VSM). Each curve is the arithmetic mean of `delta_i(t) - delta_i(0)` over GFMs at buses 2, 3 and 7. The gray interval denotes the fault from 1.00 to 1.15 s; L7 opens at clearing. Time is measured from simulation start.
 - **VSM electrical response:** Case C terminal-voltage magnitudes, grid-side-current magnitudes and capacitor-side active-power feedback. Colors, markers and line styles identify individual GFMs at buses 1/2/3/7; the angle-comparison legend instead identifies control cases. The dotted power references are the active-power setpoints. The current-reference limiter does not directly bound the plotted grid-side currents.
+
+The power-flow figures are named `power_flow_C_prefault.{pdf,png}` and `power_flow_C_postfault_1s.{pdf,png}`. They contain no figure title or control-setting header; the case and snapshot time belong in the manuscript caption. The post-fault filename measures time from fault clearing.

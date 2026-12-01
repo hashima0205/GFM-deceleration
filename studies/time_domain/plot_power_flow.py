@@ -125,7 +125,7 @@ def open_line(ax,j):
     polyline(ax,[(14.1,12.2),(14.88,12.65)],color=INK,lw=1.3)
 
 
-def draw_single_line(buses,lines,meta,summary,*,schematic=False,flow='both',digits=3,title=None):
+def draw_single_line(buses,lines,meta,summary,*,schematic=False,flow='both',digits=3):
     """Return a Matplotlib Figure; this function writes no files."""
     plt.rcParams.update({'font.family':'DejaVu Sans','pdf.fonttype':42,'svg.fonttype':'none'})
     fig,ax=plt.subplots(figsize=(7.2,4.9) if schematic else (16.5,11.5));fig.patch.set_facecolor('white')
@@ -179,15 +179,11 @@ def draw_single_line(buses,lines,meta,summary,*,schematic=False,flow='both',digi
                 va=float(r[f'{k}_from_pu']);vb=float(r[f'{k}_to_pu'])
                 ax.text(x,yy,f'{k}  {va:+.{digits}f} / {vb:+.{digits}f}',fontsize=8.3,color=color,ha='center',va='center',bbox=dict(facecolor='white',edgecolor='none',pad=.6),zorder=8)
                 for at,power in [(.16,va),(.84,vb)]:terminal_arrow(ax,PATHS[j],at,power,k)
-    if title is None:title='Eight-bus four-GFM system' if schematic else str(meta['snapshot']).replace('_',' ')
-    fig.suptitle(title,fontsize=10 if schematic else 15,y=.98)
     if not schematic:
-        context='Equilibrium' if int(meta['is_equilibrium']) else f'Saved dynamic state, t = {float(meta["time_absolute_s"]):g} s'
-        fig.text(.5,.945,f'{context}   |   {meta["control_conditions"]}   |   Bus6 = 1 pu ∠0°',ha='center',fontsize=10)
         fig.text(.5,.065,'P: blue arrows     Q: green arrows     Line labels (a / b): signed power from each bus into the line [pu].',ha='center',fontsize=9)
         fig.text(.5,.044,'Two positive terminal Q values mean reactive absorption along the line. Device P/Q: positive injection into the network.',ha='center',fontsize=8.5)
         fig.text(.5,.023,f'GFM {summary["GFM_terminal_P_pu"]:.{digits}f} + grid {summary["slack_P_pu"]:+.{digits}f} = load {summary["load_P_pu"]:.{digits}f} + fault {summary["fault_P_pu"]:.{digits}f} + line losses {summary["line_P_loss_pu"]:.{digits}f} pu',ha='center',fontsize=9)
-    fig.subplots_adjust(left=.015,right=.985,bottom=.095 if not schematic else .03,top=.91)
+    fig.subplots_adjust(left=.015,right=.985,bottom=.095 if not schematic else .03,top=.99)
     return fig
 
 
@@ -243,9 +239,9 @@ def main():
     p.add_argument('--case',default='C')
     p.add_argument('--post-time',type=float,default=1.0)
     a=p.parse_args()
-    for stage,name,title in [('pre',f'{a.case}_pre_equilibrium',f'Power flow: Case {a.case}, pre-fault equilibrium'),
-                             ('post',f'{a.case}_post_{a.post_time:g}s',f'Power flow: Case {a.case}, {a.post_time:g} s after fault clearing')]:
+    for stage,name in [('pre',f'power_flow_{a.case}_prefault'),
+                       ('post',f'power_flow_{a.case}_postfault_{a.post_time:g}s')]:
         result=snapshot(a.data,a.case,stage,a.post_time)
-        save_figure(draw_single_line(*result,title=title),a.figures/name)
+        save_figure(draw_single_line(*result),a.figures/name)
         print(f"{name}: power-balance residual {result[3]['P_balance_error_pu']:.3g} pu")
 if __name__=='__main__':main()
