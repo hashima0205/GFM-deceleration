@@ -313,7 +313,7 @@ def draw_lines(ax, tables, flow, digits):
         mark(ax,LINE_BOXES[line],rows)
 
 
-def draw_devices(ax, tables, pair, meta, flow, digits):
+def draw_devices(ax, tables, pair, meta, flow, digits, *, show_fault=True):
     def device_row(bus, kind):
         values = [signed(table.loc[bus,f"{kind}_injection_pu"],digits) for table in tables]
         return time_row(f"${kind}$",*values)
@@ -325,7 +325,7 @@ def draw_devices(ax, tables, pair, meta, flow, digits):
     fault_bus = meta["network"]["fault_bus"]
     devices = [(load_bus,"P",(22.3,8.02,"left")),
                (load_bus,"Q",(20.04,7.20,"left"))]
-    if "fault" in pair and flow in ("p","both"):
+    if show_fault and "fault" in pair and flow in ("p","both"):
         ax.text(12.35,11.55,"Fault shunt",color=INK,fontsize=6.8,ha="left",va="top")
         devices.append((fault_bus,"P",(12.35,11.01,"left")))
     for bus,kind,box in devices:
@@ -377,6 +377,63 @@ def draw_pair(pair, line_table, bus_table, meta, flow, digits, output, name):
 
 
 
+# The compact view fixes each line-power measurement at its first numbered bus.
+# Values can differ from the full view's direction-based sending-end convention.
+SIMPLE_LINE_BOXES = {
+    1: (5.5, 14.2, "left"), 2: (13.1, 15.1, "center"),
+    3: (19.45, 12.4, "left"), 4: (20.0, 6.1, "left"),
+    5: (13.1, 3.8, "center"), 6: (12.1, 7.5, "left"),
+    7: (12.8, 13.1, "left"), 8: (11.9, 6.25, "left"),
+    9: (8.45, 6.35, "right"), 10: (4.2, 9.2, "left"),
+    11: (15.5, 8.0, "center"),
+}
+
+
+def draw_compact_voltages(ax, tables, slack_bus):
+    for bus, box in BUS_BOXES.items():
+        label = f"Bus {bus} (infinite bus)" if bus == slack_bus else f"Bus {bus}"
+        phasors = [f"{table.loc[bus,'V_pu']:.3f}∠" +
+                   signed(np.degrees(table.loc[bus,'angle_rad']), 1) + "°"
+                   for table in tables]
+        rows = [text_area(label, 7.2, weight="bold")]
+        if bus == slack_bus:
+            rows.append(text_area(phasors[0], 7.1))
+        else:
+            rows.append(time_row("", *phasors, size=7.1))
+        mark(ax, box, rows)
+
+
+def draw_compact_pair(pair, line_table, bus_table, meta, digits, output, name):
+    plt.rcParams.update({"font.family":"STIXGeneral", "mathtext.fontset":"stix", "pdf.fonttype":42})
+    fig = plt.figure(figsize=(7.10, 4.98), facecolor="white")
+    ax = fig.add_axes([.012, .112, .978, .801])
+    lines = [line_table[line_table.stage.eq(stage)].set_index("line") for stage in pair]
+    buses = [bus_table[bus_table.stage.eq(stage)].set_index("bus") for stage in pair]
+    opened = set().union(*(set(table.loc[~table.active].index) for table in lines))
+    network(ax, meta, opened, show_fault=False, show_bus_labels=False)
+    ax.set(xlim=(-.85, 26.2), ylim=(.45, 17.12))
+    for line, (a, b) in TOPOLOGY.items():
+        entries = [table.loc[line] for table in lines]
+        values = [signed(entry.P_i_pu, digits) if entry.active else "Open" for entry in entries]
+        mark(ax, SIMPLE_LINE_BOXES[line], [time_row(rf"$P_{{{a},{b}}}$", *values, size=8.0)])
+    draw_devices(ax, buses, pair, meta, "p", digits, show_fault=False)
+    draw_compact_voltages(ax, buses, meta["network"]["slack_bus"])
+    timeline = f"{stage_stamp(pair[0],meta)}   →   {stage_stamp(pair[1],meta)}"
+    fig.text(.5, .958, timeline, fontsize=9.6, color=INK, ha="center", va="center")
+    fig.text(.04, .069, r"$P$ and voltage magnitudes in pu; phasor angles in degrees relative to Bus 6.",
+             fontsize=7.2, color=INK)
+    fig.text(.04, .042, r"$P_{a,b}$ is measured at Bus $a$, positive into line $a$–$b$. Arrows indicate time order.",
+             fontsize=7.2, color=INK)
+    fig.text(.04, .015, "Device power: positive injection. Open: disconnected stage.",
+             fontsize=7.2, color=INK)
+    with tempfile.TemporaryDirectory(prefix=".plot-", dir=output) as staging:
+        for suffix in ("png", "pdf"):
+            temporary = Path(staging)/f"{name}.{suffix}"
+            fig.savefig(temporary, dpi=350, facecolor="white")
+            temporary.replace(output/f"{name}.{suffix}")
+    plt.close(fig)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data", type=Path, default=Path(__file__).parent/"data")
@@ -385,7 +442,8 @@ def main():
     pairs = {"fault_vs_post": ("fault", "post"),
              "pre_vs_post": ("pre", "post"), "pre_vs_fault": ("pre", "fault")}
     parser.add_argument("--comparison", choices=pairs, default="fault_vs_post")
-    parser.add_argument("--quantity", choices=("p", "q", "both"), default="both")
+    parser.add_argument("--quantity", choices=("p", "q", "both"), default="both",
+                        help="Quantities in the _full reference figure; the compact paper figure shows P only")
     parser.add_argument("--digits", type=int, choices=(2, 3), default=2)
     args = parser.parse_args()
     row, config, params = load_run(args.data, args.case)
@@ -406,7 +464,9 @@ def main():
     name = f"power_flow_{prefix}_{args.comparison}"
     output = safe_output(args.figures/(name + ".pdf")).parent
     draw_pair(pairs[args.comparison], pd.DataFrame(line_rows), pd.DataFrame(bus_rows),
-              meta, args.quantity, args.digits, output, name)
+              meta, args.quantity, args.digits, output, name + "_full")
+    draw_compact_pair(pairs[args.comparison], pd.DataFrame(line_rows), pd.DataFrame(bus_rows),
+                      meta, args.digits, output, name)
     print(f"{name}: grid-side-current jump {jump:.3g} pu")
 
 
