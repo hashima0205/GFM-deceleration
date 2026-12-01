@@ -72,8 +72,10 @@ Suggested captions (adapt to the chosen layout):
 
 The power-flow figures are named `power_flow_C_prefault.{pdf,png}` and `power_flow_C_postfault_1s.{pdf,png}`. They contain no figure title or control-setting header; the case and snapshot time belong in the manuscript caption. The post-fault filename measures time from fault clearing.
 
-The angle figure uses a compact 3.50 × 1.35 in canvas, time limits 0–10 s and angle limits −20 to 5 rad. “Mean angle change” means `(1/3) * sum(delta_i(t) - delta_i(0))` over buses 2, 3 and 7. The bar formerly denoted this arithmetic mean and Delta denoted subtraction of the pre-fault initial angle; the axis now spells out the quantity. Curves below −20 rad leave the visible window; the numerical values remain unchanged.
+The angle figure uses a compact 3.50 × 1.35 in canvas, time limits 0–10 s and angle limits −20 to 5 rad. “Angle change” means `(1/3) * sum(delta_i(t) - delta_i(0))` over buses 2, 3 and 7. The bar formerly denoted this arithmetic mean and Delta denoted subtraction of the pre-fault initial angle; the axis now spells out the quantity. Curves below −20 rad leave the visible window; the numerical values remain unchanged.
 
-Time-series axes use slash-separated units (`Time / s`, `Mean angle change / rad`, and electrical quantities `/ pu`). Continuous curves use color and line style without point markers.
+Time-series axes use slash-separated units (`Time / s`, `Angle change / rad`, and electrical quantities `/ pu`). Continuous curves use color and line style without point markers.
 
 The mean-angle legend reads `Droop (0.02 s)`, `Droop (1.0 s)` and `VSM`, aligned immediately above the right edge of the axes so it does not overlap the fault band. Angle ticks are 5 rad apart; time ticks are 1 s apart. Export padding is 0.02 in.
+
+The angle axis omits “Mean”; the caption still defines the three-GFM arithmetic mean. VSM panels use `Voltage / pu`, `Current / pu` and `Active power / pu`, without a case title. Each electrical plotting rectangle has the same width and height as the standalone angle plotting rectangle; the three panels share one time axis and a bus legend immediately above the top panel.

@@ -45,6 +45,9 @@ CASE_STYLES = {
     "B": ("#005d91", "--"),
     "C": ("#9c4300", "-."),
 }
+ANGLE_HEIGHT = 1.35
+AXES_BOTTOM = .28
+AXES_TOP = .84
 COLUMN_WIDTH = 3.50
 WIDE_WIDTH = 7.16
 
@@ -102,7 +105,7 @@ def phase_comparison(ax, rows, configs, data, stop):
                       if rows[case]['control'] == 'Droop' else 'VSM', zorder=3)
     ax.set_ylim(-20, 5)
     ax.yaxis.set_major_locator(MultipleLocator(5))
-    ax.set_ylabel('Mean angle change / rad')
+    ax.set_ylabel('Angle change / rad')
     ax.legend(loc='lower right', bbox_to_anchor=(1, 1.01), ncol=3,
               frameon=False, fontsize=7, borderaxespad=0,
               handlelength=1.5, handletextpad=.4, columnspacing=.8)
@@ -111,35 +114,40 @@ def phase_comparison(ax, rows, configs, data, stop):
 def electrical_panel(ax, field, config, data, stop):
     setup_axis(ax, config, stop)
     traces(ax, data, field)
-    labels = {'U_pu': r'$|U_i|$ / pu', 'Ig_pu': r'$|I_{g,i}|$ / pu',
-              'Pcap_pu': r'$P_i$ / pu'}
+    labels = {'U_pu': 'Voltage / pu', 'Ig_pu': 'Current / pu',
+              'Pcap_pu': 'Active power / pu'}
     ax.set_ylabel(labels[field])
     if field == 'Pcap_pu':
         for command in sorted({m['droop₊Pset'] for m in config['machines']}):
             ax.axhline(command, color='.6', lw=.55, ls=(0, (2, 3)), zorder=1)
-    if field == 'U_pu':
-        ax.set_title('C: VSM', loc='left', fontsize=8, pad=3)
 
 
-def add_legend(fig, ax):
-    fig.legend(*ax.get_legend_handles_labels(), loc='upper center', ncol=4,
-               bbox_to_anchor=(.55, 1.0), frameon=False, fontsize=7.3,
-               handlelength=1.8, handletextpad=.4, columnspacing=.9)
+def add_legend(ax):
+    ax.legend(loc='lower right', bbox_to_anchor=(1, 1.01), ncol=4,
+              frameon=False, fontsize=7.3, borderaxespad=0,
+              handlelength=1.8, handletextpad=.4, columnspacing=.9)
 
 
 def draw_columns(rows, configs, data, stop, output):
-    fig, ax = plt.subplots(figsize=(COLUMN_WIDTH, 1.35))
+    fig, ax = plt.subplots(figsize=(COLUMN_WIDTH, ANGLE_HEIGHT))
     phase_comparison(ax, rows, configs, data, stop)
     ax.set_xlabel('Time / s')
-    fig.subplots_adjust(left=.18, right=.995, bottom=.28, top=.84)
+    fig.subplots_adjust(left=.18, right=.995, bottom=AXES_BOTTOM, top=AXES_TOP)
     save_figure(fig, output/'time_response_angle')
 
-    fig, axes = plt.subplots(3, 1, figsize=(COLUMN_WIDTH, 3.8), sharex=True)
+    # Match every electrical plotting rectangle to the standalone angle plot.
+    panel_height = ANGLE_HEIGHT * (AXES_TOP - AXES_BOTTOM)
+    bottom_margin = ANGLE_HEIGHT * AXES_BOTTOM
+    top_margin = ANGLE_HEIGHT * (1 - AXES_TOP)
+    gap = .12
+    height = 3 * panel_height + 2 * gap + bottom_margin + top_margin
+    fig, axes = plt.subplots(3, 1, figsize=(COLUMN_WIDTH, height), sharex=True)
     for ax, field in zip(axes, ['U_pu', 'Ig_pu', 'Pcap_pu']):
         electrical_panel(ax, field, configs['C'], data['C'], stop)
     axes[-1].set_xlabel('Time / s')
-    add_legend(fig, axes[0])
-    fig.subplots_adjust(left=.18, right=.98, bottom=.11, top=.88, hspace=.40)
+    add_legend(axes[0])
+    fig.subplots_adjust(left=.18, right=.995, bottom=bottom_margin/height,
+                        top=1-top_margin/height, hspace=gap/panel_height)
     save_figure(fig, output/'vsm_electrical_response')
 
 
@@ -151,7 +159,7 @@ def draw_wide(rows, configs, data, stop, output):
         electrical_panel(ax, field, configs['C'], data['C'], stop)
     for ax in axes[-1]:
         ax.set_xlabel('Time / s')
-    add_legend(fig, axes[0, 1])
+    add_legend(axes[0, 1])
     fig.subplots_adjust(left=.085, right=.99, bottom=.11, top=.88, hspace=.28, wspace=.27)
     save_figure(fig, output/'time_response_overview')
 
