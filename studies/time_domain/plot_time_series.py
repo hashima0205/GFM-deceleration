@@ -125,6 +125,12 @@ def electrical_panel(ax, field, config, data, stop):
     }[field]
     ax.set_ylim(*limits)
     ax.set_yticks(ticks)
+    if field == 'Ig_pu':
+        for limit in sorted({m['vsrc₊I_max'] for m in config['machines']}):
+            ax.axhline(limit, color='.4', lw=.7, ls='--', zorder=2)
+            ax.text(.98, limit + .03, f'Current limit (reference): {limit:g} pu',
+                    transform=ax.get_yaxis_transform(), ha='right', va='bottom',
+                    color='.3', fontsize=6.5)
     if field == 'Pcap_pu':
         for command in sorted({m['droop₊Pset'] for m in config['machines']}):
             ax.axhline(command, color='.6', lw=.55, ls=(0, (2, 3)), zorder=1)

@@ -83,3 +83,5 @@ The angle axis omits “Mean”; the caption still defines the three-GFM arithme
 All time-response axes have a four-sided frame with inward ticks on all sides; only the left and bottom carry tick labels. Display endpoints are ticked, with uniform spacing. The voltage panel is zoomed to 0.90–1.15 pu to emphasize post-clearing variation: the fault sag and immediate clearing overshoot can leave this window and are not fully displayed. Current is shown over 0–1.5 pu and active power over 0.2–1.0 pu. Numerical data are not altered or truncated by these display limits.
 
 The manuscript currently includes only `power_flow_vsm_postfault_1s.pdf`. The pre-fault figure remains available in this repository as a reference; pre-fault numerical values can still be compared in the text.
+
+The dashed line at 1.2 pu in the current panel is labeled `Current limit (reference): 1.2 pu`. Its value is read from the saved `vsrc₊I_max` parameter. It marks the current-controller reference magnitude limit; it is not a hard bound on the plotted grid-side current.
