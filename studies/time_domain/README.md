@@ -91,3 +91,23 @@ The dashed line at 1.2 pu in the current panel is labeled `Current limit: 1.2 pu
 Across clearing, the saved grid-side-current components and capacitor-side active-power feedback have zero jump in Case C. Terminal powers can jump because terminal-bus voltages are algebraic network outputs. This figure illustrates instantaneous network redistribution and must not be read as an instantaneous jump of primary-control power feedback.
 
 Each execution also saves `power_flow_vsm_fault_vs_post_full.{pdf,png}` (or the matching comparison suffix). This retains the previous detailed drawing, including P/Q, separate voltage magnitude/phase rows, the fault marker and fault-shunt power, and the direction-based sending-end power notation. The manuscript uses only the compact figure. The full PNG was verified pixel-identical to the previous detailed figure.
+
+## Stable-equilibrium comparison
+
+```bash
+python studies/time_domain/plot_power_flow.py --comparison equilibria
+```
+
+This produces `power_flow_vsm_equilibria.{pdf,png}` and its `_full` counterpart. The input states are `data/C/pre_root.csv` and `post_root.csv`, not the first/last trajectory sample. The recorded residual and eigenvalue checks in `equilibria.csv` must identify both roots as locally stable before plotting. The native grid-side-current components are read from each root; the corresponding pre/post network (L7 closed/open, no fault shunt) determines all bus voltages and terminal powers. Branch and system complex-power balances are checked as for the switching snapshots.
+
+The current Julia model was also evaluated directly at these roots: maximum RHS residuals are approximately `1.5e-11` and `1.1e-11`, and the maximum real eigenvalues are approximately `-1.83158e-3` and `-1.83238e-3 s^-1`. All four current-reference limiter factors equal one. The capacitor-side active-power feedback equals the commands `(0.5, 0.4, 0.4, 0.4)` pu at both points. Terminal powers differ slightly from these commands because of filter losses.
+
+| Quantity | Pre-fault equilibrium | Post-fault equilibrium |
+|---|---:|---:|
+| Bus 5 voltage magnitude / pu | 0.996594 | 0.857083 |
+| Bus 5 voltage phase / degree | -29.0139 | -105.7256 |
+| Infinite-bus active injection / pu | 0.803710 | 0.658658 |
+| Load consumption / pu | 2.252807 | 1.666224 |
+| Total line active loss / pu | 0.243632 | 0.683253 |
+
+The load is constant impedance, so its consumed power falls with its voltage magnitude squared. This comparison identifies two steady operating points and the network redistribution needed for post-fault synchronous operation. It is not a prediction that the fault trajectory reaches the post-fault equilibrium; the supplied Case C trajectory instead exhibits negative rotation. The manuscript's clearing-time comparison remains unchanged while this alternative is considered.

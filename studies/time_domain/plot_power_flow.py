@@ -59,7 +59,32 @@ def select_observations(path, buses, config):
     return chosen
 
 
-def calculate(config, params, sample, stage):
+def select_equilibria(folder, buses):
+    """Read saved native equilibrium states, not late-time trajectory samples."""
+    checks = pd.read_csv(folder/"equilibria.csv").set_index("stage")
+    selected = {}
+    for stage in ("pre", "post"):
+        check = checks.loc[stage]
+        if check.residual >= 1e-8 or check.max_real_eigen >= 0 or check.unstable_modes != 0:
+            raise ValueError(f"{stage}: the saved point is not a verified stable equilibrium")
+        state = np.loadtxt(folder/f"{stage}_root.csv", delimiter=",")
+        if len(state) not in (52, 56) or len(buses) != 4:
+            raise ValueError("Expected the native four-GFM equilibrium state layout")
+        values = {}
+        for j, bus in enumerate(buses):
+            k = 13*j
+            ig = complex(state[k+3], state[k+2])
+            vc = complex(state[k+5], state[k+4])
+            values[f"b{bus}_Ig_r_pu"] = ig.real
+            values[f"b{bus}_Ig_i_pu"] = ig.imag
+            values[f"b{bus}_Pcap_pu"] = (vc*ig.conjugate()).real
+        selected[stage] = pd.Series(values)
+        print(f"{stage} equilibrium: recorded residual {check.residual:.3g}, "
+              f"max Re(eigenvalue) {check.max_real_eigen:.6g} / s")
+    return selected
+
+
+def calculate(config, params, sample, stage, *, check_observations=True):
     branches = params["branches"]
     machine_buses = params["gfm_buses"]
     slack, fault_bus, load_bus = (params[k] for k in ("slack_bus", "fault_bus", "load_bus"))
@@ -105,11 +130,12 @@ def calculate(config, params, sample, stage):
                      P_injection_pu=s.real,Q_injection_pu=s.imag)
                 for i,(v,s) in enumerate(zip(voltage,in_s),1)]
     errors = []
-    for bus in machine_buses:
-        saved_v = complex(sample[f"b{bus}_U_r_pu"], sample[f"b{bus}_U_i_pu"])
-        saved_s = complex(sample[f"b{bus}_Pterminal_pu"], sample[f"b{bus}_Qterminal_pu"])
-        errors.extend([abs(saved_v-voltage[bus-1]), abs(saved_s-in_s[bus-1])])
-    audit = dict(max_observation_error=max(errors),max_current_balance_error=float(np.max(abs(network_i-expected_i))),
+    if check_observations:
+        for bus in machine_buses:
+            saved_v = complex(sample[f"b{bus}_U_r_pu"], sample[f"b{bus}_U_i_pu"])
+            saved_s = complex(sample[f"b{bus}_Pterminal_pu"], sample[f"b{bus}_Qterminal_pu"])
+            errors.extend([abs(saved_v-voltage[bus-1]), abs(saved_s-in_s[bus-1])])
+    audit = dict(max_observation_error=max(errors,default=0.0),max_current_balance_error=float(np.max(abs(network_i-expected_i))),
                  max_branch_power_balance_error=max(branch_errors),system_complex_balance_error=float(abs(sum(in_s)-branch_loss)))
     if max(audit.values()) > 1e-9:
         raise ValueError(f"Power balance or saved observation check failed for {stage}: {audit}")
@@ -252,6 +278,8 @@ STAGE_LABELS = {
 
 
 def stage_stamp(stage, meta):
+    if meta.get("equilibria"):
+        return "Pre-fault stable equilibrium" if stage == "pre" else "Post-fault stable equilibrium"
     label, side = STAGE_LABELS[stage]
     return rf"{label}  ($t={meta['samples'][stage]:.2f}^{{{side}}}$ s)"
 
@@ -357,9 +385,11 @@ def draw_pair(pair, line_table, bus_table, meta, flow, digits, output, name):
     draw_devices(ax,buses,pair,meta,flow,digits)
     draw_bus_voltages(ax,buses,meta["network"]["slack_bus"])
 
+    comparison_note = ("Arrows compare equilibrium operating points." if meta.get("equilibria")
+                       else "Arrows indicate time order.")
     timeline = f"{stage_stamp(pair[0],meta)}   →   {stage_stamp(pair[1],meta)}"
     fig.text(.5,.958,timeline,fontsize=9.6,color=INK,ha="center",va="center")
-    fig.text(.04,.069,r"$P$, $Q$ and $|V|$ in pu. $\theta$ is relative to Bus 6. Arrows indicate time order.",
+    fig.text(.04,.069,r"$P$, $Q$ and $|V|$ in pu. $\theta$ is relative to Bus 6. " + comparison_note,
              fontsize=7.2,color=INK)
     fig.text(.04,.042,r"Positive line flow is left to right or top to bottom. A slash denotes $Q$ supplied at both ends.",
              fontsize=7.2,color=INK)
@@ -418,11 +448,13 @@ def draw_compact_pair(pair, line_table, bus_table, meta, digits, output, name):
         mark(ax, SIMPLE_LINE_BOXES[line], [time_row(rf"$P_{{{a},{b}}}$", *values, size=8.0)])
     draw_devices(ax, buses, pair, meta, "p", digits, show_fault=False)
     draw_compact_voltages(ax, buses, meta["network"]["slack_bus"])
+    comparison_note = ("Arrows compare equilibrium operating points." if meta.get("equilibria")
+                       else "Arrows indicate time order.")
     timeline = f"{stage_stamp(pair[0],meta)}   →   {stage_stamp(pair[1],meta)}"
     fig.text(.5, .958, timeline, fontsize=9.6, color=INK, ha="center", va="center")
     fig.text(.04, .069, r"$P$ and voltage magnitudes in pu; phasor angles in degrees relative to Bus 6.",
              fontsize=7.2, color=INK)
-    fig.text(.04, .042, r"$P_{a,b}$ is measured at Bus $a$, positive into line $a$–$b$. Arrows indicate time order.",
+    fig.text(.04, .042, r"$P_{a,b}$ is measured at Bus $a$, positive into line $a$–$b$. " + comparison_note,
              fontsize=7.2, color=INK)
     fig.text(.04, .015, "Device power: positive injection. Open: disconnected stage.",
              fontsize=7.2, color=INK)
@@ -440,25 +472,31 @@ def main():
     parser.add_argument("--figures", type=Path, default=Path(__file__).parent/"figures")
     parser.add_argument("--case", default="C")
     pairs = {"fault_vs_post": ("fault", "post"),
-             "pre_vs_post": ("pre", "post"), "pre_vs_fault": ("pre", "fault")}
+             "pre_vs_post": ("pre", "post"), "pre_vs_fault": ("pre", "fault"),
+             "equilibria": ("pre", "post")}
     parser.add_argument("--comparison", choices=pairs, default="fault_vs_post")
     parser.add_argument("--quantity", choices=("p", "q", "both"), default="both",
                         help="Quantities in the _full reference figure; the compact paper figure shows P only")
     parser.add_argument("--digits", type=int, choices=(2, 3), default=2)
     args = parser.parse_args()
     row, config, params = load_run(args.data, args.case)
-    selected = select_observations(args.data/args.case/"observations.csv.gz",
-                                   params["gfm_buses"], config)
-    fields = [f"b{bus}_{key}" for bus in params["gfm_buses"] for key in ["Ig_r_pu", "Ig_i_pu"]]
-    jump = float(max(abs(selected["post"][fields]-selected["fault"][fields])))
-    if jump > 1e-10:
-        raise ValueError(f"Grid-side current must be continuous across clearing: {jump}")
+    equilibria = args.comparison == "equilibria"
+    if equilibria:
+        selected = select_equilibria(args.data/args.case, params["gfm_buses"])
+    else:
+        selected = select_observations(args.data/args.case/"observations.csv.gz",
+                                       params["gfm_buses"], config)
+        fields = [f"b{bus}_{key}" for bus in params["gfm_buses"] for key in ["Ig_r_pu", "Ig_i_pu"]]
+        jump = float(max(abs(selected["post"][fields]-selected["fault"][fields])))
+        if jump > 1e-10:
+            raise ValueError(f"Grid-side current must be continuous across clearing: {jump}")
     line_rows, bus_rows = [], []
     for stage, sample in selected.items():
-        lines, buses, audit = calculate(config, params, sample, stage)
+        lines, buses, audit = calculate(config, params, sample, stage, check_observations=not equilibria)
         line_rows.extend(lines); bus_rows.extend(buses)
         print(f"{stage}: maximum balance/observation error {max(audit.values()):.3g} pu")
-    meta = {"network": params, "samples": {stage: float(s.t_absolute_s) for stage, s in selected.items()}}
+    meta = {"network": params, "equilibria": equilibria,
+            "samples": {} if equilibria else {stage: float(s.t_absolute_s) for stage, s in selected.items()}}
     control = row["control"].lower()
     prefix = control if control == "vsm" else f"{control}_{args.case.lower()}"
     name = f"power_flow_{prefix}_{args.comparison}"
@@ -467,7 +505,8 @@ def main():
               meta, args.quantity, args.digits, output, name + "_full")
     draw_compact_pair(pairs[args.comparison], pd.DataFrame(line_rows), pd.DataFrame(bus_rows),
                       meta, args.digits, output, name)
-    print(f"{name}: grid-side-current jump {jump:.3g} pu")
+    if not equilibria:
+        print(f"{name}: grid-side-current jump {jump:.3g} pu")
 
 
 if __name__ == "__main__":
