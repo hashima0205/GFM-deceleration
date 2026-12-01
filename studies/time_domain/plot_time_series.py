@@ -1,7 +1,7 @@
 """Redraw the paper's A/B/C time responses from saved observations."""
 from pathlib import Path
 import argparse,csv,tomllib,tempfile
-from matplotlib.ticker import MaxNLocator, MultipleLocator
+from matplotlib.ticker import MultipleLocator
 import pandas as pd
 import matplotlib
 matplotlib.use('Agg')
@@ -45,7 +45,7 @@ CASE_STYLES = {
     "B": ("#005d91", "--"),
     "C": ("#9c4300", "-."),
 }
-ANGLE_HEIGHT = 1.35
+ANGLE_HEIGHT = 1.20
 AXES_BOTTOM = .28
 AXES_TOP = .84
 COLUMN_WIDTH = 3.50
@@ -74,7 +74,7 @@ def setup_axis(ax, config, stop):
         ax.axvline(event, color='.48', ls=':', lw=.55, zorder=1)
     ax.set_xlim(0, stop)
     ax.xaxis.set_major_locator(MultipleLocator(1))
-    ax.yaxis.set_major_locator(MaxNLocator(4))
+    ax.tick_params(axis='both', direction='in', top=True, right=True)
     ax.grid(axis='y', color='.86', lw=.4)
     ax.set_axisbelow(True)
 
@@ -117,6 +117,14 @@ def electrical_panel(ax, field, config, data, stop):
     labels = {'U_pu': 'Voltage / pu', 'Ig_pu': 'Current / pu',
               'Pcap_pu': 'Active power / pu'}
     ax.set_ylabel(labels[field])
+    # Fixed, evenly spaced ticks include both edges of every displayed range.
+    limits, ticks = {
+        'U_pu': ((.90, 1.15), [.90, .95, 1.00, 1.05, 1.10, 1.15]),
+        'Ig_pu': ((0, 1.5), [0, .5, 1.0, 1.5]),
+        'Pcap_pu': ((.2, 1.0), [.2, .4, .6, .8, 1.0]),
+    }[field]
+    ax.set_ylim(*limits)
+    ax.set_yticks(ticks)
     if field == 'Pcap_pu':
         for command in sorted({m['droop₊Pset'] for m in config['machines']}):
             ax.axhline(command, color='.6', lw=.55, ls=(0, (2, 3)), zorder=1)
@@ -189,7 +197,7 @@ def main():
             raise ValueError(f'{case}: need saved observations through {stop:g} s')
     plt.rcParams.update({'font.family': 'STIXGeneral', 'mathtext.fontset': 'stix',
                          'font.size': 8, 'legend.fontsize': 7.3, 'pdf.fonttype': 42,
-                         'axes.spines.top': False, 'axes.spines.right': False,
+                         'axes.spines.top': True, 'axes.spines.right': True,
                          'axes.linewidth': .65, 'axes.labelpad': 3,
                          'xtick.major.width': .65, 'ytick.major.width': .65,
                          'xtick.major.size': 3, 'ytick.major.size': 3,
