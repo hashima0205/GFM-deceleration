@@ -128,7 +128,7 @@ def electrical_panel(ax, field, config, data, stop):
     if field == 'Ig_pu':
         for limit in sorted({m['vsrc₊I_max'] for m in config['machines']}):
             ax.axhline(limit, color='.4', lw=.7, ls='--', zorder=2)
-            ax.text(.98, limit + .03, f'Current limit (reference): {limit:g} pu',
+            ax.text(.98, limit + .03, f'Current limit: {limit:g} pu',
                     transform=ax.get_yaxis_transform(), ha='right', va='bottom',
                     color='.3', fontsize=6.5)
     if field == 'Pcap_pu':

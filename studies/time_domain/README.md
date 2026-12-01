@@ -84,4 +84,4 @@ All time-response axes have a four-sided frame with inward ticks on all sides; o
 
 The manuscript currently includes only `power_flow_vsm_postfault_1s.pdf`. The pre-fault figure remains available in this repository as a reference; pre-fault numerical values can still be compared in the text.
 
-The dashed line at 1.2 pu in the current panel is labeled `Current limit (reference): 1.2 pu`. Its value is read from the saved `vsrc₊I_max` parameter. It marks the current-controller reference magnitude limit; it is not a hard bound on the plotted grid-side current.
+The dashed line at 1.2 pu in the current panel is labeled `Current limit: 1.2 pu`. Its value is read from the saved `vsrc₊I_max` parameter. It marks the current-controller reference magnitude limit; it is not a hard bound on the plotted grid-side current.
