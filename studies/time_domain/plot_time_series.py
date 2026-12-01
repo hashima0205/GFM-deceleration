@@ -27,7 +27,7 @@ def save_figure(fig,path):
     with tempfile.TemporaryDirectory(prefix='.plot-', dir=path.parent) as staging:
         for ext in ['pdf', 'png']:
             temporary = Path(staging)/(path.name + '.' + ext)
-            fig.savefig(temporary, dpi=300, bbox_inches='tight')
+            fig.savefig(temporary, dpi=300, bbox_inches='tight', pad_inches=.02)
             temporary.replace(path.with_suffix('.' + ext))
     plt.close(fig)
 
@@ -70,8 +70,7 @@ def setup_axis(ax, config, stop):
     for event in [config['fault_on'], config['clearing']]:
         ax.axvline(event, color='.48', ls=':', lw=.55, zorder=1)
     ax.set_xlim(0, stop)
-    ax.xaxis.set_major_locator(MultipleLocator(2))
-    ax.xaxis.set_minor_locator(MultipleLocator(1))
+    ax.xaxis.set_major_locator(MultipleLocator(1))
     ax.yaxis.set_major_locator(MaxNLocator(4))
     ax.grid(axis='y', color='.86', lw=.4)
     ax.set_axisbelow(True)
@@ -98,12 +97,14 @@ def phase_comparison(ax, rows, configs, data, stop):
         t = data[case].t_absolute_s.to_numpy()
         color, style = CASE_STYLES[case]
         ax.plot(t, mean_angle_change(data[case]), color=color, ls=style, lw=1.1,
-                label=(f'{case}: ' + r'$\tau_p=' + f"{float(rows[case]['taup']):g}" + '$ s')
-                      if rows[case]['control'] == 'Droop' else f'{case}: VSM', zorder=3)
+                label=(f"Droop ({float(rows[case]['taup']):.2f} s)"
+                       if float(rows[case]['taup']) < 1 else f"Droop ({float(rows[case]['taup']):.1f} s)")
+                      if rows[case]['control'] == 'Droop' else 'VSM', zorder=3)
     ax.set_ylim(-20, 5)
-    ax.set_yticks([-20, -10, 0, 5])
+    ax.yaxis.set_major_locator(MultipleLocator(5))
     ax.set_ylabel('Mean angle change / rad')
-    ax.legend(loc='upper left', ncol=3, frameon=False, fontsize=7,
+    ax.legend(loc='lower right', bbox_to_anchor=(1, 1.01), ncol=3,
+              frameon=False, fontsize=7, borderaxespad=0,
               handlelength=1.5, handletextpad=.4, columnspacing=.8)
 
 
@@ -130,7 +131,7 @@ def draw_columns(rows, configs, data, stop, output):
     fig, ax = plt.subplots(figsize=(COLUMN_WIDTH, 1.35))
     phase_comparison(ax, rows, configs, data, stop)
     ax.set_xlabel('Time / s')
-    fig.subplots_adjust(left=.18, right=.98, bottom=.32, top=.96)
+    fig.subplots_adjust(left=.18, right=.995, bottom=.28, top=.84)
     save_figure(fig, output/'time_response_angle')
 
     fig, axes = plt.subplots(3, 1, figsize=(COLUMN_WIDTH, 3.8), sharex=True)

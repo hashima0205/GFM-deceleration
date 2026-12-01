@@ -75,3 +75,5 @@ The power-flow figures are named `power_flow_C_prefault.{pdf,png}` and `power_fl
 The angle figure uses a compact 3.50 × 1.35 in canvas, time limits 0–10 s and angle limits −20 to 5 rad. “Mean angle change” means `(1/3) * sum(delta_i(t) - delta_i(0))` over buses 2, 3 and 7. The bar formerly denoted this arithmetic mean and Delta denoted subtraction of the pre-fault initial angle; the axis now spells out the quantity. Curves below −20 rad leave the visible window; the numerical values remain unchanged.
 
 Time-series axes use slash-separated units (`Time / s`, `Mean angle change / rad`, and electrical quantities `/ pu`). Continuous curves use color and line style without point markers.
+
+The mean-angle legend reads `Droop (0.02 s)`, `Droop (1.0 s)` and `VSM`, aligned immediately above the right edge of the axes so it does not overlap the fault band. Angle ticks are 5 rad apart; time ticks are 1 s apart. Export padding is 0.02 in.
