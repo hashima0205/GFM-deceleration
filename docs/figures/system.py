@@ -172,7 +172,7 @@ NET_XLIM,NET_YLIM=(.1,26.5),(1.7,16.1)
 CTR_XLIM,CTR_YLIM=(0,14.85),(.18,4.85)
 
 
-def draw():
+def draw(network_only=False):
     cfg=tomllib.loads((ROOT/'models/parameters.toml').read_text())
     plt.rcParams.update({'font.family':'STIXGeneral','mathtext.fontset':'stix',
                          'pdf.fonttype':42,'svg.fonttype':'none'})
@@ -180,6 +180,11 @@ def draw():
     span=lambda lim:lim[1]-lim[0]
     # Panel heights follow from equal aspect at the panel widths (inches).
     net_w=.99*W;net_h=net_w*span(NET_YLIM)/span(NET_XLIM)
+    if network_only:
+        fig=plt.figure(figsize=(W,net_h+.02),facecolor='white')
+        net=fig.add_axes([.005,.01/(net_h+.02),.99,net_h/(net_h+.02)])
+        network(net,cfg)
+        return fig
     ctr_w=.925*W;ctr_h=ctr_w*span(CTR_YLIM)/span(CTR_XLIM)
     frame_y0=.01;ctr_y0=.03;frame_top=ctr_y0+ctr_h+.06;net_y0=frame_top+.14
     H=net_y0+net_h+.01
@@ -201,10 +206,12 @@ def draw():
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--output',type=Path,default=HERE)
+    p.add_argument('--network-only',action='store_true',help='Draw only the network, saved as network.pdf/svg/png')
     args=p.parse_args();args.output.mkdir(parents=True,exist_ok=True)
-    fig=draw()
+    fig=draw(network_only=args.network_only)
+    stem='network' if args.network_only else 'system'
     for ext in ['pdf','svg','png']:
-        path=args.output/f'system.{ext}'
+        path=args.output/f'{stem}.{ext}'
         fig.savefig(path,dpi=350,facecolor='white',bbox_inches='tight',pad_inches=.025)
         if ext == 'svg':
             path.write_text('\n'.join(line.rstrip() for line in path.read_text().splitlines()) + '\n')
