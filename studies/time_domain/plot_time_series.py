@@ -1,6 +1,6 @@
 """Redraw the paper's A/B/C time responses from saved observations."""
 from pathlib import Path
-import argparse,csv,tomllib
+import argparse,csv,tomllib,tempfile
 import numpy as np
 from matplotlib.ticker import MaxNLocator, MultipleLocator
 import pandas as pd
@@ -24,7 +24,12 @@ def safe_output(path):
     path.parent.mkdir(parents=True,exist_ok=True);return path
 def save_figure(fig,path):
     path=safe_output(path)
-    for ext in ['pdf','png']:fig.savefig(path.with_suffix('.'+ext),dpi=300,bbox_inches='tight')
+    # Finish each file before replacing a preview that may be open in a viewer.
+    with tempfile.TemporaryDirectory(prefix='.plot-', dir=path.parent) as staging:
+        for ext in ['pdf', 'png']:
+            temporary = Path(staging)/(path.name + '.' + ext)
+            fig.savefig(temporary, dpi=300, bbox_inches='tight')
+            temporary.replace(path.with_suffix('.' + ext))
     plt.close(fig)
 
 # Paper presentation settings. Time is absolute, matching the upstream figures.
@@ -34,6 +39,12 @@ BUS_STYLES = {
     2: ("#005d91", "s", "--"),
     3: ("#9c4300", "^", ":"),
     7: ("#00634c", "D", "-."),
+}
+REMOTE_BUSES = (2, 3, 7)
+CASE_STYLES = {
+    "A": ("#202020", "o", "-"),
+    "B": ("#005d91", "s", "--"),
+    "C": ("#9c4300", "^", "-."),
 }
 COLUMN_WIDTH = 3.50
 WIDE_WIDTH = 7.16
@@ -82,13 +93,25 @@ def traces(ax, data, field):
                 markevery=marks, label=f'Bus {bus}', zorder=3)
 
 
-def phase_panel(ax, case, row, config, data, stop):
-    setup_axis(ax, config, stop)
-    traces(ax, data, 'delta_rad')
-    # The recovery case needs a finer scale; B/C use the same scale.
-    ax.set_ylim((-1.55, .45) if case == 'A' else (-30, 2))
-    ax.set_title(control_title(row), loc='left', fontsize=8, pad=3)
-    ax.set_ylabel(r'$\Delta\delta_i$ (rad)')
+def mean_angle_change(data):
+    angles = data[[f'b{b}_delta_rad' for b in REMOTE_BUSES]]
+    return (angles - angles.iloc[0]).mean(axis=1)
+
+
+def phase_comparison(ax, rows, configs, data, stop):
+    setup_axis(ax, configs['C'], stop)
+    for j, case in enumerate(['A', 'B', 'C']):
+        t = data[case].t_absolute_s.to_numpy()
+        color, marker, style = CASE_STYLES[case]
+        marks = np.searchsorted(t, 2.0 + .2*j + 1.8*np.arange(4))
+        marks = marks[marks < len(t)].tolist()
+        ax.plot(t, mean_angle_change(data[case]), color=color, ls=style, lw=1.1,
+                marker=marker, markersize=2.8, markeredgewidth=.6,
+                markerfacecolor='white', markevery=marks,
+                label=control_title(rows[case]), zorder=3)
+    ax.set_ylim(-30, 2)
+    ax.set_ylabel(r'$\overline{\Delta\delta}$ (rad)')
+    ax.legend(loc='lower left', frameon=False, fontsize=7.3, handlelength=2.5)
 
 
 def electrical_panel(ax, field, config, data, stop):
@@ -111,12 +134,10 @@ def add_legend(fig, ax):
 
 
 def draw_columns(rows, configs, data, stop, output):
-    fig, axes = plt.subplots(3, 1, figsize=(COLUMN_WIDTH, 3.8), sharex=True)
-    for ax, case in zip(axes, ['A', 'B', 'C']):
-        phase_panel(ax, case, rows[case], configs[case], data[case], stop)
-    axes[-1].set_xlabel(r'Time, $t$ (s)')
-    add_legend(fig, axes[0])
-    fig.subplots_adjust(left=.18, right=.98, bottom=.11, top=.88, hspace=.40)
+    fig, ax = plt.subplots(figsize=(COLUMN_WIDTH, 2.35))
+    phase_comparison(ax, rows, configs, data, stop)
+    ax.set_xlabel(r'Time, $t$ (s)')
+    fig.subplots_adjust(left=.18, right=.98, bottom=.19, top=.96)
     save_figure(fig, output/'time_response_ABC')
 
     fig, axes = plt.subplots(3, 1, figsize=(COLUMN_WIDTH, 3.8), sharex=True)
@@ -129,15 +150,15 @@ def draw_columns(rows, configs, data, stop, output):
 
 
 def draw_wide(rows, configs, data, stop, output):
-    fig, axes = plt.subplots(3, 2, figsize=(WIDE_WIDTH, 3.8), sharex=True)
-    for ax, case in zip(axes[:, 0], ['A', 'B', 'C']):
-        phase_panel(ax, case, rows[case], configs[case], data[case], stop)
-    for ax, field in zip(axes[:, 1], ['U_pu', 'Ig_pu', 'Pcap_pu']):
+    fig, axes = plt.subplots(2, 2, figsize=(WIDE_WIDTH, 3.8), sharex=True)
+    phase_comparison(axes[0, 0], rows, configs, data, stop)
+    for ax, field in zip([axes[0, 1], axes[1, 0], axes[1, 1]],
+                         ['U_pu', 'Ig_pu', 'Pcap_pu']):
         electrical_panel(ax, field, configs['C'], data['C'], stop)
     for ax in axes[-1]:
         ax.set_xlabel(r'Time, $t$ (s)')
-    add_legend(fig, axes[0, 0])
-    fig.subplots_adjust(left=.085, right=.99, bottom=.11, top=.88, hspace=.40, wspace=.27)
+    add_legend(fig, axes[0, 1])
+    fig.subplots_adjust(left=.085, right=.99, bottom=.11, top=.88, hspace=.28, wspace=.27)
     save_figure(fig, output/'time_response_overview')
 
 

@@ -1,6 +1,6 @@
 """Draw pre-fault / post-clearing power flows directly from a time-domain run."""
 from pathlib import Path
-import argparse,tomllib
+import argparse,tomllib,tempfile
 import numpy as np
 import pandas as pd
 import matplotlib
@@ -24,7 +24,11 @@ def safe_output(path):
     path.parent.mkdir(parents=True,exist_ok=True);return path
 def save_figure(fig,path):
     path=safe_output(path)
-    for ext in ['pdf','png']:fig.savefig(path.with_suffix('.'+ext),dpi=300,bbox_inches='tight')
+    with tempfile.TemporaryDirectory(prefix='.plot-', dir=path.parent) as staging:
+        for ext in ['pdf', 'png']:
+            temporary = Path(staging)/(path.name + '.' + ext)
+            fig.savefig(temporary, dpi=300, bbox_inches='tight')
+            temporary.replace(path.with_suffix('.' + ext))
     plt.close(fig)
 
 # The circuit is deliberately specific to the four-GFM/eight-bus study.
@@ -239,8 +243,8 @@ def main():
     p.add_argument('--case',default='C')
     p.add_argument('--post-time',type=float,default=1.0)
     a=p.parse_args()
-    for stage,name,title in [('pre',f'{a.case}_pre_equilibrium',f'Case {a.case}: pre-fault equilibrium'),
-                             ('post',f'{a.case}_post_{a.post_time:g}s',f'Case {a.case}: {a.post_time:g} s after clearing')]:
+    for stage,name,title in [('pre',f'{a.case}_pre_equilibrium',f'Power flow: Case {a.case}, pre-fault equilibrium'),
+                             ('post',f'{a.case}_post_{a.post_time:g}s',f'Power flow: Case {a.case}, {a.post_time:g} s after fault clearing')]:
         result=snapshot(a.data,a.case,stage,a.post_time)
         save_figure(draw_single_line(*result,title=title),a.figures/name)
         print(f"{name}: power-balance residual {result[3]['P_balance_error_pu']:.3g} pu")
