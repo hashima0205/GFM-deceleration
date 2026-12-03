@@ -2,11 +2,12 @@
 
 Run from the repository root: python docs/figures/system.py
 Writes vector PDF/SVG and a PNG preview next to this script. No simulation.
-Self-contained drawing code: only the branch list in models/parameters.toml
-is read, to check that the drawn topology still matches the study.
+The combined figure reads the saved VSM pre-fault equilibrium and its recorded
+parameters. The network-only view checks models/parameters.toml for topology.
 """
 from pathlib import Path
 import argparse
+import importlib.util
 import tomllib
 
 import numpy as np
@@ -71,9 +72,14 @@ PATHS={1:[(5,13),(11,13)],2:[(11,13.9),(18,13.9),(18,15)],3:[(19.0,9.5),(19.0,15
 # Every horizontal line is labeled above it, except L5 below.
 LINE_LABELS={1:(8,13.9),2:(14.7,14.65),3:(19.5,12.4),4:(18.7,7.55),5:(14.6,3.35),
              6:(14.6,7.4),7:(14.6,12.85),8:(11.05,7.65),9:(5.4,6.45),10:(6.2,8.95),11:(14.5,9.0)}
+# Line identifiers stay separate from the sending-end power annotations.
+FLOW_LINE_LABELS={1:(8.0,12.55),2:(11.9,14.4),3:(19.55,12.4),4:(19.1,7.55),
+                  5:(14.6,4.65),6:(18.3,8.6),7:(16.5,11.65),8:(10.95,7.0),
+                  9:(8.2,6.0),10:(5.0,7.85),11:(14.6,8.85)}
 
 
-def network(ax, cfg):
+def network(ax, cfg, operating_point=None):
+    font_scale=1.08 if operating_point is not None else 1.0
     drawn = {j: tuple(b) for j, b in enumerate(cfg['network']['branches'], 1)}
     assert drawn == TOPOLOGY, 'Update the fixed eight-bus layout for changed topology'
     ax.set(xlim=NET_XLIM, ylim=NET_YLIM, aspect='equal'); ax.axis('off')
@@ -87,36 +93,73 @@ def network(ax, cfg):
         wire(ax,[end,port]); converter(ax,x,y)
         # Numbered by bus, as in the result plots; the lower two are labeled
         # beside the icon so the network needs no extra row below them.
-        if bus in [1,7]:text(ax,x,y-1.12,f'GFM {bus}',7.5)
-        elif bus==2:text(ax,x-1.05,y,f'GFM {bus}',7.5,ha='right')
-        else:text(ax,x+1.05,y,f'GFM {bus}',7.5,ha='left')
+        label=f'GFM {bus}'
+        size=7.5
+        if operating_point is not None:
+            label+=f"\n$P$ {operating_point['buses'][bus]['P_injection_pu']:.2f}"
+            size=6.6*font_scale
+        if bus in [1,7]:text(ax,x,y-(1.50 if operating_point is not None else 1.12),label,size,linespacing=1.05)
+        elif bus==2:text(ax,x-1.05,y,label,size,ha='right',linespacing=1.05)
+        else:text(ax,x+1.05,y,label,size,ha='left',linespacing=1.05)
     for x in [17.8,18.4,19,19.6,20.2]:
         wire(ax,[(x,15),(x+.32,15.55)])
     # Each label sits at a bar end or centered above it, away from line labels.
     labels={1:(5,15.6,'center'),4:(11,15.6,'center'),6:(21.0,15,'left'),
             7:(3.8,10.5,'center'),8:(10.2,10.3,'center'),2:(7.75,5.4,'right'),
             3:(21.4,5.4,'left'),5:(22.3,10.3,'right')}
-    for b,(x,y,ha) in labels.items():
-        label='Bus 6\n(Infinite bus)' if b==6 else f'Bus {b}'
-        text(ax,x,y,label,7.5,ha=ha,linespacing=1.0,bbox=dict(fc='white',ec='none',pad=.2),zorder=8)
-    for j,(x,y) in LINE_LABELS.items():
-        ha='left' if j==3 else 'center'
-        text(ax,x,y,f'L{j}',6.8,ha=ha,bbox=dict(fc='white',ec='none',pad=.15),zorder=7)
+    if operating_point is None:
+        for b,(x,y,ha) in labels.items():
+            label='Bus 6\n(Infinite bus)' if b==6 else f'Bus {b}'
+            text(ax,x,y,label,7.5,ha=ha,linespacing=1.0,bbox=dict(fc='white',ec='none',pad=.2),zorder=8)
+        for j,(x,y) in LINE_LABELS.items():
+            ha='left' if j==3 else 'center'
+            text(ax,x,y,f'L{j}',6.8,ha=ha,bbox=dict(fc='white',ec='none',pad=.15),zorder=7)
+    else:
+        pf=operating_point['plotter']
+        for bus,(x,y,ha) in labels.items():
+            if bus==3:y-=.3
+            if bus==2:y-=.35
+            if bus==7:y-=.3
+            if bus==6:y+=.4
+            text(ax,x,y,f'Bus {bus}',7.2*font_scale,ha=ha,
+                 bbox=dict(fc='white',ec='none',pad=.2),zorder=8)
+        for line,entry in operating_point['lines'].items():
+            side='i' if entry['P_i_pu']>=entry['P_j_pu'] else 'j'
+            box=pf.draw_reference_arrow(ax,line,side)
+            arrow=ax.patches[-1]
+            arrow.set_mutation_scale(5.5*font_scale)
+            if line in (1,7,10):box=(box[0],box[1]+.35,box[2])
+            if line==7:
+                a,b,_=pf.REFERENCE_LAYOUTS[line,side]
+                arrow.set_positions((a[0]+1.25,a[1]),(b[0]+1.25,b[1]))
+                box=(box[0]+1.25,box[1],box[2])
+            if line in (4,6):box=(box[0],box[1]+.15,box[2])
+            power=entry[f'P_{side}_pu']
+            a,b=TOPOLOGY[line]
+            sender,receiver=(a,b) if side=='i' else (b,a)
+            pf.mark(ax,box,[pf.text_area(rf'$P_{{{sender},{receiver}}}$ {power:.2f}',6.5*font_scale)])
+            x,y=FLOW_LINE_LABELS[line]
+            text(ax,x,y,f'L{line}',6.1*font_scale,bbox=dict(fc='white',ec='none',pad=.15),zorder=7)
     # Shunt capacitor (unlabeled; named in the caption) inside, load at the bar end.
     wire(ax,[(20.7,9.5),(20.7,8.45)])
     for y in [8.45,8.2]:wire(ax,[(20.28,y),(21.12,y)])
     wire(ax,[(20.7,8.2),(20.7,7.6)]);ground(ax,20.7,7.6)
     wire(ax,[(21.9,9.5),(21.9,7.9)],arrow=True)
-    text(ax,22.25,8.45,'Load',7.0,ha='left')
+    load='Load'
+    if operating_point is not None:
+        load+=f"\n$P$ {-operating_point['buses'][5]['P_injection_pu']:.2f}"
+    text(ax,22.25,8.45,load,6.6*font_scale if operating_point is not None else 7.0,
+         ha='left',linespacing=1.05)
     # A location annotation on L7 at its Bus 4 end, not a grounded circuit branch.
     bolt=[(12.1,10.9),(11.65,11.55),(12.0,11.5),(11.35,12.2),(11.55,11.65),(11.2,11.7)]
+    if operating_point is not None:bolt=[(x+.4,y) for x,y in bolt]
     ax.add_patch(Polygon(bolt,closed=True,fc=INK,ec=INK,lw=.4,zorder=9))
-    text(ax,12.45,11.35,'Fault',7.0,ha='left')
+    text(ax,12.85 if operating_point is not None else 12.45,11.35,'Fault',7.0*font_scale,ha='left')
 
 
 def box(ax,x,y,w,h,label,size=7):
     ax.add_patch(Rectangle((x-w/2,y-h/2),w,h,fc='white',ec=INK,lw=.7,zorder=4))
-    text(ax,x,y,label,size,zorder=5)
+    text(ax,x,y,label,size,zorder=5,linespacing=.95)
 
 
 def control(ax):
@@ -124,7 +167,7 @@ def control(ax):
     # Functional view of machine()/rhs!: no PWM or DC-source dynamics implied.
     # The averaged converter applies v*_dq directly to the LCL filter, so it
     # has no block of its own. Signal labels never sit on a wire.
-    y=3.2;h=1.0;top=y+h/2;bottom=y-h/2
+    y=3.2;h=1.05;top=y+h/2;bottom=y-h/2
     xp,xv,xl,xc=1.85,5.3,8.25,11.2   # primary, voltage, limiter, current control
     blocks=[(xp,3.0,'Primary control\n(Droop / VSM)'),(xv,2.0,'Voltage\ncontrol'),
             (xl,2.0,'Current\nlimiter'),(xc,2.0,'Current\ncontrol')]
@@ -143,7 +186,7 @@ def control(ax):
     text(ax,(2.7+xc)/2,yt+.3,r'$\delta$',7.2)
     # Lower row: power calculation <- measurements <- LCL filter <-> network.
     # The LCL filter sits exactly below the current controller (same edges).
-    yl=1.0;hl=.95;lw=2.0;right=xc+lw/2
+    yl=1.0;hl=1.05;lw=2.0;right=xc+lw/2
     box(ax,xc,yl,lw,hl,'LCL filter',6.9)
     box(ax,xp,yl,2.6,hl,'Power\ncalculation',6.9)
     wire(ax,[(xc+.6,bottom),(xc+.6,yl+hl/2)],arrow=True)
@@ -174,12 +217,26 @@ CTR_XLIM,CTR_YLIM=(0,14.85),(.18,4.85)
 
 def draw(network_only=False):
     cfg=tomllib.loads((ROOT/'models/parameters.toml').read_text())
+    operating_point=None
+    if not network_only:
+        path=ROOT/'studies/time_domain/plot_power_flow.py'
+        spec=importlib.util.spec_from_file_location('power_flow',path)
+        pf=importlib.util.module_from_spec(spec);spec.loader.exec_module(pf)
+        data=ROOT/'studies/time_domain/data'
+        _,cfg,params=pf.load_run(data,'vsm')
+        sample=pf.select_equilibria(data/'vsm',params['gfm_buses'])['pre']
+        lines,buses,_=pf.calculate(cfg,params,sample,'pre',check_observations=False)
+        cfg={**cfg,'network':params}
+        operating_point={'plotter':pf,'lines':{r['line']:r for r in lines},
+                         'buses':{r['bus']:r for r in buses}}
     plt.rcParams.update({'font.family':'STIXGeneral','mathtext.fontset':'stix',
                          'pdf.fonttype':42,'svg.fonttype':'none'})
     W=3.5
     span=lambda lim:lim[1]-lim[0]
     # Panel heights follow from equal aspect at the panel widths (inches).
-    net_w=.99*W;net_h=net_w*span(NET_YLIM)/span(NET_XLIM)
+    xlim=NET_XLIM if network_only else (0.,25.2)
+    ylim=NET_YLIM if network_only else (1.7,16.2)
+    net_w=.99*W;net_h=net_w*span(ylim)/span(xlim)
     if network_only:
         fig=plt.figure(figsize=(W,net_h+.02),facecolor='white')
         net=fig.add_axes([.005,.01/(net_h+.02),.99,net_h/(net_h+.02)])
@@ -189,7 +246,8 @@ def draw(network_only=False):
     frame_y0=.01;ctr_y0=.03;frame_top=ctr_y0+ctr_h+.06;net_y0=frame_top+.14
     H=net_y0+net_h+.01
     fig=plt.figure(figsize=(W,H),facecolor='white')
-    net=fig.add_axes([.005,net_y0/H,.99,net_h/H]);network(net,cfg)
+    net=fig.add_axes([.005,net_y0/H,.99,net_h/H]);network(net,cfg,operating_point)
+    net.set(xlim=xlim,ylim=ylim)
     ctr=fig.add_axes([.035,ctr_y0/H,.925,ctr_h/H]);control(ctr)
     # The lower Bus 2 GFM expands into the model view, rather than a new device.
     y0,y1=frame_y0/H,frame_top/H

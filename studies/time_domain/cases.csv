@@ -1,4 +1,4 @@
 case,control,mp,taup,H,D1,D2,omega_d,horizon,config
-A,Droop,0.05,0.02,,0,0,,1000,parameters.toml
-B,Droop,0.05,1.0,,0,0,,1000,parameters.toml
-C,VSM,0.05,,2.5,0,100,50,1000,parameters.toml
+droop_fast,Droop,0.05,0.02,,0,0,,1000,parameters.toml
+droop_slow,Droop,0.05,1.0,,0,0,,1000,parameters.toml
+vsm,VSM,0.05,,2.5,0,100,50,1000,parameters.toml

@@ -12,6 +12,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.patches import Circle, Rectangle, Polygon, FancyArrowPatch
 from matplotlib.offsetbox import AnnotationBbox, HPacker, TextArea, VPacker
+from matplotlib.transforms import Bbox
 ROOT = Path(__file__).resolve().parents[2]
 
 
@@ -197,7 +198,7 @@ PATHS={1:[(5,13),(11,13)],2:[(11,13.9),(18,13.9),(18,15)],3:[(19.0,9.5),(19.0,15
        6:[(11.6,5.4),(11.6,6.7),(17.8,6.7),(17.8,9.5)],7:[(11,12.2),(18.3,12.2),(18.3,9.5)],
        8:[(10.4,5.4),(10.4,9.5)],9:[(8.8,5.4),(8.8,7),(3.8,7)],
        10:[(3.8,8.3),(8.5,8.3),(8.5,9.5)],11:[(17.2,9.5),(17.2,8.35),(11.6,8.35),(11.6,9.5)]}
-def network(ax, cfg, opened, show_fault, *, show_bus_labels=True):
+def network(ax, cfg, opened, show_fault, *, show_bus_labels=True, load_arrow=False):
     drawn = {j: tuple(b) for j, b in enumerate(cfg['network']['branches'], 1)}
     assert drawn == TOPOLOGY, 'Update the fixed eight-bus layout for changed topology'
     ax.set(xlim=NET_XLIM, ylim=NET_YLIM, aspect='equal'); ax.axis('off')
@@ -239,7 +240,7 @@ def network(ax, cfg, opened, show_fault, *, show_bus_labels=True):
     wire(ax,[(20.7,9.5),(20.7,8.45)])
     for y in [8.45,8.2]:wire(ax,[(20.28,y),(21.12,y)])
     wire(ax,[(20.7,8.2),(20.7,7.6)]);ground(ax,20.7,7.6)
-    wire(ax,[(21.9,9.5),(21.9,7.9)])
+    wire(ax,[(21.9,9.5),(21.9,7.9)],arrow=load_arrow)
     text(ax,22.25,8.45,'Load',6.9,ha='left')
     if show_fault:
         # The lightning mark identifies the Bus 4 fault location on L7.
@@ -305,10 +306,10 @@ def sending_values(row, line, kind, digits):
     return "/".join(signed(value,digits) for value in sorted(values,reverse=True)) or signed(0,digits)
 
 
-def signed(value, digits):
+def signed(value, digits, *, positive_sign=True):
     if abs(value) < .5*10**(-digits):
         return f"{0:.{digits}f}"
-    return f"{value:+.{digits}f}".replace("-","−")
+    return format(value, f"{'+' if positive_sign else ''}.{digits}f").replace("-","−")
 
 
 def text_area(label, size=POWER_SIZE, *, weight="normal", style="normal"):
@@ -323,12 +324,14 @@ def time_row(symbol, before, after, *, size=POWER_SIZE):
     return HPacker(children=values,align="center",pad=0,sep=2.0)
 
 
-def mark(ax, anchor_point, rows):
+def mark(ax, anchor_point, rows, *, boxed=False, content_align=None):
     x,y,side = anchor_point
     alignment = {"left":(0,1),"center":(.5,1),"right":(1,1)}
-    value = VPacker(children=rows,align=side,pad=0,sep=.85)
+    value = VPacker(children=rows,align=content_align or side,pad=0,sep=.85)
     ax.add_artist(AnnotationBbox(value,(x,y),box_alignment=alignment[side],
-                    frameon=True,pad=.06,bboxprops=dict(facecolor="white",edgecolor="none"),zorder=8))
+                    frameon=True,pad=.18 if boxed else .06,
+                    bboxprops=dict(facecolor="white",edgecolor="#666666" if boxed else "none",
+                                   linewidth=.5),zorder=8))
 
 
 def draw_lines(ax, tables, flow, digits):
@@ -341,12 +344,18 @@ def draw_lines(ax, tables, flow, digits):
         mark(ax,LINE_BOXES[line],rows)
 
 
-def draw_devices(ax, tables, pair, meta, flow, digits, *, show_fault=True):
-    def device_row(bus, kind):
-        values = [signed(table.loc[bus,f"{kind}_injection_pu"],digits) for table in tables]
-        return time_row(f"${kind}$",*values)
+def draw_devices(ax, tables, pair, meta, flow, digits, *, show_fault=True,
+                 positive_sign=True, show_slack=True, load_consumption=False,
+                 power_size=POWER_SIZE):
+    def device_row(bus, kind, *, consumption=False):
+        sign = -1 if consumption else 1
+        values = [signed(sign*table.loc[bus,f"{kind}_injection_pu"],digits,
+                         positive_sign=positive_sign) for table in tables]
+        return time_row(f"${kind}$",*values,size=power_size)
 
     for bus,box in DEVICE_BOXES.items():
+        if bus == meta["network"]["slack_bus"] and not show_slack:
+            continue
         rows = [device_row(bus,kind) for kind in ("P","Q") if flow in (kind.lower(),"both")]
         mark(ax,box,rows)
     load_bus = meta["network"]["load_bus"]
@@ -358,7 +367,8 @@ def draw_devices(ax, tables, pair, meta, flow, digits, *, show_fault=True):
         devices.append((fault_bus,"P",(12.35,11.01,"left")))
     for bus,kind,box in devices:
         if flow in (kind.lower(),"both"):
-            mark(ax,box,[device_row(bus,kind)])
+            mark(ax,box,[device_row(bus,kind,
+                 consumption=load_consumption and bus==load_bus and kind=="P")])
 
 
 def draw_bus_voltages(ax, tables, slack_bus):
@@ -407,8 +417,8 @@ def draw_pair(pair, line_table, bus_table, meta, flow, digits, output, name):
 
 
 
-# The compact view fixes each line-power measurement at its first numbered bus.
-# Values can differ from the full view's direction-based sending-end convention.
+# The compact view fixes the measurement end using the first snapshot's sender.
+# The same physical end is retained after switching, so reversal stays negative.
 SIMPLE_LINE_BOXES = {
     1: (5.5, 14.2, "left"), 2: (13.1, 15.1, "center"),
     3: (19.45, 12.4, "left"), 4: (20.0, 6.1, "left"),
@@ -418,50 +428,111 @@ SIMPLE_LINE_BOXES = {
     11: (15.5, 8.0, "center"),
 }
 
+# Arrows run beside the conductors, with labels grouped at the same terminal.
+# L7's reference end differs between equilibrium and clearing comparisons.
+REFERENCE_LAYOUTS = {
+    (1, "i"): ((5.28,13.25), (6.18,13.25), (5.40,14.05,"left")),
+    (2, "j"): ((17.67,14.77), (17.67,14.17), (17.28,14.90,"right")),
+    (3, "j"): ((19.33,14.48), (19.33,13.75), (19.75,14.65,"left")),
+    (4, "i"): ((19.88,5.70), (19.88,6.45), (20.22,6.30,"left")),
+    (5, "j"): ((15.40,3.96), (14.50,3.96), (14.95,3.62,"center")),
+    (6, "i"): ((11.90,5.70), (11.90,6.40), (12.24,6.25,"left")),
+    (7, "i"): ((11.28,12.46), (12.18,12.46), (11.40,13.20,"left")),
+    (7, "j"): ((17.98,9.85), (17.98,10.70), (18.05,11.50,"right")),
+    (8, "i"): ((10.08,7.35), (10.08,8.10), (9.70,8.00,"right")),
+    (9, "j"): ((4.10,6.74), (4.95,6.74), (4.15,6.32,"left")),
+    (10,"i"): ((4.10,8.56), (4.95,8.56), (4.15,9.28,"left")),
+    (11,"j"): ((12.00,8.05), (12.85,8.05), (12.20,7.70,"left")),
+}
+
+
+def reference_sender(before):
+    """Select the real-power sending end before the change, independent of bus numbering."""
+    tolerance = 1e-10
+    if before.P_i_pu > tolerance and before.P_j_pu > tolerance:
+        raise ValueError("Both line ends inject real power; there is no unique sending end")
+    return "j" if before.P_j_pu > before.P_i_pu else "i"
+
+
+def draw_reference_arrow(ax, line, side):
+    """Place an adjacent flow arrow and return the matching power-label anchor."""
+    path = PATHS[line] if side == "i" else PATHS[line][::-1]
+    start, end = np.asarray(path[:2], dtype=float)
+    direction = (end-start)/np.linalg.norm(end-start)
+    length = np.linalg.norm(end-start)
+    a = start + min(.23, .15*length)*direction
+    b = start + min(.96, .85*length)*direction
+    normal = np.array([-direction[1], direction[0]])
+    a, b = a+.28*normal, b+.28*normal
+    a, b, label = REFERENCE_LAYOUTS.get((line, side), (a, b, SIMPLE_LINE_BOXES[line]))
+    ax.add_patch(FancyArrowPatch(a, b, arrowstyle="-|>", mutation_scale=8.5,
+                                color=INK, lw=.8, shrinkA=0, shrinkB=0, zorder=6))
+    return label
+
 
 def draw_compact_voltages(ax, tables, slack_bus):
     for bus, box in BUS_BOXES.items():
-        label = f"Bus {bus} (infinite bus)" if bus == slack_bus else f"Bus {bus}"
-        phasors = [f"{table.loc[bus,'V_pu']:.3f}∠" +
-                   signed(np.degrees(table.loc[bus,'angle_rad']), 1) + "°"
-                   for table in tables]
-        rows = [text_area(label, 7.2, weight="bold")]
+        label = f"Bus {bus}"
+        volts = [f"{table.loc[bus,'V_pu']:.3f}" for table in tables]
+        phases = [signed(np.degrees(table.loc[bus,'angle_rad']), 1,
+                         positive_sign=False) + "°" for table in tables]
+        rows = [text_area(label, 8.3, weight="bold")]
         if bus == slack_bus:
-            rows.append(text_area(phasors[0], 7.1))
+            rows.extend([text_area(r"$|V|$ " + volts[0], 8.2),
+                         text_area(r"$\theta$ " + phases[0], 8.2)])
         else:
-            rows.append(time_row("", *phasors, size=7.1))
-        mark(ax, box, rows)
+            rows.extend([time_row(r"$|V|$", *volts, size=8.2),
+                         time_row(r"$\theta$", *phases, size=8.2)])
+        if bus in (5, 8):
+            box = (box[0], box[1] + .20, box[2])
+        mark(ax, box, rows, boxed=True, content_align="center")
 
 
 def draw_compact_pair(pair, line_table, bus_table, meta, digits, output, name):
     plt.rcParams.update({"font.family":"STIXGeneral", "mathtext.fontset":"stix", "pdf.fonttype":42})
-    fig = plt.figure(figsize=(7.10, 4.98), facecolor="white")
-    ax = fig.add_axes([.012, .112, .978, .801])
+    fig = plt.figure(figsize=(7.10, 4.55), facecolor="white")
+    ax = fig.add_axes([.012, .035, .978, .875])
     lines = [line_table[line_table.stage.eq(stage)].set_index("line") for stage in pair]
     buses = [bus_table[bus_table.stage.eq(stage)].set_index("bus") for stage in pair]
     opened = set().union(*(set(table.loc[~table.active].index) for table in lines))
-    network(ax, meta, opened, show_fault=False, show_bus_labels=False)
+    network(ax, meta, opened, show_fault=False, show_bus_labels=False, load_arrow=True)
+    for label in ax.texts:
+        label.set_fontsize(7.7)
     ax.set(xlim=(-.85, 26.2), ylim=(.45, 17.12))
     for line, (a, b) in TOPOLOGY.items():
         entries = [table.loc[line] for table in lines]
-        values = [signed(entry.P_i_pu, digits) if entry.active else "Open" for entry in entries]
-        mark(ax, SIMPLE_LINE_BOXES[line], [time_row(rf"$P_{{{a},{b}}}$", *values, size=8.0)])
-    draw_devices(ax, buses, pair, meta, "p", digits, show_fault=False)
+        side = reference_sender(entries[0])
+        sender, receiver = (a, b) if side == "i" else (b, a)
+        values = [signed(entry[f"P_{side}_pu"], digits, positive_sign=False) if entry.active else "0 (Open)"
+                  for entry in entries]
+        box = REFERENCE_LAYOUTS.get((line, side), (None, None, SIMPLE_LINE_BOXES[line]))[2]
+        if entries[0].active and max(entries[0].P_i_pu, entries[0].P_j_pu) > 1e-10:
+            box = draw_reference_arrow(ax, line, side)
+        mark(ax, box,
+             [time_row(rf"$P_{{{sender},{receiver}}}$", *values, size=9.2)])
+    draw_devices(ax, buses, pair, meta, "p", digits, show_fault=False,
+                 positive_sign=False, show_slack=False, load_consumption=True, power_size=8.7)
     draw_compact_voltages(ax, buses, meta["network"]["slack_bus"])
-    comparison_note = ("Arrows compare equilibrium operating points." if meta.get("equilibria")
-                       else "Arrows indicate time order.")
-    timeline = f"{stage_stamp(pair[0],meta)}   →   {stage_stamp(pair[1],meta)}"
-    fig.text(.5, .958, timeline, fontsize=9.6, color=INK, ha="center", va="center")
-    fig.text(.04, .069, r"$P$ and voltage magnitudes in pu; phasor angles in degrees relative to Bus 6.",
-             fontsize=7.2, color=INK)
-    fig.text(.04, .042, r"$P_{a,b}$ is measured at Bus $a$, positive into line $a$–$b$. " + comparison_note,
-             fontsize=7.2, color=INK)
-    fig.text(.04, .015, "Device power: positive injection. Open: disconnected stage.",
-             fontsize=7.2, color=INK)
+    clearing_comparison = tuple(pair) == ("fault", "post") and not meta.get("equilibria")
+    if not clearing_comparison:
+        timeline = f"{stage_stamp(pair[0],meta)}   →   {stage_stamp(pair[1],meta)}"
+        fig.text(.5, .958, timeline, fontsize=9.6, color=INK, ha="center", va="center")
+    crop = None
+    if clearing_comparison:
+        # Crop to visible diagram artists, not the larger invisible axes box.
+        # Remove horizontal padding too, so column-width placement uses the diagram.
+        fig.canvas.draw()
+        renderer = fig.canvas.get_renderer()
+        artists = [*ax.lines, *ax.patches, *ax.artists, *ax.texts]
+        bounds = [artist.get_tightbbox(renderer) for artist in artists if artist.get_visible()]
+        bounds = [box for box in bounds if box is not None and np.isfinite(box.extents).all()]
+        content = Bbox.union(bounds).transformed(fig.dpi_scale_trans.inverted())
+        crop = Bbox.from_extents(content.x0-.025, content.y0-.025,
+                                content.x1+.025, content.y1+.025)
     with tempfile.TemporaryDirectory(prefix=".plot-", dir=output) as staging:
         for suffix in ("png", "pdf"):
             temporary = Path(staging)/f"{name}.{suffix}"
-            fig.savefig(temporary, dpi=350, facecolor="white")
+            fig.savefig(temporary, dpi=350, facecolor="white", bbox_inches=crop, pad_inches=0)
             temporary.replace(output/f"{name}.{suffix}")
     plt.close(fig)
 
@@ -470,7 +541,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data", type=Path, default=Path(__file__).parent/"data")
     parser.add_argument("--figures", type=Path, default=Path(__file__).parent/"figures")
-    parser.add_argument("--case", default="C")
+    parser.add_argument("--case", default="vsm")
     pairs = {"fault_vs_post": ("fault", "post"),
              "pre_vs_post": ("pre", "post"), "pre_vs_fault": ("pre", "fault"),
              "equilibria": ("pre", "post")}
@@ -497,8 +568,7 @@ def main():
         print(f"{stage}: maximum balance/observation error {max(audit.values()):.3g} pu")
     meta = {"network": params, "equilibria": equilibria,
             "samples": {} if equilibria else {stage: float(s.t_absolute_s) for stage, s in selected.items()}}
-    control = row["control"].lower()
-    prefix = control if control == "vsm" else f"{control}_{args.case.lower()}"
+    prefix = args.case.lower()
     name = f"power_flow_{prefix}_{args.comparison}"
     output = safe_output(args.figures/(name + ".pdf")).parent
     draw_pair(pairs[args.comparison], pd.DataFrame(line_rows), pd.DataFrame(bus_rows),

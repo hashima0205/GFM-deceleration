@@ -1,16 +1,16 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
   "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
-<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="253.08pt" height="228.824848pt" viewBox="0 0 253.08 228.824848" xmlns="http://www.w3.org/2000/svg" version="1.1">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="253.08pt" height="236.294848pt" viewBox="0 0 253.08 236.294848" xmlns="http://www.w3.org/2000/svg" version="1.1">
  <metadata>
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-11-24T09:45:13.192232</dc:date>
+    <dc:date>2026-12-02T10:01:36.721298</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
-      <dc:title>Matplotlib v3.10.6, https://matplotlib.org/</dc:title>
+      <dc:title>Matplotlib v3.11.1, https://matplotlib.org/</dc:title>
      </cc:Agent>
     </dc:creator>
    </cc:Work>
@@ -21,8 +21,8 @@
  </defs>
  <g id="figure_1">
   <g id="patch_1">
-   <path d="M 0 228.824848
-L 253.08 228.824848
+   <path d="M 0 236.294848
+L 253.08 236.294848
 L 253.08 0
 L 0 0
 z
@@ -30,1083 +30,1533 @@ z
   </g>
   <g id="axes_1">
    <g id="line2d_1">
-    <path d="M 48.105 31.095
-L 104.805 31.095
-" clip-path="url(#p0421ec8d89)" style="fill: none; stroke: #151515; stroke-width: 0.8"/>
+    <path d="M 51.3 33.48
+L 110.7 33.48
+" clip-path="url(#p4318f291cf)" style="fill: none; stroke: #151515; stroke-width: 0.8"/>
    </g>
    <g id="line2d_2">
-    <path d="M 104.805 22.59
-L 170.955 22.59
-L 170.955 12.195
-" clip-path="url(#p0421ec8d89)" style="fill: none; stroke: #151515; stroke-width: 0.8"/>
+    <path d="M 110.7 24.57
+L 180 24.57
+L 180 13.68
+" clip-path="url(#p4318f291cf)" style="fill: none; stroke: #151515; stroke-width: 0.8"/>
    </g>
    <g id="line2d_3">
-    <path d="M 180.405 64.17
-L 180.405 12.195
-" clip-path="url(#p0421ec8d89)" style="fill: none; stroke: #151515; stroke-width: 0.8"/>
+    <path d="M 189.9 68.13
+L 189.9 13.68
+" clip-path="url(#p4318f291cf)" style="fill: none; stroke: #151515; stroke-width: 0.8"/>
    </g>
    <g id="line2d_4">
-    <path d="M 186.075 102.915
-L 186.075 64.17
-" clip-path="url(#p0421ec8d89)" style="fill: none; stroke: #151515; stroke-width: 0.8"/>
+    <path d="M 195.84 108.72
+L 195.84 68.13
+" clip-path="url(#p4318f291cf)" style="fill: none; stroke: #151515; stroke-width: 0.8"/>
    </g>
    <g id="line2d_5">
-    <path d="M 114.255 102.915
-L 114.255 114.255
-L 163.395 114.255
-L 163.395 102.915
-" clip-path="url(#p0421ec8d89)" style="fill: none; stroke: #151515; stroke-width: 0.8"/>
+    <path d="M 120.6 108.72
+L 120.6 120.6
+L 172.08 120.6
+L 172.08 108.72
+" clip-path="url(#p4318f291cf)" style="fill: none; stroke: #151515; stroke-width: 0.8"/>
    </g>
    <g id="line2d_6">
-    <path d="M 110.475 102.915
-L 110.475 90.63
-L 169.065 90.63
-L 169.065 64.17
-" clip-path="url(#p0421ec8d89)" style="fill: none; stroke: #151515; stroke-width: 0.8"/>
+    <path d="M 116.64 108.72
+L 116.64 95.85
+L 178.02 95.85
+L 178.02 68.13
+" clip-path="url(#p4318f291cf)" style="fill: none; stroke: #151515; stroke-width: 0.8"/>
    </g>
    <g id="line2d_7">
-    <path d="M 104.805 38.655
-L 173.79 38.655
-L 173.79 64.17
-" clip-path="url(#p0421ec8d89)" style="fill: none; stroke: #151515; stroke-width: 0.8"/>
+    <path d="M 110.7 41.4
+L 182.97 41.4
+L 182.97 68.13
+" clip-path="url(#p4318f291cf)" style="fill: none; stroke: #151515; stroke-width: 0.8"/>
    </g>
    <g id="line2d_8">
-    <path d="M 99.135 102.915
-L 99.135 64.17
-" clip-path="url(#p0421ec8d89)" style="fill: none; stroke: #151515; stroke-width: 0.8"/>
+    <path d="M 104.76 108.72
+L 104.76 68.13
+" clip-path="url(#p4318f291cf)" style="fill: none; stroke: #151515; stroke-width: 0.8"/>
    </g>
    <g id="line2d_9">
-    <path d="M 84.015 102.915
-L 84.015 87.795
-L 36.765 87.795
-" clip-path="url(#p0421ec8d89)" style="fill: none; stroke: #151515; stroke-width: 0.8"/>
+    <path d="M 88.92 108.72
+L 88.92 92.88
+L 39.42 92.88
+" clip-path="url(#p4318f291cf)" style="fill: none; stroke: #151515; stroke-width: 0.8"/>
    </g>
    <g id="line2d_10">
-    <path d="M 36.765 75.51
-L 81.18 75.51
-L 81.18 64.17
-" clip-path="url(#p0421ec8d89)" style="fill: none; stroke: #151515; stroke-width: 0.8"/>
+    <path d="M 39.42 80.01
+L 85.95 80.01
+L 85.95 68.13
+" clip-path="url(#p4318f291cf)" style="fill: none; stroke: #151515; stroke-width: 0.8"/>
    </g>
    <g id="line2d_11">
-    <path d="M 163.395 64.17
-L 163.395 75.0375
-L 110.475 75.0375
-L 110.475 64.17
-" clip-path="url(#p0421ec8d89)" style="fill: none; stroke: #151515; stroke-width: 0.8"/>
+    <path d="M 172.08 68.13
+L 172.08 79.515
+L 116.64 79.515
+L 116.64 68.13
+" clip-path="url(#p4318f291cf)" style="fill: none; stroke: #151515; stroke-width: 0.8"/>
    </g>
    <g id="line2d_12">
-    <path d="M 33.93 31.095
-L 48.105 31.095
-" clip-path="url(#p0421ec8d89)" style="fill: none; stroke: #151515; stroke-width: 0.8"/>
+    <path d="M 36.45 33.48
+L 51.3 33.48
+" clip-path="url(#p4318f291cf)" style="fill: none; stroke: #151515; stroke-width: 0.8"/>
    </g>
    <g id="line2d_13">
-    <path d="M 22.59 81.18
-L 36.765 81.18
-" clip-path="url(#p0421ec8d89)" style="fill: none; stroke: #151515; stroke-width: 0.8"/>
+    <path d="M 24.57 85.95
+L 39.42 85.95
+" clip-path="url(#p4318f291cf)" style="fill: none; stroke: #151515; stroke-width: 0.8"/>
    </g>
    <g id="line2d_14">
-    <path d="M 92.52 124.1775
-L 92.52 102.915
-" clip-path="url(#p0421ec8d89)" style="fill: none; stroke: #151515; stroke-width: 0.8"/>
+    <path d="M 97.83 130.995
+L 97.83 108.72
+" clip-path="url(#p4318f291cf)" style="fill: none; stroke: #151515; stroke-width: 0.8"/>
    </g>
    <g id="line2d_15">
-    <path d="M 184.185 124.1775
-L 184.185 102.915
-" clip-path="url(#p0421ec8d89)" style="fill: none; stroke: #151515; stroke-width: 0.8"/>
+    <path d="M 193.86 130.995
+L 193.86 108.72
+" clip-path="url(#p4318f291cf)" style="fill: none; stroke: #151515; stroke-width: 0.8"/>
    </g>
    <g id="line2d_16">
-    <path d="M 169.065 12.195
-L 172.089 6.9975
-" clip-path="url(#p0421ec8d89)" style="fill: none; stroke: #151515; stroke-width: 0.8"/>
+    <path d="M 178.02 13.68
+L 181.188 8.235
+" clip-path="url(#p4318f291cf)" style="fill: none; stroke: #151515; stroke-width: 0.8"/>
    </g>
    <g id="line2d_17">
-    <path d="M 174.735 12.195
-L 177.759 6.9975
-" clip-path="url(#p0421ec8d89)" style="fill: none; stroke: #151515; stroke-width: 0.8"/>
+    <path d="M 183.96 13.68
+L 187.128 8.235
+" clip-path="url(#p4318f291cf)" style="fill: none; stroke: #151515; stroke-width: 0.8"/>
    </g>
    <g id="line2d_18">
-    <path d="M 180.405 12.195
-L 183.429 6.9975
-" clip-path="url(#p0421ec8d89)" style="fill: none; stroke: #151515; stroke-width: 0.8"/>
+    <path d="M 189.9 13.68
+L 193.068 8.235
+" clip-path="url(#p4318f291cf)" style="fill: none; stroke: #151515; stroke-width: 0.8"/>
    </g>
    <g id="line2d_19">
-    <path d="M 186.075 12.195
-L 189.099 6.9975
-" clip-path="url(#p0421ec8d89)" style="fill: none; stroke: #151515; stroke-width: 0.8"/>
+    <path d="M 195.84 13.68
+L 199.008 8.235
+" clip-path="url(#p4318f291cf)" style="fill: none; stroke: #151515; stroke-width: 0.8"/>
    </g>
    <g id="line2d_20">
-    <path d="M 191.745 12.195
-L 194.769 6.9975
-" clip-path="url(#p0421ec8d89)" style="fill: none; stroke: #151515; stroke-width: 0.8"/>
+    <path d="M 201.78 13.68
+L 204.948 8.235
+" clip-path="url(#p4318f291cf)" style="fill: none; stroke: #151515; stroke-width: 0.8"/>
    </g>
    <g id="line2d_21">
-    <path d="M 196.47 64.17
-L 196.47 74.0925
-" clip-path="url(#p0421ec8d89)" style="fill: none; stroke: #151515; stroke-width: 0.8"/>
+    <path d="M 206.73 68.13
+L 206.73 78.525
+" clip-path="url(#p4318f291cf)" style="fill: none; stroke: #151515; stroke-width: 0.8"/>
    </g>
    <g id="line2d_22">
-    <path d="M 192.501 74.0925
-L 200.439 74.0925
-" clip-path="url(#p0421ec8d89)" style="fill: none; stroke: #151515; stroke-width: 0.8"/>
+    <path d="M 202.572 78.525
+L 210.888 78.525
+" clip-path="url(#p4318f291cf)" style="fill: none; stroke: #151515; stroke-width: 0.8"/>
    </g>
    <g id="line2d_23">
-    <path d="M 192.501 76.455
-L 200.439 76.455
-" clip-path="url(#p0421ec8d89)" style="fill: none; stroke: #151515; stroke-width: 0.8"/>
+    <path d="M 202.572 81
+L 210.888 81
+" clip-path="url(#p4318f291cf)" style="fill: none; stroke: #151515; stroke-width: 0.8"/>
    </g>
    <g id="line2d_24">
-    <path d="M 196.47 76.455
-L 196.47 82.125
-" clip-path="url(#p0421ec8d89)" style="fill: none; stroke: #151515; stroke-width: 0.8"/>
+    <path d="M 206.73 81
+L 206.73 86.94
+" clip-path="url(#p4318f291cf)" style="fill: none; stroke: #151515; stroke-width: 0.8"/>
    </g>
    <g id="line2d_25">
-    <path d="M 193.446 82.125
-L 199.494 82.125
-" clip-path="url(#p0421ec8d89)" style="fill: none; stroke: #151515; stroke-width: 1.1"/>
+    <path d="M 203.562 86.94
+L 209.898 86.94
+" clip-path="url(#p4318f291cf)" style="fill: none; stroke: #151515; stroke-width: 1.1"/>
    </g>
    <g id="line2d_26">
-    <path d="M 194.391 83.259
-L 198.549 83.259
-" clip-path="url(#p0421ec8d89)" style="fill: none; stroke: #151515; stroke-width: 1.1"/>
+    <path d="M 204.552 88.128
+L 208.908 88.128
+" clip-path="url(#p4318f291cf)" style="fill: none; stroke: #151515; stroke-width: 1.1"/>
    </g>
    <g id="line2d_27">
-    <path d="M 195.4305 84.393
-L 197.5095 84.393
-" clip-path="url(#p0421ec8d89)" style="fill: none; stroke: #151515; stroke-width: 1.1"/>
+    <path d="M 205.641 89.316
+L 207.819 89.316
+" clip-path="url(#p4318f291cf)" style="fill: none; stroke: #151515; stroke-width: 1.1"/>
    </g>
    <g id="line2d_28">
-    <path d="M 48.105 43.38
-L 48.105 15.03
-" clip-path="url(#p0421ec8d89)" style="fill: none; stroke: #151515; stroke-width: 2.3"/>
+    <path d="M 51.3 46.35
+L 51.3 16.65
+" clip-path="url(#p4318f291cf)" style="fill: none; stroke: #151515; stroke-width: 2.3"/>
    </g>
    <g id="line2d_29">
-    <path d="M 104.805 43.38
-L 104.805 15.03
-" clip-path="url(#p0421ec8d89)" style="fill: none; stroke: #151515; stroke-width: 2.3"/>
+    <path d="M 110.7 46.35
+L 110.7 16.65
+" clip-path="url(#p4318f291cf)" style="fill: none; stroke: #151515; stroke-width: 2.3"/>
    </g>
    <g id="line2d_30">
-    <path d="M 166.23 12.195
-L 195.525 12.195
-" clip-path="url(#p0421ec8d89)" style="fill: none; stroke: #151515; stroke-width: 2.3"/>
+    <path d="M 175.05 13.68
+L 205.74 13.68
+" clip-path="url(#p4318f291cf)" style="fill: none; stroke: #151515; stroke-width: 2.3"/>
    </g>
    <g id="line2d_31">
-    <path d="M 36.765 98.19
-L 36.765 63.225
-" clip-path="url(#p0421ec8d89)" style="fill: none; stroke: #151515; stroke-width: 2.3"/>
+    <path d="M 39.42 103.77
+L 39.42 67.14
+" clip-path="url(#p4318f291cf)" style="fill: none; stroke: #151515; stroke-width: 2.3"/>
    </g>
    <g id="line2d_32">
-    <path d="M 76.455 64.17
-L 118.035 64.17
-" clip-path="url(#p0421ec8d89)" style="fill: none; stroke: #151515; stroke-width: 2.3"/>
+    <path d="M 81 68.13
+L 124.56 68.13
+" clip-path="url(#p4318f291cf)" style="fill: none; stroke: #151515; stroke-width: 2.3"/>
    </g>
    <g id="line2d_33">
-    <path d="M 76.455 102.915
-L 118.035 102.915
-" clip-path="url(#p0421ec8d89)" style="fill: none; stroke: #151515; stroke-width: 2.3"/>
+    <path d="M 81 108.72
+L 124.56 108.72
+" clip-path="url(#p4318f291cf)" style="fill: none; stroke: #151515; stroke-width: 2.3"/>
    </g>
    <g id="line2d_34">
-    <path d="M 157.725 64.17
-L 211.59 64.17
-" clip-path="url(#p0421ec8d89)" style="fill: none; stroke: #151515; stroke-width: 2.3"/>
+    <path d="M 166.14 68.13
+L 222.57 68.13
+" clip-path="url(#p4318f291cf)" style="fill: none; stroke: #151515; stroke-width: 2.3"/>
    </g>
    <g id="line2d_35">
-    <path d="M 157.725 102.915
-L 199.305 102.915
-" clip-path="url(#p0421ec8d89)" style="fill: none; stroke: #151515; stroke-width: 2.3"/>
+    <path d="M 166.14 108.72
+L 209.7 108.72
+" clip-path="url(#p4318f291cf)" style="fill: none; stroke: #151515; stroke-width: 2.3"/>
    </g>
    <g id="text_1">
-    <text style="font-size: 7.5px; font-family: 'STIXGeneral'; text-anchor: middle; fill: #151515" x="26.37" y="43.426266" transform="rotate(-0 26.37 43.426266)">GFM 1</text>
+    <text style="font-size: 7.128px; font-family: 'STIXGeneral'; fill: #151515" transform="translate(18.133701 46.946723)">GFM 1</text>
+    <!-- $P$ 0.50 -->
+    <g style="fill: #151515" transform="translate(19.19232 54.46008)">
+     <text>
+      <tspan x="0" y="-0.09375" style="font-style: italic; font-size: 7.128px; font-family: 'STIXGeneral'; fill: #151515">P</tspan>
+      <tspan x="4.353317" y="-0.09375" style="font-size: 7.128px; font-family: 'STIXGeneral'; fill: #151515"> </tspan>
+      <tspan x="6.134537" y="-0.09375" style="font-size: 7.128px; font-family: 'STIXGeneral'; fill: #151515">0</tspan>
+      <tspan x="9.696991" y="-0.09375" style="font-size: 7.128px; font-family: 'STIXGeneral'; fill: #151515">.</tspan>
+      <tspan x="11.47821" y="-0.09375" style="font-size: 7.128px; font-family: 'STIXGeneral'; fill: #151515">5</tspan>
+      <tspan x="15.040665" y="-0.09375" style="font-size: 7.128px; font-family: 'STIXGeneral'; fill: #151515">0</tspan>
+     </text>
+    </g>
    </g>
    <g id="text_2">
-    <text style="font-size: 7.5px; font-family: 'STIXGeneral'; text-anchor: middle; fill: #151515" x="15.03" y="93.511266" transform="rotate(-0 15.03 93.511266)">GFM 7</text>
+    <text style="font-size: 7.128px; font-family: 'STIXGeneral'; fill: #151515" transform="translate(6.253701 99.416723)">GFM 7</text>
+    <!-- $P$ 0.40 -->
+    <g style="fill: #151515" transform="translate(7.31232 106.89444)">
+     <text>
+      <tspan x="0" y="-0.1875" style="font-style: italic; font-size: 7.128px; font-family: 'STIXGeneral'; fill: #151515">P</tspan>
+      <tspan x="4.353317" y="-0.1875" style="font-size: 7.128px; font-family: 'STIXGeneral'; fill: #151515"> </tspan>
+      <tspan x="6.134537" y="-0.1875" style="font-size: 7.128px; font-family: 'STIXGeneral'; fill: #151515">0</tspan>
+      <tspan x="9.696991" y="-0.1875" style="font-size: 7.128px; font-family: 'STIXGeneral'; fill: #151515">.</tspan>
+      <tspan x="11.47821" y="-0.1875" style="font-size: 7.128px; font-family: 'STIXGeneral'; fill: #151515">4</tspan>
+      <tspan x="15.040665" y="-0.1875" style="font-size: 7.128px; font-family: 'STIXGeneral'; fill: #151515">0</tspan>
+     </text>
+    </g>
    </g>
    <g id="text_3">
-    <text style="font-size: 7.5px; font-family: 'STIXGeneral'; text-anchor: end; fill: #151515" x="82.5975" y="132.067266" transform="rotate(-0 82.5975 132.067266)">GFM 2</text>
+    <text style="font-size: 7.128px; font-family: 'STIXGeneral'; fill: #151515" transform="translate(66.642401 136.046723)">GFM 2</text>
+    <!-- $P$ 0.40 -->
+    <g style="fill: #151515" transform="translate(68.75964 143.52444)">
+     <text>
+      <tspan x="0" y="-0.1875" style="font-style: italic; font-size: 7.128px; font-family: 'STIXGeneral'; fill: #151515">P</tspan>
+      <tspan x="4.353317" y="-0.1875" style="font-size: 7.128px; font-family: 'STIXGeneral'; fill: #151515"> </tspan>
+      <tspan x="6.134537" y="-0.1875" style="font-size: 7.128px; font-family: 'STIXGeneral'; fill: #151515">0</tspan>
+      <tspan x="9.696991" y="-0.1875" style="font-size: 7.128px; font-family: 'STIXGeneral'; fill: #151515">.</tspan>
+      <tspan x="11.47821" y="-0.1875" style="font-size: 7.128px; font-family: 'STIXGeneral'; fill: #151515">4</tspan>
+      <tspan x="15.040665" y="-0.1875" style="font-size: 7.128px; font-family: 'STIXGeneral'; fill: #151515">0</tspan>
+     </text>
+    </g>
    </g>
    <g id="text_4">
-    <text style="font-size: 7.5px; font-family: 'STIXGeneral'; text-anchor: start; fill: #151515" x="194.1075" y="132.067266" transform="rotate(-0 194.1075 132.067266)">GFM 3</text>
+    <text style="font-size: 7.128px; font-family: 'STIXGeneral'; fill: #151515" transform="translate(204.255 136.046723)">GFM 3</text>
+    <!-- $P$ 0.40 -->
+    <g style="fill: #151515" transform="translate(204.255 143.52444)">
+     <text>
+      <tspan x="0" y="-0.1875" style="font-style: italic; font-size: 7.128px; font-family: 'STIXGeneral'; fill: #151515">P</tspan>
+      <tspan x="4.353317" y="-0.1875" style="font-size: 7.128px; font-family: 'STIXGeneral'; fill: #151515"> </tspan>
+      <tspan x="6.134537" y="-0.1875" style="font-size: 7.128px; font-family: 'STIXGeneral'; fill: #151515">0</tspan>
+      <tspan x="9.696991" y="-0.1875" style="font-size: 7.128px; font-family: 'STIXGeneral'; fill: #151515">.</tspan>
+      <tspan x="11.47821" y="-0.1875" style="font-size: 7.128px; font-family: 'STIXGeneral'; fill: #151515">4</tspan>
+      <tspan x="15.040665" y="-0.1875" style="font-size: 7.128px; font-family: 'STIXGeneral'; fill: #151515">0</tspan>
+     </text>
+    </g>
    </g>
    <g id="text_5">
-    <text style="font-size: 7px; font-family: 'STIXGeneral'; text-anchor: start; fill: #151515" x="211.1175" y="75.723281" transform="rotate(-0 211.1175 75.723281)">Load</text>
+    <text style="font-size: 7.128px; font-family: 'STIXGeneral'; fill: #151515" transform="translate(222.075 77.181261)">Load</text>
+    <!-- $P$ 2.25 -->
+    <g style="fill: #151515" transform="translate(222.075 84.65508)">
+     <text>
+      <tspan x="0" y="-0.09375" style="font-style: italic; font-size: 7.128px; font-family: 'STIXGeneral'; fill: #151515">P</tspan>
+      <tspan x="4.353317" y="-0.09375" style="font-size: 7.128px; font-family: 'STIXGeneral'; fill: #151515"> </tspan>
+      <tspan x="6.134537" y="-0.09375" style="font-size: 7.128px; font-family: 'STIXGeneral'; fill: #151515">2</tspan>
+      <tspan x="9.696991" y="-0.09375" style="font-size: 7.128px; font-family: 'STIXGeneral'; fill: #151515">.</tspan>
+      <tspan x="11.47821" y="-0.09375" style="font-size: 7.128px; font-family: 'STIXGeneral'; fill: #151515">2</tspan>
+      <tspan x="15.040665" y="-0.09375" style="font-size: 7.128px; font-family: 'STIXGeneral'; fill: #151515">5</tspan>
+     </text>
+    </g>
    </g>
    <g id="text_6">
-    <text style="font-size: 7px; font-family: 'STIXGeneral'; text-anchor: start; fill: #151515" x="118.5075" y="48.318281" transform="rotate(-0 118.5075 48.318281)">Fault</text>
+    <text style="font-size: 7.56px; font-family: 'STIXGeneral'; text-anchor: start; fill: #151515" x="129.015" y="51.705" transform="rotate(-0 129.015 51.705)">Fault</text>
    </g>
    <g id="patch_2">
-    <path d="M 18.81 37.2375
-L 33.93 37.2375
-L 33.93 24.9525
-L 18.81 24.9525
+    <path d="M 20.61 39.915
+L 36.45 39.915
+L 36.45 27.045
+L 20.61 27.045
 z
-" clip-path="url(#p0421ec8d89)" style="fill: #ffffff; stroke: #151515; stroke-width: 0.85; stroke-linejoin: miter"/>
+" clip-path="url(#p4318f291cf)" style="fill: #ffffff; stroke: #151515; stroke-width: 0.85; stroke-linejoin: miter"/>
    </g>
    <g id="patch_3">
-    <path d="M 7.47 87.3225
-L 22.59 87.3225
-L 22.59 75.0375
-L 7.47 75.0375
+    <path d="M 8.73 92.385
+L 24.57 92.385
+L 24.57 79.515
+L 8.73 79.515
 z
-" clip-path="url(#p0421ec8d89)" style="fill: #ffffff; stroke: #151515; stroke-width: 0.85; stroke-linejoin: miter"/>
+" clip-path="url(#p4318f291cf)" style="fill: #ffffff; stroke: #151515; stroke-width: 0.85; stroke-linejoin: miter"/>
    </g>
    <g id="patch_4">
-    <path d="M 84.96 136.4625
-L 100.08 136.4625
-L 100.08 124.1775
-L 84.96 124.1775
+    <path d="M 89.91 143.865
+L 105.75 143.865
+L 105.75 130.995
+L 89.91 130.995
 z
-" clip-path="url(#p0421ec8d89)" style="fill: #ffffff; stroke: #151515; stroke-width: 0.85; stroke-linejoin: miter"/>
+" clip-path="url(#p4318f291cf)" style="fill: #ffffff; stroke: #151515; stroke-width: 0.85; stroke-linejoin: miter"/>
    </g>
    <g id="patch_5">
-    <path d="M 176.625 136.4625
-L 191.745 136.4625
-L 191.745 124.1775
-L 176.625 124.1775
+    <path d="M 185.94 143.865
+L 201.78 143.865
+L 201.78 130.995
+L 185.94 130.995
 z
-" clip-path="url(#p0421ec8d89)" style="fill: #ffffff; stroke: #151515; stroke-width: 0.85; stroke-linejoin: miter"/>
+" clip-path="url(#p4318f291cf)" style="fill: #ffffff; stroke: #151515; stroke-width: 0.85; stroke-linejoin: miter"/>
    </g>
    <g id="line2d_36">
-    <path d="M 18.81 37.2375
-L 33.93 24.9525
-" clip-path="url(#p0421ec8d89)" style="fill: none; stroke: #151515; stroke-width: 0.8"/>
+    <path d="M 20.61 39.915
+L 36.45 27.045
+" clip-path="url(#p4318f291cf)" style="fill: none; stroke: #151515; stroke-width: 0.8"/>
    </g>
    <g id="line2d_37">
-    <path d="M 20.9835 27.882
-L 25.1415 27.882
-" clip-path="url(#p0421ec8d89)" style="fill: none; stroke: #151515; stroke-width: 0.8"/>
+    <path d="M 22.887 30.114
+L 27.243 30.114
+" clip-path="url(#p4318f291cf)" style="fill: none; stroke: #151515; stroke-width: 0.8"/>
    </g>
    <g id="line2d_38">
-    <path d="M 20.9835 29.2995
-L 22.59 29.2995
-" clip-path="url(#p0421ec8d89)" style="fill: none; stroke: #151515; stroke-width: 0.8"/>
+    <path d="M 22.887 31.599
+L 24.57 31.599
+" clip-path="url(#p4318f291cf)" style="fill: none; stroke: #151515; stroke-width: 0.8"/>
    </g>
    <g id="line2d_39">
-    <path d="M 23.535 29.2995
-L 25.1415 29.2995
-" clip-path="url(#p0421ec8d89)" style="fill: none; stroke: #151515; stroke-width: 0.8"/>
+    <path d="M 25.56 31.599
+L 27.243 31.599
+" clip-path="url(#p4318f291cf)" style="fill: none; stroke: #151515; stroke-width: 0.8"/>
    </g>
    <g id="line2d_40">
-    <path d="M 27.504 33.6465
-L 27.625154 33.464594
-L 27.746308 33.287398
-L 27.867462 33.119504
-L 27.988615 32.965258
-L 28.109769 32.828656
-L 28.230923 32.713236
-L 28.352077 32.621987
-L 28.473231 32.557272
-L 28.594385 32.520768
-L 28.715538 32.51342
-L 28.836692 32.535417
-L 28.957846 32.586192
-L 29.079 32.664427
-L 29.200154 32.768098
-L 29.321308 32.894519
-L 29.442462 33.040416
-L 29.563615 33.20201
-L 29.684769 33.375116
-L 29.805923 33.555251
-L 29.927077 33.737749
-L 30.048231 33.917884
-L 30.169385 34.09099
-L 30.290538 34.252584
-L 30.411692 34.398481
-L 30.532846 34.524902
-L 30.654 34.628573
-L 30.775154 34.706808
-L 30.896308 34.757583
-L 31.017462 34.77958
-L 31.138615 34.772232
-L 31.259769 34.735728
-L 31.380923 34.671013
-L 31.502077 34.579764
-L 31.623231 34.464344
-L 31.744385 34.327742
-L 31.865538 34.173496
-L 31.986692 34.005602
-L 32.107846 33.828406
-L 32.229 33.6465
-" clip-path="url(#p0421ec8d89)" style="fill: none; stroke: #151515; stroke-width: 0.8; stroke-linecap: square"/>
+    <path d="M 29.718 36.153
+L 29.844923 35.962431
+L 29.971846 35.776798
+L 30.098769 35.600909
+L 30.225692 35.439318
+L 30.352615 35.296211
+L 30.479538 35.175295
+L 30.606462 35.079701
+L 30.733385 35.011904
+L 30.860308 34.973662
+L 30.987231 34.965963
+L 31.114154 34.989009
+L 31.241077 35.042201
+L 31.368 35.124162
+L 31.494923 35.232769
+L 31.621846 35.36521
+L 31.748769 35.518055
+L 31.875692 35.687344
+L 32.002615 35.868693
+L 32.129538 36.057406
+L 32.256462 36.248594
+L 32.383385 36.437307
+L 32.510308 36.618656
+L 32.637231 36.787945
+L 32.764154 36.94079
+L 32.891077 37.073231
+L 33.018 37.181838
+L 33.144923 37.263799
+L 33.271846 37.316991
+L 33.398769 37.340037
+L 33.525692 37.332338
+L 33.652615 37.294096
+L 33.779538 37.226299
+L 33.906462 37.130705
+L 34.033385 37.009789
+L 34.160308 36.866682
+L 34.287231 36.705091
+L 34.414154 36.529202
+L 34.541077 36.343569
+L 34.668 36.153
+" clip-path="url(#p4318f291cf)" style="fill: none; stroke: #151515; stroke-width: 0.8; stroke-linecap: square"/>
    </g>
    <g id="line2d_41">
-    <path d="M 7.47 87.3225
-L 22.59 75.0375
-" clip-path="url(#p0421ec8d89)" style="fill: none; stroke: #151515; stroke-width: 0.8"/>
+    <path d="M 8.73 92.385
+L 24.57 79.515
+" clip-path="url(#p4318f291cf)" style="fill: none; stroke: #151515; stroke-width: 0.8"/>
    </g>
    <g id="line2d_42">
-    <path d="M 9.6435 77.967
-L 13.8015 77.967
-" clip-path="url(#p0421ec8d89)" style="fill: none; stroke: #151515; stroke-width: 0.8"/>
+    <path d="M 11.007 82.584
+L 15.363 82.584
+" clip-path="url(#p4318f291cf)" style="fill: none; stroke: #151515; stroke-width: 0.8"/>
    </g>
    <g id="line2d_43">
-    <path d="M 9.6435 79.3845
-L 11.25 79.3845
-" clip-path="url(#p0421ec8d89)" style="fill: none; stroke: #151515; stroke-width: 0.8"/>
+    <path d="M 11.007 84.069
+L 12.69 84.069
+" clip-path="url(#p4318f291cf)" style="fill: none; stroke: #151515; stroke-width: 0.8"/>
    </g>
    <g id="line2d_44">
-    <path d="M 12.195 79.3845
-L 13.8015 79.3845
-" clip-path="url(#p0421ec8d89)" style="fill: none; stroke: #151515; stroke-width: 0.8"/>
+    <path d="M 13.68 84.069
+L 15.363 84.069
+" clip-path="url(#p4318f291cf)" style="fill: none; stroke: #151515; stroke-width: 0.8"/>
    </g>
    <g id="line2d_45">
-    <path d="M 16.164 83.7315
-L 16.285154 83.549594
-L 16.406308 83.372398
-L 16.527462 83.204504
-L 16.648615 83.050258
-L 16.769769 82.913656
-L 16.890923 82.798236
-L 17.012077 82.706987
-L 17.133231 82.642272
-L 17.254385 82.605768
-L 17.375538 82.59842
-L 17.496692 82.620417
-L 17.617846 82.671192
-L 17.739 82.749427
-L 17.860154 82.853098
-L 17.981308 82.979519
-L 18.102462 83.125416
-L 18.223615 83.28701
-L 18.344769 83.460116
-L 18.465923 83.640251
-L 18.587077 83.822749
-L 18.708231 84.002884
-L 18.829385 84.17599
-L 18.950538 84.337584
-L 19.071692 84.483481
-L 19.192846 84.609902
-L 19.314 84.713573
-L 19.435154 84.791808
-L 19.556308 84.842583
-L 19.677462 84.86458
-L 19.798615 84.857232
-L 19.919769 84.820728
-L 20.040923 84.756013
-L 20.162077 84.664764
-L 20.283231 84.549344
-L 20.404385 84.412742
-L 20.525538 84.258496
-L 20.646692 84.090602
-L 20.767846 83.913406
-L 20.889 83.7315
-" clip-path="url(#p0421ec8d89)" style="fill: none; stroke: #151515; stroke-width: 0.8; stroke-linecap: square"/>
+    <path d="M 17.838 88.623
+L 17.964923 88.432431
+L 18.091846 88.246798
+L 18.218769 88.070909
+L 18.345692 87.909318
+L 18.472615 87.766211
+L 18.599538 87.645295
+L 18.726462 87.549701
+L 18.853385 87.481904
+L 18.980308 87.443662
+L 19.107231 87.435963
+L 19.234154 87.459009
+L 19.361077 87.512201
+L 19.488 87.594162
+L 19.614923 87.702769
+L 19.741846 87.83521
+L 19.868769 87.988055
+L 19.995692 88.157344
+L 20.122615 88.338693
+L 20.249538 88.527406
+L 20.376462 88.718594
+L 20.503385 88.907307
+L 20.630308 89.088656
+L 20.757231 89.257945
+L 20.884154 89.41079
+L 21.011077 89.543231
+L 21.138 89.651838
+L 21.264923 89.733799
+L 21.391846 89.786991
+L 21.518769 89.810037
+L 21.645692 89.802338
+L 21.772615 89.764096
+L 21.899538 89.696299
+L 22.026462 89.600705
+L 22.153385 89.479789
+L 22.280308 89.336682
+L 22.407231 89.175091
+L 22.534154 88.999202
+L 22.661077 88.813569
+L 22.788 88.623
+" clip-path="url(#p4318f291cf)" style="fill: none; stroke: #151515; stroke-width: 0.8; stroke-linecap: square"/>
    </g>
    <g id="line2d_46">
-    <path d="M 84.96 136.4625
-L 100.08 124.1775
-" clip-path="url(#p0421ec8d89)" style="fill: none; stroke: #151515; stroke-width: 0.8"/>
+    <path d="M 89.91 143.865
+L 105.75 130.995
+" clip-path="url(#p4318f291cf)" style="fill: none; stroke: #151515; stroke-width: 0.8"/>
    </g>
    <g id="line2d_47">
-    <path d="M 87.1335 127.107
-L 91.2915 127.107
-" clip-path="url(#p0421ec8d89)" style="fill: none; stroke: #151515; stroke-width: 0.8"/>
+    <path d="M 92.187 134.064
+L 96.543 134.064
+" clip-path="url(#p4318f291cf)" style="fill: none; stroke: #151515; stroke-width: 0.8"/>
    </g>
    <g id="line2d_48">
-    <path d="M 87.1335 128.5245
-L 88.74 128.5245
-" clip-path="url(#p0421ec8d89)" style="fill: none; stroke: #151515; stroke-width: 0.8"/>
+    <path d="M 92.187 135.549
+L 93.87 135.549
+" clip-path="url(#p4318f291cf)" style="fill: none; stroke: #151515; stroke-width: 0.8"/>
    </g>
    <g id="line2d_49">
-    <path d="M 89.685 128.5245
-L 91.2915 128.5245
-" clip-path="url(#p0421ec8d89)" style="fill: none; stroke: #151515; stroke-width: 0.8"/>
+    <path d="M 94.86 135.549
+L 96.543 135.549
+" clip-path="url(#p4318f291cf)" style="fill: none; stroke: #151515; stroke-width: 0.8"/>
    </g>
    <g id="line2d_50">
-    <path d="M 93.654 132.8715
-L 93.775154 132.689594
-L 93.896308 132.512398
-L 94.017462 132.344504
-L 94.138615 132.190258
-L 94.259769 132.053656
-L 94.380923 131.938236
-L 94.502077 131.846987
-L 94.623231 131.782272
-L 94.744385 131.745768
-L 94.865538 131.73842
-L 94.986692 131.760417
-L 95.107846 131.811192
-L 95.229 131.889427
-L 95.350154 131.993098
-L 95.471308 132.119519
-L 95.592462 132.265416
-L 95.713615 132.42701
-L 95.834769 132.600116
-L 95.955923 132.780251
-L 96.077077 132.962749
-L 96.198231 133.142884
-L 96.319385 133.31599
-L 96.440538 133.477584
-L 96.561692 133.623481
-L 96.682846 133.749902
-L 96.804 133.853573
-L 96.925154 133.931808
-L 97.046308 133.982583
-L 97.167462 134.00458
-L 97.288615 133.997232
-L 97.409769 133.960728
-L 97.530923 133.896013
-L 97.652077 133.804764
-L 97.773231 133.689344
-L 97.894385 133.552742
-L 98.015538 133.398496
-L 98.136692 133.230602
-L 98.257846 133.053406
-L 98.379 132.8715
-" clip-path="url(#p0421ec8d89)" style="fill: none; stroke: #151515; stroke-width: 0.8; stroke-linecap: square"/>
+    <path d="M 99.018 140.103
+L 99.144923 139.912431
+L 99.271846 139.726798
+L 99.398769 139.550909
+L 99.525692 139.389318
+L 99.652615 139.246211
+L 99.779538 139.125295
+L 99.906462 139.029701
+L 100.033385 138.961904
+L 100.160308 138.923662
+L 100.287231 138.915963
+L 100.414154 138.939009
+L 100.541077 138.992201
+L 100.668 139.074162
+L 100.794923 139.182769
+L 100.921846 139.31521
+L 101.048769 139.468055
+L 101.175692 139.637344
+L 101.302615 139.818693
+L 101.429538 140.007406
+L 101.556462 140.198594
+L 101.683385 140.387307
+L 101.810308 140.568656
+L 101.937231 140.737945
+L 102.064154 140.89079
+L 102.191077 141.023231
+L 102.318 141.131838
+L 102.444923 141.213799
+L 102.571846 141.266991
+L 102.698769 141.290037
+L 102.825692 141.282338
+L 102.952615 141.244096
+L 103.079538 141.176299
+L 103.206462 141.080705
+L 103.333385 140.959789
+L 103.460308 140.816682
+L 103.587231 140.655091
+L 103.714154 140.479202
+L 103.841077 140.293569
+L 103.968 140.103
+" clip-path="url(#p4318f291cf)" style="fill: none; stroke: #151515; stroke-width: 0.8; stroke-linecap: square"/>
    </g>
    <g id="line2d_51">
-    <path d="M 176.625 136.4625
-L 191.745 124.1775
-" clip-path="url(#p0421ec8d89)" style="fill: none; stroke: #151515; stroke-width: 0.8"/>
+    <path d="M 185.94 143.865
+L 201.78 130.995
+" clip-path="url(#p4318f291cf)" style="fill: none; stroke: #151515; stroke-width: 0.8"/>
    </g>
    <g id="line2d_52">
-    <path d="M 178.7985 127.107
-L 182.9565 127.107
-" clip-path="url(#p0421ec8d89)" style="fill: none; stroke: #151515; stroke-width: 0.8"/>
+    <path d="M 188.217 134.064
+L 192.573 134.064
+" clip-path="url(#p4318f291cf)" style="fill: none; stroke: #151515; stroke-width: 0.8"/>
    </g>
    <g id="line2d_53">
-    <path d="M 178.7985 128.5245
-L 180.405 128.5245
-" clip-path="url(#p0421ec8d89)" style="fill: none; stroke: #151515; stroke-width: 0.8"/>
+    <path d="M 188.217 135.549
+L 189.9 135.549
+" clip-path="url(#p4318f291cf)" style="fill: none; stroke: #151515; stroke-width: 0.8"/>
    </g>
    <g id="line2d_54">
-    <path d="M 181.35 128.5245
-L 182.9565 128.5245
-" clip-path="url(#p0421ec8d89)" style="fill: none; stroke: #151515; stroke-width: 0.8"/>
+    <path d="M 190.89 135.549
+L 192.573 135.549
+" clip-path="url(#p4318f291cf)" style="fill: none; stroke: #151515; stroke-width: 0.8"/>
    </g>
    <g id="line2d_55">
-    <path d="M 185.319 132.8715
-L 185.440154 132.689594
-L 185.561308 132.512398
-L 185.682462 132.344504
-L 185.803615 132.190258
-L 185.924769 132.053656
-L 186.045923 131.938236
-L 186.167077 131.846987
-L 186.288231 131.782272
-L 186.409385 131.745768
-L 186.530538 131.73842
-L 186.651692 131.760417
-L 186.772846 131.811192
-L 186.894 131.889427
-L 187.015154 131.993098
-L 187.136308 132.119519
-L 187.257462 132.265416
-L 187.378615 132.42701
-L 187.499769 132.600116
-L 187.620923 132.780251
-L 187.742077 132.962749
-L 187.863231 133.142884
-L 187.984385 133.31599
-L 188.105538 133.477584
-L 188.226692 133.623481
-L 188.347846 133.749902
-L 188.469 133.853573
-L 188.590154 133.931808
-L 188.711308 133.982583
-L 188.832462 134.00458
-L 188.953615 133.997232
-L 189.074769 133.960728
-L 189.195923 133.896013
-L 189.317077 133.804764
-L 189.438231 133.689344
-L 189.559385 133.552742
-L 189.680538 133.398496
-L 189.801692 133.230602
-L 189.922846 133.053406
-L 190.044 132.8715
-" clip-path="url(#p0421ec8d89)" style="fill: none; stroke: #151515; stroke-width: 0.8; stroke-linecap: square"/>
+    <path d="M 195.048 140.103
+L 195.174923 139.912431
+L 195.301846 139.726798
+L 195.428769 139.550909
+L 195.555692 139.389318
+L 195.682615 139.246211
+L 195.809538 139.125295
+L 195.936462 139.029701
+L 196.063385 138.961904
+L 196.190308 138.923662
+L 196.317231 138.915963
+L 196.444154 138.939009
+L 196.571077 138.992201
+L 196.698 139.074162
+L 196.824923 139.182769
+L 196.951846 139.31521
+L 197.078769 139.468055
+L 197.205692 139.637344
+L 197.332615 139.818693
+L 197.459538 140.007406
+L 197.586462 140.198594
+L 197.713385 140.387307
+L 197.840308 140.568656
+L 197.967231 140.737945
+L 198.094154 140.89079
+L 198.221077 141.023231
+L 198.348 141.131838
+L 198.474923 141.213799
+L 198.601846 141.266991
+L 198.728769 141.290037
+L 198.855692 141.282338
+L 198.982615 141.244096
+L 199.109538 141.176299
+L 199.236462 141.080705
+L 199.363385 140.959789
+L 199.490308 140.816682
+L 199.617231 140.655091
+L 199.744154 140.479202
+L 199.871077 140.293569
+L 199.998 140.103
+" clip-path="url(#p4318f291cf)" style="fill: none; stroke: #151515; stroke-width: 0.8; stroke-linecap: square"/>
    </g>
    <g id="patch_6">
-    <path d="M 207.81 64.17
-Q 207.81 71.73 207.81 78.507376
-" clip-path="url(#p0421ec8d89)" style="fill: none; stroke: #151515; stroke-width: 0.7; stroke-linecap: round"/>
-    <path d="M 209.01 76.107376
-L 207.81 78.507376
-L 206.61 76.107376
+    <path d="M 54.072 31.005
+Q 58.527 31.005 62.087573 31.005
+" clip-path="url(#p4318f291cf)" style="fill: none; stroke: #151515; stroke-width: 0.8; stroke-linecap: round"/>
+    <path d="M 59.711573 29.817
+L 62.087573 31.005
+L 59.711573 32.193
 z
-" clip-path="url(#p0421ec8d89)" style="fill: #151515; stroke: #151515; stroke-width: 0.7; stroke-linecap: round"/>
+" clip-path="url(#p4318f291cf)" style="fill: #151515; stroke: #151515; stroke-width: 0.8; stroke-linecap: round"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 176.733 15.957
+Q 176.733 18.927 176.733 21.002573
+" clip-path="url(#p4318f291cf)" style="fill: none; stroke: #151515; stroke-width: 0.8; stroke-linecap: round"/>
+    <path d="M 177.921 18.626573
+L 176.733 21.002573
+L 175.545 18.626573
+z
+" clip-path="url(#p4318f291cf)" style="fill: #151515; stroke: #151515; stroke-width: 0.8; stroke-linecap: round"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 193.167 18.828
+Q 193.167 22.4415 193.167 25.160573
+" clip-path="url(#p4318f291cf)" style="fill: none; stroke: #151515; stroke-width: 0.8; stroke-linecap: round"/>
+    <path d="M 194.355 22.784573
+L 193.167 25.160573
+L 191.979 22.784573
+z
+" clip-path="url(#p4318f291cf)" style="fill: #151515; stroke: #151515; stroke-width: 0.8; stroke-linecap: round"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 198.612 105.75
+Q 198.612 102.0375 198.612 99.219427
+" clip-path="url(#p4318f291cf)" style="fill: none; stroke: #151515; stroke-width: 0.8; stroke-linecap: round"/>
+    <path d="M 197.424 101.595427
+L 198.612 99.219427
+L 199.8 101.595427
+z
+" clip-path="url(#p4318f291cf)" style="fill: #151515; stroke: #151515; stroke-width: 0.8; stroke-linecap: round"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 154.26 122.976
+Q 149.805 122.976 146.244427 122.976
+" clip-path="url(#p4318f291cf)" style="fill: none; stroke: #151515; stroke-width: 0.8; stroke-linecap: round"/>
+    <path d="M 148.620427 124.164
+L 146.244427 122.976
+L 148.620427 121.788
+z
+" clip-path="url(#p4318f291cf)" style="fill: #151515; stroke: #151515; stroke-width: 0.8; stroke-linecap: round"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 119.61 105.75
+Q 119.61 102.285 119.61 99.714427
+" clip-path="url(#p4318f291cf)" style="fill: none; stroke: #151515; stroke-width: 0.8; stroke-linecap: round"/>
+    <path d="M 118.422 102.090427
+L 119.61 99.714427
+L 120.798 102.090427
+z
+" clip-path="url(#p4318f291cf)" style="fill: #151515; stroke: #151515; stroke-width: 0.8; stroke-linecap: round"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 125.847 38.826
+Q 130.302 38.826 133.862573 38.826
+" clip-path="url(#p4318f291cf)" style="fill: none; stroke: #151515; stroke-width: 0.8; stroke-linecap: round"/>
+    <path d="M 131.486573 37.638
+L 133.862573 38.826
+L 131.486573 40.014
+z
+" clip-path="url(#p4318f291cf)" style="fill: #151515; stroke: #151515; stroke-width: 0.8; stroke-linecap: round"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 101.592 89.415
+Q 101.592 85.7025 101.592 82.884427
+" clip-path="url(#p4318f291cf)" style="fill: none; stroke: #151515; stroke-width: 0.8; stroke-linecap: round"/>
+    <path d="M 100.404 85.260427
+L 101.592 82.884427
+L 102.78 85.260427
+z
+" clip-path="url(#p4318f291cf)" style="fill: #151515; stroke: #151515; stroke-width: 0.8; stroke-linecap: round"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 42.39 95.454
+Q 46.5975 95.454 49.910573 95.454
+" clip-path="url(#p4318f291cf)" style="fill: none; stroke: #151515; stroke-width: 0.8; stroke-linecap: round"/>
+    <path d="M 47.534573 94.266
+L 49.910573 95.454
+L 47.534573 96.642
+z
+" clip-path="url(#p4318f291cf)" style="fill: #151515; stroke: #151515; stroke-width: 0.8; stroke-linecap: round"/>
+   </g>
+   <g id="patch_15">
+    <path d="M 42.39 77.436
+Q 46.5975 77.436 49.910573 77.436
+" clip-path="url(#p4318f291cf)" style="fill: none; stroke: #151515; stroke-width: 0.8; stroke-linecap: round"/>
+    <path d="M 47.534573 76.248
+L 49.910573 77.436
+L 47.534573 78.624
+z
+" clip-path="url(#p4318f291cf)" style="fill: #151515; stroke: #151515; stroke-width: 0.8; stroke-linecap: round"/>
+   </g>
+   <g id="patch_16">
+    <path d="M 120.6 82.485
+Q 124.8075 82.485 128.120573 82.485
+" clip-path="url(#p4318f291cf)" style="fill: none; stroke: #151515; stroke-width: 0.8; stroke-linecap: round"/>
+    <path d="M 125.744573 81.297
+L 128.120573 82.485
+L 125.744573 83.673
+z
+" clip-path="url(#p4318f291cf)" style="fill: #151515; stroke: #151515; stroke-width: 0.8; stroke-linecap: round"/>
+   </g>
+   <g id="patch_17">
+    <path d="M 218.61 68.13
+Q 218.61 76.05 218.61 83.187376
+" clip-path="url(#p4318f291cf)" style="fill: none; stroke: #151515; stroke-width: 0.7; stroke-linecap: round"/>
+    <path d="M 219.81 80.787376
+L 218.61 83.187376
+L 217.41 80.787376
+z
+" clip-path="url(#p4318f291cf)" style="fill: #151515; stroke: #151515; stroke-width: 0.7; stroke-linecap: round"/>
    </g>
    <g id="text_7">
-    <g id="patch_7">
-     <path d="M 72.541813 25.786
-L 80.368188 25.786
-L 80.368188 19.394
-L 72.541813 19.394
+    <g id="patch_18">
+     <path d="M 77.208812 41.36076
+L 84.791188 41.36076
+L 84.791188 34.50924
+L 77.208812 34.50924
 z
 " style="fill: #ffffff"/>
     </g>
-    <text style="font-size: 6.8px; font-family: 'STIXGeneral'; text-anchor: middle; fill: #151515" x="76.455" y="24.174187" transform="rotate(-0 76.455 24.174187)">L1</text>
+    <text style="font-size: 6.588px; font-family: 'STIXGeneral'; text-anchor: middle; fill: #151515" x="81" y="39.582" transform="rotate(-0 81 39.582)">L1</text>
    </g>
    <g id="text_8">
-    <g id="patch_8">
-     <path d="M 135.856812 18.6985
-L 143.683187 18.6985
-L 143.683187 12.3065
-L 135.856812 12.3065
+    <g id="patch_19">
+     <path d="M 115.818812 23.04576
+L 123.401188 23.04576
+L 123.401188 16.19424
+L 115.818812 16.19424
 z
 " style="fill: #ffffff"/>
     </g>
-    <text style="font-size: 6.8px; font-family: 'STIXGeneral'; text-anchor: middle; fill: #151515" x="139.77" y="17.086687" transform="rotate(-0 139.77 17.086687)">L2</text>
+    <text style="font-size: 6.588px; font-family: 'STIXGeneral'; text-anchor: middle; fill: #151515" x="119.61" y="21.267" transform="rotate(-0 119.61 21.267)">L2</text>
    </g>
    <g id="text_9">
-    <g id="patch_9">
-     <path d="M 184.994 39.961
-L 192.820375 39.961
-L 192.820375 33.569
-L 184.994 33.569
+    <g id="patch_20">
+     <path d="M 191.553812 42.84576
+L 199.136188 42.84576
+L 199.136188 35.99424
+L 191.553812 35.99424
 z
 " style="fill: #ffffff"/>
     </g>
-    <text style="font-size: 6.8px; font-family: 'STIXGeneral'; text-anchor: start; fill: #151515" x="185.13" y="38.349187" transform="rotate(-0 185.13 38.349187)">L3</text>
+    <text style="font-size: 6.588px; font-family: 'STIXGeneral'; text-anchor: middle; fill: #151515" x="195.345" y="41.067" transform="rotate(-0 195.345 41.067)">L3</text>
    </g>
    <g id="text_10">
-    <g id="patch_10">
-     <path d="M 173.656812 85.7935
-L 181.483187 85.7935
-L 181.483187 79.4015
-L 173.656812 79.4015
+    <g id="patch_21">
+     <path d="M 187.098812 90.86076
+L 194.681188 90.86076
+L 194.681188 84.00924
+L 187.098812 84.00924
 z
 " style="fill: #ffffff"/>
     </g>
-    <text style="font-size: 6.8px; font-family: 'STIXGeneral'; text-anchor: middle; fill: #151515" x="177.57" y="84.181688" transform="rotate(-0 177.57 84.181688)">L4</text>
+    <text style="font-size: 6.588px; font-family: 'STIXGeneral'; text-anchor: middle; fill: #151515" x="190.89" y="89.082" transform="rotate(-0 190.89 89.082)">L4</text>
    </g>
    <g id="text_11">
-    <g id="patch_11">
-     <path d="M 134.911812 125.4835
-L 142.738187 125.4835
-L 142.738187 119.0915
-L 134.911812 119.0915
+    <g id="patch_22">
+     <path d="M 142.548812 119.57076
+L 150.131188 119.57076
+L 150.131188 112.71924
+L 142.548812 112.71924
 z
 " style="fill: #ffffff"/>
     </g>
-    <text style="font-size: 6.8px; font-family: 'STIXGeneral'; text-anchor: middle; fill: #151515" x="138.825" y="123.871687" transform="rotate(-0 138.825 123.871687)">L5</text>
+    <text style="font-size: 6.588px; font-family: 'STIXGeneral'; text-anchor: middle; fill: #151515" x="146.34" y="117.792" transform="rotate(-0 146.34 117.792)">L5</text>
    </g>
    <g id="text_12">
-    <g id="patch_12">
-     <path d="M 134.911812 87.211
-L 142.738187 87.211
-L 142.738187 80.819
-L 134.911812 80.819
+    <g id="patch_23">
+     <path d="M 179.178812 80.46576
+L 186.761188 80.46576
+L 186.761188 73.61424
+L 179.178812 73.61424
 z
 " style="fill: #ffffff"/>
     </g>
-    <text style="font-size: 6.8px; font-family: 'STIXGeneral'; text-anchor: middle; fill: #151515" x="138.825" y="85.599187" transform="rotate(-0 138.825 85.599187)">L6</text>
+    <text style="font-size: 6.588px; font-family: 'STIXGeneral'; text-anchor: middle; fill: #151515" x="182.97" y="78.687" transform="rotate(-0 182.97 78.687)">L6</text>
    </g>
    <g id="text_13">
-    <g id="patch_13">
-     <path d="M 134.911812 35.7085
-L 142.738187 35.7085
-L 142.738187 29.3165
-L 134.911812 29.3165
+    <g id="patch_24">
+     <path d="M 161.358812 50.27076
+L 168.941188 50.27076
+L 168.941188 43.41924
+L 161.358812 43.41924
 z
 " style="fill: #ffffff"/>
     </g>
-    <text style="font-size: 6.8px; font-family: 'STIXGeneral'; text-anchor: middle; fill: #151515" x="138.825" y="34.096688" transform="rotate(-0 138.825 34.096688)">L7</text>
+    <text style="font-size: 6.588px; font-family: 'STIXGeneral'; text-anchor: middle; fill: #151515" x="165.15" y="48.492" transform="rotate(-0 165.15 48.492)">L7</text>
    </g>
    <g id="text_14">
-    <g id="patch_14">
-     <path d="M 101.364313 84.8485
-L 109.190688 84.8485
-L 109.190688 78.4565
-L 101.364313 78.4565
+    <g id="patch_25">
+     <path d="M 106.413812 96.30576
+L 113.996188 96.30576
+L 113.996188 89.45424
+L 106.413812 89.45424
 z
 " style="fill: #ffffff"/>
     </g>
-    <text style="font-size: 6.8px; font-family: 'STIXGeneral'; text-anchor: middle; fill: #151515" x="105.2775" y="83.236687" transform="rotate(-0 105.2775 83.236687)">L8</text>
+    <text style="font-size: 6.588px; font-family: 'STIXGeneral'; text-anchor: middle; fill: #151515" x="110.205" y="94.527" transform="rotate(-0 110.205 94.527)">L8</text>
    </g>
    <g id="text_15">
-    <g id="patch_15">
-     <path d="M 47.971812 96.1885
-L 55.798187 96.1885
-L 55.798187 89.7965
-L 47.971812 89.7965
+    <g id="patch_26">
+     <path d="M 79.188812 106.20576
+L 86.771188 106.20576
+L 86.771188 99.35424
+L 79.188812 99.35424
 z
 " style="fill: #ffffff"/>
     </g>
-    <text style="font-size: 6.8px; font-family: 'STIXGeneral'; text-anchor: middle; fill: #151515" x="51.885" y="94.576687" transform="rotate(-0 51.885 94.576687)">L9</text>
+    <text style="font-size: 6.588px; font-family: 'STIXGeneral'; text-anchor: middle; fill: #151515" x="82.98" y="104.427" transform="rotate(-0 82.98 104.427)">L9</text>
    </g>
    <g id="text_16">
-    <g id="patch_16">
-     <path d="M 53.831812 72.5635
-L 65.058188 72.5635
-L 65.058188 66.1715
-L 53.831812 66.1715
+    <g id="patch_27">
+     <path d="M 45.861812 87.89076
+L 56.738188 87.89076
+L 56.738188 81.03924
+L 45.861812 81.03924
 z
 " style="fill: #ffffff"/>
     </g>
-    <text style="font-size: 6.8px; font-family: 'STIXGeneral'; text-anchor: middle; fill: #151515" x="59.445" y="70.951687" transform="rotate(-0 59.445 70.951687)">L10</text>
+    <text style="font-size: 6.588px; font-family: 'STIXGeneral'; text-anchor: middle; fill: #151515" x="51.3" y="86.112" transform="rotate(-0 51.3 86.112)">L10</text>
    </g>
    <g id="text_17">
-    <g id="patch_17">
-     <path d="M 132.266812 72.091
-L 143.493187 72.091
-L 143.493187 65.699
-L 132.266812 65.699
+    <g id="patch_28">
+     <path d="M 140.901812 77.99076
+L 151.778188 77.99076
+L 151.778188 71.13924
+L 140.901812 71.13924
 z
 " style="fill: #ffffff"/>
     </g>
-    <text style="font-size: 6.8px; font-family: 'STIXGeneral'; text-anchor: middle; fill: #151515" x="137.88" y="70.479187" transform="rotate(-0 137.88 70.479187)">L11</text>
+    <text style="font-size: 6.588px; font-family: 'STIXGeneral'; text-anchor: middle; fill: #151515" x="146.34" y="76.212" transform="rotate(-0 146.34 76.212)">L11</text>
    </g>
    <g id="text_18">
-    <g id="patch_18">
-     <path d="M 39.232148 10.125
-L 56.977852 10.125
-L 56.977852 2.925
-L 39.232148 2.925
+    <g id="patch_29">
+     <path d="M 42.100627 11.86128
+L 60.499372 11.86128
+L 60.499372 3.61872
+L 42.100627 3.61872
 z
 " style="fill: #ffffff"/>
     </g>
-    <text style="font-size: 7.5px; font-family: 'STIXGeneral'; text-anchor: middle; fill: #151515" x="48.105" y="8.272266" transform="rotate(-0 48.105 8.272266)">Bus 1</text>
+    <text style="font-size: 7.776px; font-family: 'STIXGeneral'; text-anchor: middle; fill: #151515" x="51.3" y="9.684" transform="rotate(-0 51.3 9.684)">Bus 1</text>
    </g>
    <g id="text_19">
-    <g id="patch_19">
-     <path d="M 95.932148 10.125
-L 113.677852 10.125
-L 113.677852 2.925
-L 95.932148 2.925
+    <g id="patch_30">
+     <path d="M 101.500627 11.86128
+L 119.899372 11.86128
+L 119.899372 3.61872
+L 101.500627 3.61872
 z
 " style="fill: #ffffff"/>
     </g>
-    <text style="font-size: 7.5px; font-family: 'STIXGeneral'; text-anchor: middle; fill: #151515" x="104.805" y="8.272266" transform="rotate(-0 104.805 8.272266)">Bus 4</text>
+    <text style="font-size: 7.776px; font-family: 'STIXGeneral'; text-anchor: middle; fill: #151515" x="110.7" y="9.684" transform="rotate(-0 110.7 9.684)">Bus 4</text>
    </g>
    <g id="text_20">
-    <g id="patch_20">
-     <path d="M 199.08 19.17
-L 238.896797 19.17
-L 238.896797 5.22
-L 199.08 5.22
+    <g id="patch_31">
+     <path d="M 209.46672 13.84128
+L 227.865465 13.84128
+L 227.865465 5.59872
+L 209.46672 5.59872
 z
 " style="fill: #ffffff"/>
     </g>
-    <text style="font-size: 7.5px; font-family: 'STIXGeneral'; fill: #151515" transform="translate(199.305 10.567266)">Bus 6</text>
-    <text style="font-size: 7.5px; font-family: 'STIXGeneral'; fill: #151515" transform="translate(199.305 17.317266)">(Infinite bus)</text>
+    <text style="font-size: 7.776px; font-family: 'STIXGeneral'; text-anchor: start; fill: #151515" x="209.7" y="11.664" transform="rotate(-0 209.7 11.664)">Bus 6</text>
    </g>
    <g id="text_21">
-    <g id="patch_21">
-     <path d="M 27.892148 58.32
-L 45.637852 58.32
-L 45.637852 51.12
-L 27.892148 51.12
+    <g id="patch_32">
+     <path d="M 30.220627 65.32128
+L 48.619372 65.32128
+L 48.619372 57.07872
+L 30.220627 57.07872
 z
 " style="fill: #ffffff"/>
     </g>
-    <text style="font-size: 7.5px; font-family: 'STIXGeneral'; text-anchor: middle; fill: #151515" x="36.765" y="56.467266" transform="rotate(-0 36.765 56.467266)">Bus 7</text>
+    <text style="font-size: 7.776px; font-family: 'STIXGeneral'; text-anchor: middle; fill: #151515" x="39.42" y="63.144" transform="rotate(-0 39.42 63.144)">Bus 7</text>
    </g>
    <g id="text_22">
-    <g id="patch_22">
-     <path d="M 88.372148 60.21
-L 106.117852 60.21
-L 106.117852 53.01
-L 88.372148 53.01
+    <g id="patch_33">
+     <path d="M 93.580627 64.33128
+L 111.979372 64.33128
+L 111.979372 56.08872
+L 93.580627 56.08872
 z
 " style="fill: #ffffff"/>
     </g>
-    <text style="font-size: 7.5px; font-family: 'STIXGeneral'; text-anchor: middle; fill: #151515" x="97.245" y="58.357266" transform="rotate(-0 97.245 58.357266)">Bus 8</text>
+    <text style="font-size: 7.776px; font-family: 'STIXGeneral'; text-anchor: middle; fill: #151515" x="102.78" y="62.154" transform="rotate(-0 102.78 62.154)">Bus 8</text>
    </g>
    <g id="text_23">
-    <g id="patch_23">
-     <path d="M 56.571797 106.515
-L 74.3175 106.515
-L 74.3175 99.315
-L 56.571797 99.315
+    <g id="patch_34">
+     <path d="M 60.359535 116.30628
+L 78.75828 116.30628
+L 78.75828 108.06372
+L 60.359535 108.06372
 z
 " style="fill: #ffffff"/>
     </g>
-    <text style="font-size: 7.5px; font-family: 'STIXGeneral'; text-anchor: end; fill: #151515" x="74.0925" y="104.662266" transform="rotate(-0 74.0925 104.662266)">Bus 2</text>
+    <text style="font-size: 7.776px; font-family: 'STIXGeneral'; text-anchor: end; fill: #151515" x="78.525" y="114.129" transform="rotate(-0 78.525 114.129)">Bus 2</text>
    </g>
    <g id="text_24">
-    <g id="patch_24">
-     <path d="M 202.86 106.515
-L 220.605703 106.515
-L 220.605703 99.315
-L 202.86 99.315
+    <g id="patch_35">
+     <path d="M 213.42672 115.81128
+L 231.825465 115.81128
+L 231.825465 107.56872
+L 213.42672 107.56872
 z
 " style="fill: #ffffff"/>
     </g>
-    <text style="font-size: 7.5px; font-family: 'STIXGeneral'; text-anchor: start; fill: #151515" x="203.085" y="104.662266" transform="rotate(-0 203.085 104.662266)">Bus 3</text>
+    <text style="font-size: 7.776px; font-family: 'STIXGeneral'; text-anchor: start; fill: #151515" x="213.66" y="113.634" transform="rotate(-0 213.66 113.634)">Bus 3</text>
    </g>
    <g id="text_25">
-    <g id="patch_25">
-     <path d="M 194.069297 60.21
-L 211.815 60.21
-L 211.815 53.01
-L 194.069297 53.01
+    <g id="patch_36">
+     <path d="M 204.404535 64.33128
+L 222.80328 64.33128
+L 222.80328 56.08872
+L 204.404535 56.08872
 z
 " style="fill: #ffffff"/>
     </g>
-    <text style="font-size: 7.5px; font-family: 'STIXGeneral'; text-anchor: end; fill: #151515" x="211.59" y="58.357266" transform="rotate(-0 211.59 58.357266)">Bus 5</text>
+    <text style="font-size: 7.776px; font-family: 'STIXGeneral'; text-anchor: end; fill: #151515" x="222.57" y="62.154" transform="rotate(-0 222.57 62.154)">Bus 5</text>
    </g>
-   <g id="patch_26">
-    <path d="M 115.2 50.94
-L 110.9475 44.7975
-L 114.255 45.27
-L 108.1125 38.655
-L 110.0025 43.8525
-L 106.695 43.38
+   <g id="AnnotationBbox_1">
+    <g id="patch_37">
+     <path d="M 54.66 27.24
+L 81.6936 27.24
+L 81.6936 19.02
+L 54.66 19.02
 z
-" clip-path="url(#p0421ec8d89)" style="fill: #151515; stroke: #151515; stroke-width: 0.4; stroke-linejoin: miter"/>
+" style="fill: #ffffff"/>
+    </g>
+    <g id="text_26">
+     <!-- $P_{1,4}$ 0.50 -->
+     <g style="fill: #151515" transform="translate(55.26 24.885)">
+      <text>
+       <tspan x="0" y="-0.171875" style="font-style: italic; font-size: 7.02px; font-family: 'STIXGeneral'; fill: #151515">P</tspan>
+       <tspan x="4.286591" y="0.881125" style="font-size: 4.914px; font-family: 'STIXGeneral'; fill: #151515">1</tspan>
+       <tspan x="6.742091" y="0.881125" style="font-size: 4.914px; font-family: 'STIXGeneral'; fill: #151515">,</tspan>
+       <tspan x="8.952636" y="0.881125" style="font-size: 4.914px; font-family: 'STIXGeneral'; fill: #151515">4</tspan>
+       <tspan x="11.724037" y="-0.171875" style="font-size: 7.02px; font-family: 'STIXGeneral'; fill: #151515"> </tspan>
+       <tspan x="13.477959" y="-0.171875" style="font-size: 7.02px; font-family: 'STIXGeneral'; fill: #151515">0</tspan>
+       <tspan x="16.985817" y="-0.171875" style="font-size: 7.02px; font-family: 'STIXGeneral'; fill: #151515">.</tspan>
+       <tspan x="18.739739" y="-0.171875" style="font-size: 7.02px; font-family: 'STIXGeneral'; fill: #151515">5</tspan>
+       <tspan x="22.247597" y="-0.171875" style="font-size: 7.02px; font-family: 'STIXGeneral'; fill: #151515">0</tspan>
+      </text>
+     </g>
+    </g>
+   </g>
+   <g id="AnnotationBbox_2">
+    <g id="patch_38">
+     <path d="M 146.4384 22.29
+L 173.472 22.29
+L 173.472 14.07
+L 146.4384 14.07
+z
+" style="fill: #ffffff"/>
+    </g>
+    <g id="text_27">
+     <!-- $P_{6,4}$ 0.30 -->
+     <g style="fill: #151515" transform="translate(147.0384 19.935)">
+      <text>
+       <tspan x="0" y="-0.25" style="font-style: italic; font-size: 7.02px; font-family: 'STIXGeneral'; fill: #151515">P</tspan>
+       <tspan x="4.286591" y="0.803" style="font-size: 4.914px; font-family: 'STIXGeneral'; fill: #151515">6</tspan>
+       <tspan x="6.742091" y="0.803" style="font-size: 4.914px; font-family: 'STIXGeneral'; fill: #151515">,</tspan>
+       <tspan x="8.952636" y="0.803" style="font-size: 4.914px; font-family: 'STIXGeneral'; fill: #151515">4</tspan>
+       <tspan x="11.724037" y="-0.25" style="font-size: 7.02px; font-family: 'STIXGeneral'; fill: #151515"> </tspan>
+       <tspan x="13.477959" y="-0.25" style="font-size: 7.02px; font-family: 'STIXGeneral'; fill: #151515">0</tspan>
+       <tspan x="16.985817" y="-0.25" style="font-size: 7.02px; font-family: 'STIXGeneral'; fill: #151515">.</tspan>
+       <tspan x="18.739739" y="-0.25" style="font-size: 7.02px; font-family: 'STIXGeneral'; fill: #151515">3</tspan>
+       <tspan x="22.247597" y="-0.25" style="font-size: 7.02px; font-family: 'STIXGeneral'; fill: #151515">0</tspan>
+      </text>
+     </g>
+    </g>
+   </g>
+   <g id="AnnotationBbox_3">
+    <g id="patch_39">
+     <path d="M 196.725 24.765
+L 223.7586 24.765
+L 223.7586 16.545
+L 196.725 16.545
+z
+" style="fill: #ffffff"/>
+    </g>
+    <g id="text_28">
+     <!-- $P_{6,5}$ 0.50 -->
+     <g style="fill: #151515" transform="translate(197.325 22.41)">
+      <text>
+       <tspan x="0" y="-0.171875" style="font-style: italic; font-size: 7.02px; font-family: 'STIXGeneral'; fill: #151515">P</tspan>
+       <tspan x="4.286591" y="0.881125" style="font-size: 4.914px; font-family: 'STIXGeneral'; fill: #151515">6</tspan>
+       <tspan x="6.742091" y="0.881125" style="font-size: 4.914px; font-family: 'STIXGeneral'; fill: #151515">,</tspan>
+       <tspan x="8.952636" y="0.881125" style="font-size: 4.914px; font-family: 'STIXGeneral'; fill: #151515">5</tspan>
+       <tspan x="11.724037" y="-0.171875" style="font-size: 7.02px; font-family: 'STIXGeneral'; fill: #151515"> </tspan>
+       <tspan x="13.477959" y="-0.171875" style="font-size: 7.02px; font-family: 'STIXGeneral'; fill: #151515">0</tspan>
+       <tspan x="16.985817" y="-0.171875" style="font-size: 7.02px; font-family: 'STIXGeneral'; fill: #151515">.</tspan>
+       <tspan x="18.739739" y="-0.171875" style="font-size: 7.02px; font-family: 'STIXGeneral'; fill: #151515">5</tspan>
+       <tspan x="22.247597" y="-0.171875" style="font-size: 7.02px; font-family: 'STIXGeneral'; fill: #151515">0</tspan>
+      </text>
+     </g>
+    </g>
+   </g>
+   <g id="AnnotationBbox_4">
+    <g id="patch_40">
+     <path d="M 201.378 105.945
+L 228.4116 105.945
+L 228.4116 97.725
+L 201.378 97.725
+z
+" style="fill: #ffffff"/>
+    </g>
+    <g id="text_29">
+     <!-- $P_{3,5}$ 0.38 -->
+     <g style="fill: #151515" transform="translate(201.978 103.59)">
+      <text>
+       <tspan x="0" y="-0.25" style="font-style: italic; font-size: 7.02px; font-family: 'STIXGeneral'; fill: #151515">P</tspan>
+       <tspan x="4.286591" y="0.803" style="font-size: 4.914px; font-family: 'STIXGeneral'; fill: #151515">3</tspan>
+       <tspan x="6.742091" y="0.803" style="font-size: 4.914px; font-family: 'STIXGeneral'; fill: #151515">,</tspan>
+       <tspan x="8.952636" y="0.803" style="font-size: 4.914px; font-family: 'STIXGeneral'; fill: #151515">5</tspan>
+       <tspan x="11.724037" y="-0.25" style="font-size: 7.02px; font-family: 'STIXGeneral'; fill: #151515"> </tspan>
+       <tspan x="13.477959" y="-0.25" style="font-size: 7.02px; font-family: 'STIXGeneral'; fill: #151515">0</tspan>
+       <tspan x="16.985817" y="-0.25" style="font-size: 7.02px; font-family: 'STIXGeneral'; fill: #151515">.</tspan>
+       <tspan x="18.739739" y="-0.25" style="font-size: 7.02px; font-family: 'STIXGeneral'; fill: #151515">3</tspan>
+       <tspan x="22.247597" y="-0.25" style="font-size: 7.02px; font-family: 'STIXGeneral'; fill: #151515">8</tspan>
+      </text>
+     </g>
+    </g>
+   </g>
+   <g id="AnnotationBbox_5">
+    <g id="patch_41">
+     <path d="M 136.2882 133.962
+L 163.3218 133.962
+L 163.3218 125.742
+L 136.2882 125.742
+z
+" style="fill: #ffffff"/>
+    </g>
+    <g id="text_30">
+     <!-- $P_{3,2}$ 0.02 -->
+     <g style="fill: #151515" transform="translate(136.8882 131.607)">
+      <text>
+       <tspan x="0" y="-0.25" style="font-style: italic; font-size: 7.02px; font-family: 'STIXGeneral'; fill: #151515">P</tspan>
+       <tspan x="4.286591" y="0.803" style="font-size: 4.914px; font-family: 'STIXGeneral'; fill: #151515">3</tspan>
+       <tspan x="6.742091" y="0.803" style="font-size: 4.914px; font-family: 'STIXGeneral'; fill: #151515">,</tspan>
+       <tspan x="8.952636" y="0.803" style="font-size: 4.914px; font-family: 'STIXGeneral'; fill: #151515">2</tspan>
+       <tspan x="11.724037" y="-0.25" style="font-size: 7.02px; font-family: 'STIXGeneral'; fill: #151515"> </tspan>
+       <tspan x="13.477959" y="-0.25" style="font-size: 7.02px; font-family: 'STIXGeneral'; fill: #151515">0</tspan>
+       <tspan x="16.985817" y="-0.25" style="font-size: 7.02px; font-family: 'STIXGeneral'; fill: #151515">.</tspan>
+       <tspan x="18.739739" y="-0.25" style="font-size: 7.02px; font-family: 'STIXGeneral'; fill: #151515">0</tspan>
+       <tspan x="22.247597" y="-0.25" style="font-size: 7.02px; font-family: 'STIXGeneral'; fill: #151515">2</tspan>
+      </text>
+     </g>
+    </g>
+   </g>
+   <g id="AnnotationBbox_6">
+    <g id="patch_42">
+     <path d="M 122.376 106.44
+L 149.4096 106.44
+L 149.4096 98.22
+L 122.376 98.22
+z
+" style="fill: #ffffff"/>
+    </g>
+    <g id="text_31">
+     <!-- $P_{2,5}$ 0.35 -->
+     <g style="fill: #151515" transform="translate(122.976 104.085)">
+      <text>
+       <tspan x="0" y="-0.171875" style="font-style: italic; font-size: 7.02px; font-family: 'STIXGeneral'; fill: #151515">P</tspan>
+       <tspan x="4.286591" y="0.881125" style="font-size: 4.914px; font-family: 'STIXGeneral'; fill: #151515">2</tspan>
+       <tspan x="6.742091" y="0.881125" style="font-size: 4.914px; font-family: 'STIXGeneral'; fill: #151515">,</tspan>
+       <tspan x="8.952636" y="0.881125" style="font-size: 4.914px; font-family: 'STIXGeneral'; fill: #151515">5</tspan>
+       <tspan x="11.724037" y="-0.171875" style="font-size: 7.02px; font-family: 'STIXGeneral'; fill: #151515"> </tspan>
+       <tspan x="13.477959" y="-0.171875" style="font-size: 7.02px; font-family: 'STIXGeneral'; fill: #151515">0</tspan>
+       <tspan x="16.985817" y="-0.171875" style="font-size: 7.02px; font-family: 'STIXGeneral'; fill: #151515">.</tspan>
+       <tspan x="18.739739" y="-0.171875" style="font-size: 7.02px; font-family: 'STIXGeneral'; fill: #151515">3</tspan>
+       <tspan x="22.247597" y="-0.171875" style="font-size: 7.02px; font-family: 'STIXGeneral'; fill: #151515">5</tspan>
+      </text>
+     </g>
+    </g>
+   </g>
+   <g id="AnnotationBbox_7">
+    <g id="patch_43">
+     <path d="M 126.435 35.655
+L 153.4686 35.655
+L 153.4686 27.435
+L 126.435 27.435
+z
+" style="fill: #ffffff"/>
+    </g>
+    <g id="text_32">
+     <!-- $P_{4,5}$ 0.77 -->
+     <g style="fill: #151515" transform="translate(127.035 33.3)">
+      <text>
+       <tspan x="0" y="-0.25" style="font-style: italic; font-size: 7.02px; font-family: 'STIXGeneral'; fill: #151515">P</tspan>
+       <tspan x="4.286591" y="0.803" style="font-size: 4.914px; font-family: 'STIXGeneral'; fill: #151515">4</tspan>
+       <tspan x="6.742091" y="0.803" style="font-size: 4.914px; font-family: 'STIXGeneral'; fill: #151515">,</tspan>
+       <tspan x="8.952636" y="0.803" style="font-size: 4.914px; font-family: 'STIXGeneral'; fill: #151515">5</tspan>
+       <tspan x="11.724037" y="-0.25" style="font-size: 7.02px; font-family: 'STIXGeneral'; fill: #151515"> </tspan>
+       <tspan x="13.477959" y="-0.25" style="font-size: 7.02px; font-family: 'STIXGeneral'; fill: #151515">0</tspan>
+       <tspan x="16.985817" y="-0.25" style="font-size: 7.02px; font-family: 'STIXGeneral'; fill: #151515">.</tspan>
+       <tspan x="18.739739" y="-0.25" style="font-size: 7.02px; font-family: 'STIXGeneral'; fill: #151515">7</tspan>
+       <tspan x="22.247597" y="-0.25" style="font-size: 7.02px; font-family: 'STIXGeneral'; fill: #151515">7</tspan>
+      </text>
+     </g>
+    </g>
+   </g>
+   <g id="AnnotationBbox_8">
+    <g id="patch_44">
+     <path d="M 71.3964 90.6
+L 98.43 90.6
+L 98.43 82.38
+L 71.3964 82.38
+z
+" style="fill: #ffffff"/>
+    </g>
+    <g id="text_33">
+     <!-- $P_{2,8}$ 0.24 -->
+     <g style="fill: #151515" transform="translate(71.9964 88.245)">
+      <text>
+       <tspan x="0" y="-0.25" style="font-style: italic; font-size: 7.02px; font-family: 'STIXGeneral'; fill: #151515">P</tspan>
+       <tspan x="4.286591" y="0.803" style="font-size: 4.914px; font-family: 'STIXGeneral'; fill: #151515">2</tspan>
+       <tspan x="6.742091" y="0.803" style="font-size: 4.914px; font-family: 'STIXGeneral'; fill: #151515">,</tspan>
+       <tspan x="8.952636" y="0.803" style="font-size: 4.914px; font-family: 'STIXGeneral'; fill: #151515">8</tspan>
+       <tspan x="11.724037" y="-0.25" style="font-size: 7.02px; font-family: 'STIXGeneral'; fill: #151515"> </tspan>
+       <tspan x="13.477959" y="-0.25" style="font-size: 7.02px; font-family: 'STIXGeneral'; fill: #151515">0</tspan>
+       <tspan x="16.985817" y="-0.25" style="font-size: 7.02px; font-family: 'STIXGeneral'; fill: #151515">.</tspan>
+       <tspan x="18.739739" y="-0.25" style="font-size: 7.02px; font-family: 'STIXGeneral'; fill: #151515">2</tspan>
+       <tspan x="22.247597" y="-0.25" style="font-size: 7.02px; font-family: 'STIXGeneral'; fill: #151515">4</tspan>
+      </text>
+     </g>
+    </g>
+   </g>
+   <g id="AnnotationBbox_9">
+    <g id="patch_45">
+     <path d="M 42.285 107.232
+L 69.3186 107.232
+L 69.3186 99.012
+L 42.285 99.012
+z
+" style="fill: #ffffff"/>
+    </g>
+    <g id="text_34">
+     <!-- $P_{7,2}$ 0.17 -->
+     <g style="fill: #151515" transform="translate(42.885 104.877)">
+      <text>
+       <tspan x="0" y="-0.25" style="font-style: italic; font-size: 7.02px; font-family: 'STIXGeneral'; fill: #151515">P</tspan>
+       <tspan x="4.286591" y="0.803" style="font-size: 4.914px; font-family: 'STIXGeneral'; fill: #151515">7</tspan>
+       <tspan x="6.742091" y="0.803" style="font-size: 4.914px; font-family: 'STIXGeneral'; fill: #151515">,</tspan>
+       <tspan x="8.952636" y="0.803" style="font-size: 4.914px; font-family: 'STIXGeneral'; fill: #151515">2</tspan>
+       <tspan x="11.724037" y="-0.25" style="font-size: 7.02px; font-family: 'STIXGeneral'; fill: #151515"> </tspan>
+       <tspan x="13.477959" y="-0.25" style="font-size: 7.02px; font-family: 'STIXGeneral'; fill: #151515">0</tspan>
+       <tspan x="16.985817" y="-0.25" style="font-size: 7.02px; font-family: 'STIXGeneral'; fill: #151515">.</tspan>
+       <tspan x="18.739739" y="-0.25" style="font-size: 7.02px; font-family: 'STIXGeneral'; fill: #151515">1</tspan>
+       <tspan x="22.247597" y="-0.25" style="font-size: 7.02px; font-family: 'STIXGeneral'; fill: #151515">7</tspan>
+      </text>
+     </g>
+    </g>
+   </g>
+   <g id="AnnotationBbox_10">
+    <g id="patch_46">
+     <path d="M 42.285 74.463
+L 69.3186 74.463
+L 69.3186 66.243
+L 42.285 66.243
+z
+" style="fill: #ffffff"/>
+    </g>
+    <g id="text_35">
+     <!-- $P_{7,8}$ 0.23 -->
+     <g style="fill: #151515" transform="translate(42.885 72.108)">
+      <text>
+       <tspan x="0" y="-0.25" style="font-style: italic; font-size: 7.02px; font-family: 'STIXGeneral'; fill: #151515">P</tspan>
+       <tspan x="4.286591" y="0.803" style="font-size: 4.914px; font-family: 'STIXGeneral'; fill: #151515">7</tspan>
+       <tspan x="6.742091" y="0.803" style="font-size: 4.914px; font-family: 'STIXGeneral'; fill: #151515">,</tspan>
+       <tspan x="8.952636" y="0.803" style="font-size: 4.914px; font-family: 'STIXGeneral'; fill: #151515">8</tspan>
+       <tspan x="11.724037" y="-0.25" style="font-size: 7.02px; font-family: 'STIXGeneral'; fill: #151515"> </tspan>
+       <tspan x="13.477959" y="-0.25" style="font-size: 7.02px; font-family: 'STIXGeneral'; fill: #151515">0</tspan>
+       <tspan x="16.985817" y="-0.25" style="font-size: 7.02px; font-family: 'STIXGeneral'; fill: #151515">.</tspan>
+       <tspan x="18.739739" y="-0.25" style="font-size: 7.02px; font-family: 'STIXGeneral'; fill: #151515">2</tspan>
+       <tspan x="22.247597" y="-0.25" style="font-size: 7.02px; font-family: 'STIXGeneral'; fill: #151515">3</tspan>
+      </text>
+     </g>
+    </g>
+   </g>
+   <g id="AnnotationBbox_11">
+    <g id="patch_47">
+     <path d="M 121.98 93.57
+L 149.0136 93.57
+L 149.0136 85.35
+L 121.98 85.35
+z
+" style="fill: #ffffff"/>
+    </g>
+    <g id="text_36">
+     <!-- $P_{8,5}$ 0.45 -->
+     <g style="fill: #151515" transform="translate(122.58 91.215)">
+      <text>
+       <tspan x="0" y="-0.171875" style="font-style: italic; font-size: 7.02px; font-family: 'STIXGeneral'; fill: #151515">P</tspan>
+       <tspan x="4.286591" y="0.881125" style="font-size: 4.914px; font-family: 'STIXGeneral'; fill: #151515">8</tspan>
+       <tspan x="6.742091" y="0.881125" style="font-size: 4.914px; font-family: 'STIXGeneral'; fill: #151515">,</tspan>
+       <tspan x="8.952636" y="0.881125" style="font-size: 4.914px; font-family: 'STIXGeneral'; fill: #151515">5</tspan>
+       <tspan x="11.724037" y="-0.171875" style="font-size: 7.02px; font-family: 'STIXGeneral'; fill: #151515"> </tspan>
+       <tspan x="13.477959" y="-0.171875" style="font-size: 7.02px; font-family: 'STIXGeneral'; fill: #151515">0</tspan>
+       <tspan x="16.985817" y="-0.171875" style="font-size: 7.02px; font-family: 'STIXGeneral'; fill: #151515">.</tspan>
+       <tspan x="18.739739" y="-0.171875" style="font-size: 7.02px; font-family: 'STIXGeneral'; fill: #151515">4</tspan>
+       <tspan x="22.247597" y="-0.171875" style="font-size: 7.02px; font-family: 'STIXGeneral'; fill: #151515">5</tspan>
+      </text>
+     </g>
+    </g>
+   </g>
+   <g id="patch_48">
+    <path d="M 125.55 54.27
+L 121.095 47.835
+L 124.56 48.33
+L 118.125 41.4
+L 120.105 46.845
+L 116.64 46.35
+z
+" clip-path="url(#p4318f291cf)" style="fill: #151515; stroke: #151515; stroke-width: 0.4; stroke-linejoin: miter"/>
    </g>
   </g>
   <g id="axes_2">
    <g id="line2d_56">
-    <path d="M 51.741818 170.331515
-L 51.741818 162.48303
-L 185.166061 162.48303
-" clip-path="url(#p92ca34039b)" style="fill: none; stroke: #151515; stroke-width: 0.7"/>
-   </g>
-   <g id="text_26">
-    <!-- $V^*$ -->
-    <g style="fill: #151515" transform="translate(64.912909 174.741157)">
-     <text>
-      <tspan x="0" y="-0.210938" style="font-style: italic; font-size: 6.8px; font-family: 'STIXGeneral'; fill: #151515">V</tspan>
-      <tspan x="5.551369" y="-2.685938" style="font-size: 4.76px; font-family: 'STIXGeneral'; fill: #151515">*</tspan>
-     </text>
-    </g>
-   </g>
-   <g id="text_27">
-    <!-- $i^*_{dq}$ -->
-    <g style="fill: #151515" transform="translate(112.20497 174.55097)">
-     <text>
-      <tspan x="0" y="-0.210938" style="font-style: italic; font-size: 6.8px; font-family: 'STIXGeneral'; fill: #151515">i</tspan>
-      <tspan x="3.303628" y="-2.685938" style="font-size: 4.76px; font-family: 'STIXGeneral'; fill: #151515">*</tspan>
-      <tspan x="1.876495" y="1.645313" style="font-style: italic; font-size: 4.76px; font-family: 'STIXGeneral'; fill: #151515">d</tspan>
-      <tspan x="4.238985" y="1.645313" style="font-style: italic; font-size: 4.76px; font-family: 'STIXGeneral'; fill: #151515">q</tspan>
-     </text>
-    </g>
-   </g>
-   <g id="text_28">
-    <!-- $i^{\rm lim}_{dq}$ -->
-    <g style="fill: #151515" transform="translate(157.35503 174.58497)">
-     <text>
-      <tspan x="0" y="-0.178125" style="font-style: italic; font-size: 6.8px; font-family: 'STIXGeneral'; fill: #151515">i</tspan>
-      <tspan x="2.621339" y="-2.653125" style="font-size: 4.76px; font-family: 'STIXGeneral'; fill: #151515">l</tspan>
-      <tspan x="3.934886" y="-2.653125" style="font-size: 4.76px; font-family: 'STIXGeneral'; fill: #151515">i</tspan>
-      <tspan x="5.248433" y="-2.653125" style="font-size: 4.76px; font-family: 'STIXGeneral'; fill: #151515">m</tspan>
-      <tspan x="1.876495" y="1.678125" style="font-style: italic; font-size: 4.76px; font-family: 'STIXGeneral'; fill: #151515">d</tspan>
-      <tspan x="4.238985" y="1.678125" style="font-style: italic; font-size: 4.76px; font-family: 'STIXGeneral'; fill: #151515">q</tspan>
-     </text>
-    </g>
-   </g>
-   <g id="text_29">
-    <!-- $P^*,\ Q^*,\ V_{\rm set}$ -->
-    <g style="fill: #151515" transform="translate(11.236061 158.981278)">
-     <text>
-      <tspan x="0" y="-0.210938" style="font-style: italic; font-size: 6.8px; font-family: 'STIXGeneral'; fill: #151515">P</tspan>
-      <tspan x="13.192185" y="-0.210938" style="font-style: italic; font-size: 6.8px; font-family: 'STIXGeneral'; fill: #151515">Q</tspan>
-      <tspan x="27.150029" y="-0.210938" style="font-style: italic; font-size: 6.8px; font-family: 'STIXGeneral'; fill: #151515">V</tspan>
-      <tspan x="5.551369" y="-2.685938" style="font-size: 4.76px; font-family: 'STIXGeneral'; fill: #151515">*</tspan>
-      <tspan x="19.509213" y="-2.685938" style="font-size: 4.76px; font-family: 'STIXGeneral'; fill: #151515">*</tspan>
-      <tspan x="31.274266" y="0.717187" style="font-size: 4.76px; font-family: 'STIXGeneral'; fill: #151515">s</tspan>
-      <tspan x="33.112278" y="0.717187" style="font-size: 4.76px; font-family: 'STIXGeneral'; fill: #151515">e</tspan>
-      <tspan x="35.210174" y="0.717187" style="font-size: 4.76px; font-family: 'STIXGeneral'; fill: #151515">t</tspan>
-      <tspan x="8.905522" y="-0.210938" style="font-size: 6.8px; font-family: 'STIXGeneral'; fill: #151515">,</tspan>
-      <tspan x="22.863366" y="-0.210938" style="font-size: 6.8px; font-family: 'STIXGeneral'; fill: #151515">,</tspan>
-     </text>
-    </g>
-   </g>
-   <g id="text_30">
-    <!-- $\delta$ -->
-    <g style="fill: #151515" transform="translate(116.797939 159.451314)">
-     <text>
-      <tspan x="0" y="-0.328125" style="font-style: italic; font-size: 7.2px; font-family: 'STIXGeneral'; fill: #151515">δ</tspan>
-     </text>
-    </g>
-   </g>
-   <g id="text_31">
-    <!-- $v^*_{dq}$ -->
-    <g style="fill: #151515" transform="translate(196.938788 197.036879)">
-     <text>
-      <tspan x="0" y="-0.210938" style="font-style: italic; font-size: 6.8px; font-family: 'STIXGeneral'; fill: #151515">v</tspan>
-      <tspan x="4.112408" y="-2.685938" style="font-size: 4.76px; font-family: 'STIXGeneral'; fill: #151515">*</tspan>
-      <tspan x="2.996994" y="1.645313" style="font-style: italic; font-size: 4.76px; font-family: 'STIXGeneral'; fill: #151515">d</tspan>
-      <tspan x="5.359483" y="1.645313" style="font-style: italic; font-size: 4.76px; font-family: 'STIXGeneral'; fill: #151515">q</tspan>
-     </text>
-    </g>
-   </g>
-   <g id="text_32">
-    <!-- $I_{\rm g}$ -->
-    <g style="fill: #151515" transform="translate(205.444667 205.338)">
-     <text>
-      <tspan x="0" y="-0.421875" style="font-style: italic; font-size: 6.8px; font-family: 'STIXGeneral'; fill: #151515">I</tspan>
-      <tspan x="2.247742" y="0.50625" style="font-size: 4.76px; font-family: 'STIXGeneral'; fill: #151515">g</tspan>
-     </text>
-    </g>
-   </g>
-   <g id="text_33">
-    <!-- $V_{\rm T}$ -->
-    <g style="fill: #151515" transform="translate(204.220667 223.244794)">
-     <text>
-      <tspan x="0" y="-0.421875" style="font-style: italic; font-size: 6.8px; font-family: 'STIXGeneral'; fill: #151515">V</tspan>
-      <tspan x="4.124237" y="0.50625" style="font-size: 4.76px; font-family: 'STIXGeneral'; fill: #151515">T</tspan>
-     </text>
-    </g>
-   </g>
-   <g id="text_34">
-    <text style="font-size: 6.9px; font-family: 'STIXGeneral'; text-anchor: start; fill: #151515" x="216.873939" y="214.320818" transform="rotate(-0 216.873939 214.320818)">Network</text>
-   </g>
-   <g id="text_35">
-    <!-- $I_{\rm f},\ V_{\rm C}$ -->
-    <g style="fill: #151515" transform="translate(157.277333 197.227066)">
-     <text>
-      <tspan x="0" y="-0.421875" style="font-style: italic; font-size: 6.8px; font-family: 'STIXGeneral'; fill: #151515">I</tspan>
-      <tspan x="8.417199" y="-0.421875" style="font-style: italic; font-size: 6.8px; font-family: 'STIXGeneral'; fill: #151515">V</tspan>
-      <tspan x="2.247742" y="0.50625" style="font-size: 4.76px; font-family: 'STIXGeneral'; fill: #151515">f</tspan>
-      <tspan x="12.541436" y="0.50625" style="font-size: 4.76px; font-family: 'STIXGeneral'; fill: #151515">C</tspan>
-      <tspan x="4.130536" y="-0.421875" style="font-size: 6.8px; font-family: 'STIXGeneral'; fill: #151515">,</tspan>
-     </text>
-    </g>
-   </g>
-   <g id="text_36">
-    <!-- $V_{\rm C},\ I_{\rm g}$ -->
-    <g style="fill: #151515" transform="translate(122.545515 209.262242)">
-     <text>
-      <tspan x="0" y="-0.421875" style="font-style: italic; font-size: 6.8px; font-family: 'STIXGeneral'; fill: #151515">V</tspan>
-      <tspan x="11.871834" y="-0.421875" style="font-style: italic; font-size: 6.8px; font-family: 'STIXGeneral'; fill: #151515">I</tspan>
-      <tspan x="4.124237" y="0.50625" style="font-size: 4.76px; font-family: 'STIXGeneral'; fill: #151515">C</tspan>
-      <tspan x="14.119576" y="0.50625" style="font-size: 4.76px; font-family: 'STIXGeneral'; fill: #151515">g</tspan>
-      <tspan x="7.585172" y="-0.421875" style="font-size: 6.8px; font-family: 'STIXGeneral'; fill: #151515">,</tspan>
-     </text>
-    </g>
+    <path d="M 51.741818 177.409091
+L 51.741818 169.95303
+L 185.166061 169.95303
+" clip-path="url(#p454f182c62)" style="fill: none; stroke: #151515; stroke-width: 0.7"/>
    </g>
    <g id="text_37">
-    <!-- $P,\ Q$ -->
-    <g style="fill: #151515" transform="translate(40.753939 197.227066)">
+    <!-- $V^*$ -->
+    <g style="fill: #151515" transform="translate(64.640909 182.80297)">
      <text>
-      <tspan x="0" y="-0.34375" style="font-style: italic; font-size: 6.8px; font-family: 'STIXGeneral'; fill: #151515">P</tspan>
-      <tspan x="8.4109" y="-0.34375" style="font-style: italic; font-size: 6.8px; font-family: 'STIXGeneral'; fill: #151515">Q</tspan>
-      <tspan x="4.124237" y="-0.34375" style="font-size: 6.8px; font-family: 'STIXGeneral'; fill: #151515">,</tspan>
+      <tspan x="0" y="-0.975975" style="font-style: italic; font-size: 6.8px; font-family: 'STIXGeneral'; fill: #151515">V</tspan>
+      <tspan x="5.822538" y="-3.784375" style="font-size: 4.76px; font-family: 'STIXGeneral'; fill: #151515">*</tspan>
      </text>
     </g>
    </g>
-   <g id="patch_27">
-    <path d="M 14.853939 186.028485
-L 61.944848 186.028485
-L 61.944848 170.331515
-L 14.853939 170.331515
-z
-" clip-path="url(#p92ca34039b)" style="fill: #ffffff; stroke: #151515; stroke-width: 0.7; stroke-linejoin: miter"/>
-   </g>
-   <g id="patch_28">
-    <path d="M 76.85697 186.028485
-L 108.250909 186.028485
-L 108.250909 170.331515
-L 76.85697 170.331515
-z
-" clip-path="url(#p92ca34039b)" style="fill: #ffffff; stroke: #151515; stroke-width: 0.7; stroke-linejoin: miter"/>
-   </g>
-   <g id="patch_29">
-    <path d="M 123.16303 186.028485
-L 154.55697 186.028485
-L 154.55697 170.331515
-L 123.16303 170.331515
-z
-" clip-path="url(#p92ca34039b)" style="fill: #ffffff; stroke: #151515; stroke-width: 0.7; stroke-linejoin: miter"/>
-   </g>
-   <g id="patch_30">
-    <path d="M 169.469091 186.028485
-L 200.86303 186.028485
-L 200.86303 170.331515
-L 169.469091 170.331515
-z
-" clip-path="url(#p92ca34039b)" style="fill: #ffffff; stroke: #151515; stroke-width: 0.7; stroke-linejoin: miter"/>
-   </g>
-   <g id="patch_31">
-    <path d="M 169.469091 220.169394
-L 200.86303 220.169394
-L 200.86303 205.257273
-L 169.469091 205.257273
-z
-" clip-path="url(#p92ca34039b)" style="fill: #ffffff; stroke: #151515; stroke-width: 0.7; stroke-linejoin: miter"/>
-   </g>
-   <g id="patch_32">
-    <path d="M 17.993333 220.169394
-L 58.805455 220.169394
-L 58.805455 205.257273
-L 17.993333 205.257273
-z
-" clip-path="url(#p92ca34039b)" style="fill: #ffffff; stroke: #151515; stroke-width: 0.7; stroke-linejoin: miter"/>
-   </g>
    <g id="text_38">
-    <text style="font-size: 6.9px; font-family: 'STIXGeneral'; fill: #151515" transform="translate(16.64391 176.208002)">Primary control</text>
-    <text style="font-size: 6.9px; font-family: 'STIXGeneral'; fill: #151515" transform="translate(17.12691 183.366967)">(Droop / VSM)</text>
+    <!-- $i^*_{dq}$ -->
+    <g style="fill: #151515" transform="translate(112.10297 182.05497)">
+     <text>
+      <tspan x="0" y="-0.975975" style="font-style: italic; font-size: 6.8px; font-family: 'STIXGeneral'; fill: #151515">i</tspan>
+      <tspan x="3.559201" y="-3.784375" style="font-size: 4.76px; font-family: 'STIXGeneral'; fill: #151515">*</tspan>
+      <tspan x="1.889526" y="1.164062" style="font-style: italic; font-size: 4.76px; font-family: 'STIXGeneral'; fill: #151515">d</tspan>
+      <tspan x="4.268422" y="1.164062" style="font-style: italic; font-size: 4.76px; font-family: 'STIXGeneral'; fill: #151515">q</tspan>
+     </text>
+    </g>
    </g>
    <g id="text_39">
-    <text style="font-size: 6.9px; font-family: 'STIXGeneral'; fill: #151515" transform="translate(81.630916 176.208002)">Voltage</text>
-    <text style="font-size: 6.9px; font-family: 'STIXGeneral'; fill: #151515" transform="translate(82.780197 183.366967)">control</text>
+    <!-- $i^{\rm lim}_{dq}$ -->
+    <g style="fill: #151515" transform="translate(157.35503 182.08897)">
+     <text>
+      <tspan x="0" y="-0.943163" style="font-style: italic; font-size: 6.8px; font-family: 'STIXGeneral'; fill: #151515">i</tspan>
+      <tspan x="2.607201" y="-3.751563" style="font-size: 4.76px; font-family: 'STIXGeneral'; fill: #151515">l</tspan>
+      <tspan x="3.92987" y="-3.751563" style="font-size: 4.76px; font-family: 'STIXGeneral'; fill: #151515">i</tspan>
+      <tspan x="5.252538" y="-3.751563" style="font-size: 4.76px; font-family: 'STIXGeneral'; fill: #151515">m</tspan>
+      <tspan x="1.889526" y="1.196875" style="font-style: italic; font-size: 4.76px; font-family: 'STIXGeneral'; fill: #151515">d</tspan>
+      <tspan x="4.268422" y="1.196875" style="font-style: italic; font-size: 4.76px; font-family: 'STIXGeneral'; fill: #151515">q</tspan>
+     </text>
+    </g>
    </g>
    <g id="text_40">
-    <text style="font-size: 6.9px; font-family: 'STIXGeneral'; fill: #151515" transform="translate(128.32025 176.211236)">Current</text>
-    <text style="font-size: 6.9px; font-family: 'STIXGeneral'; fill: #151515" transform="translate(129.659281 183.363733)">limiter</text>
+    <!-- $P^*,\ Q^*,\ V_{\rm set}$ -->
+    <g style="fill: #151515" transform="translate(9.706061 166.635091)">
+     <text>
+      <tspan x="0" y="-0.975975" style="font-style: italic; font-size: 6.8px; font-family: 'STIXGeneral'; fill: #151515">P</tspan>
+      <tspan x="14.785281" y="-0.975975" style="font-style: italic; font-size: 6.8px; font-family: 'STIXGeneral'; fill: #151515">Q</tspan>
+      <tspan x="30.344704" y="-0.975975" style="font-style: italic; font-size: 6.8px; font-family: 'STIXGeneral'; fill: #151515">V</tspan>
+      <tspan x="5.822538" y="-3.784375" style="font-size: 4.76px; font-family: 'STIXGeneral'; fill: #151515">*</tspan>
+      <tspan x="21.381961" y="-3.784375" style="font-size: 4.76px; font-family: 'STIXGeneral'; fill: #151515">*</tspan>
+      <tspan x="34.497567" y="0.044025" style="font-size: 4.76px; font-family: 'STIXGeneral'; fill: #151515">s</tspan>
+      <tspan x="36.348344" y="0.044025" style="font-size: 4.76px; font-family: 'STIXGeneral'; fill: #151515">e</tspan>
+      <tspan x="38.460798" y="0.044025" style="font-size: 4.76px; font-family: 'STIXGeneral'; fill: #151515">t</tspan>
+      <tspan x="9.459433" y="-0.975975" style="font-size: 6.8px; font-family: 'STIXGeneral'; fill: #151515">,</tspan>
+      <tspan x="25.018857" y="-0.975975" style="font-size: 6.8px; font-family: 'STIXGeneral'; fill: #151515">,</tspan>
+     </text>
+    </g>
    </g>
    <g id="text_41">
-    <text style="font-size: 6.9px; font-family: 'STIXGeneral'; fill: #151515" transform="translate(174.626311 176.211236)">Current</text>
-    <text style="font-size: 6.9px; font-family: 'STIXGeneral'; fill: #151515" transform="translate(175.392318 183.363733)">control</text>
+    <!-- $\delta$ -->
+    <g style="fill: #151515" transform="translate(116.797939 167.043939)">
+     <text>
+      <tspan x="0" y="-0.203125" style="font-style: italic; font-size: 7.2px; font-family: 'STIXGeneral'; fill: #151515">δ</tspan>
+     </text>
+    </g>
    </g>
    <g id="text_42">
-    <text style="font-size: 6.9px; font-family: 'STIXGeneral'; text-anchor: middle; fill: #151515" x="185.166061" y="214.320818" transform="rotate(-0 185.166061 214.320818)">LCL filter</text>
+    <!-- $v^*_{dq}$ -->
+    <g style="fill: #151515" transform="translate(196.938788 204.344667)">
+     <text>
+      <tspan x="0" y="-0.975975" style="font-style: italic; font-size: 6.8px; font-family: 'STIXGeneral'; fill: #151515">v</tspan>
+      <tspan x="4.385592" y="-3.784375" style="font-size: 4.76px; font-family: 'STIXGeneral'; fill: #151515">*</tspan>
+      <tspan x="3.017792" y="1.164062" style="font-style: italic; font-size: 4.76px; font-family: 'STIXGeneral'; fill: #151515">d</tspan>
+      <tspan x="5.396687" y="1.164062" style="font-style: italic; font-size: 4.76px; font-family: 'STIXGeneral'; fill: #151515">q</tspan>
+     </text>
+    </g>
    </g>
    <g id="text_43">
-    <text style="font-size: 6.9px; font-family: 'STIXGeneral'; fill: #151515" transform="translate(29.580871 210.744569)">Power</text>
-    <text style="font-size: 6.9px; font-family: 'STIXGeneral'; fill: #151515" transform="translate(23.260363 217.897066)">calculation</text>
+    <!-- $I_{\rm g}$ -->
+    <g style="fill: #151515" transform="translate(205.444667 213.046)">
+     <text>
+      <tspan x="0" y="-0.5625" style="font-style: italic; font-size: 6.8px; font-family: 'STIXGeneral'; fill: #151515">I</tspan>
+      <tspan x="2.263351" y="0.4575" style="font-size: 4.76px; font-family: 'STIXGeneral'; fill: #151515">g</tspan>
+     </text>
+    </g>
    </g>
-   <g id="patch_33">
-    <path d="M 61.944848 178.18
-Q 69.400909 178.18 76.074346 178.18
-" clip-path="url(#p92ca34039b)" style="fill: none; stroke: #151515; stroke-width: 0.7; stroke-linecap: round"/>
-    <path d="M 73.674346 176.98
-L 76.074346 178.18
-L 73.674346 179.38
-z
-" clip-path="url(#p92ca34039b)" style="fill: #151515; stroke: #151515; stroke-width: 0.7; stroke-linecap: round"/>
+   <g id="text_44">
+    <!-- $V_{\rm T}$ -->
+    <g style="fill: #151515" transform="translate(204.220667 230.830606)">
+     <text>
+      <tspan x="0" y="-0.5625" style="font-style: italic; font-size: 6.8px; font-family: 'STIXGeneral'; fill: #151515">V</tspan>
+      <tspan x="4.152863" y="0.4575" style="font-size: 4.76px; font-family: 'STIXGeneral'; fill: #151515">T</tspan>
+     </text>
+    </g>
    </g>
-   <g id="patch_34">
-    <path d="M 108.250909 178.18
-Q 115.70697 178.18 122.380407 178.18
-" clip-path="url(#p92ca34039b)" style="fill: none; stroke: #151515; stroke-width: 0.7; stroke-linecap: round"/>
-    <path d="M 119.980407 176.98
-L 122.380407 178.18
-L 119.980407 179.38
-z
-" clip-path="url(#p92ca34039b)" style="fill: #151515; stroke: #151515; stroke-width: 0.7; stroke-linecap: round"/>
+   <g id="text_45">
+    <text style="font-size: 6.9px; font-family: 'STIXGeneral'; text-anchor: start; fill: #151515" x="216.873939" y="221.908333" transform="rotate(-0 216.873939 221.908333)">Network</text>
    </g>
-   <g id="patch_35">
-    <path d="M 154.55697 178.18
-Q 162.01303 178.18 168.686467 178.18
-" clip-path="url(#p92ca34039b)" style="fill: none; stroke: #151515; stroke-width: 0.7; stroke-linecap: round"/>
-    <path d="M 166.286467 176.98
-L 168.686467 178.18
-L 166.286467 179.38
-z
-" clip-path="url(#p92ca34039b)" style="fill: #151515; stroke: #151515; stroke-width: 0.7; stroke-linecap: round"/>
+   <g id="text_46">
+    <!-- $I_{\rm f},\ V_{\rm C}$ -->
+    <g style="fill: #151515" transform="translate(156.257333 204.616667)">
+     <text>
+      <tspan x="0" y="-0.5625" style="font-style: italic; font-size: 6.8px; font-family: 'STIXGeneral'; fill: #151515">I</tspan>
+      <tspan x="9.479545" y="-0.5625" style="font-style: italic; font-size: 6.8px; font-family: 'STIXGeneral'; fill: #151515">V</tspan>
+      <tspan x="2.263351" y="0.4575" style="font-size: 4.76px; font-family: 'STIXGeneral'; fill: #151515">f</tspan>
+      <tspan x="13.632407" y="0.4575" style="font-size: 4.76px; font-family: 'STIXGeneral'; fill: #151515">C</tspan>
+      <tspan x="4.153697" y="-0.5625" style="font-size: 6.8px; font-family: 'STIXGeneral'; fill: #151515">,</tspan>
+     </text>
+    </g>
    </g>
-   <g id="patch_36">
-    <path d="M 29.766061 162.48303
-Q 29.766061 166.407273 29.766061 169.548891
-" clip-path="url(#p92ca34039b)" style="fill: none; stroke: #151515; stroke-width: 0.7; stroke-linecap: round"/>
-    <path d="M 30.966061 167.148891
-L 29.766061 169.548891
-L 28.566061 167.148891
-z
-" clip-path="url(#p92ca34039b)" style="fill: #151515; stroke: #151515; stroke-width: 0.7; stroke-linecap: round"/>
+   <g id="text_47">
+    <!-- $V_{\rm C},\ I_{\rm g}$ -->
+    <g style="fill: #151515" transform="translate(122.035515 216.970242)">
+     <text>
+      <tspan x="0" y="-0.5625" style="font-style: italic; font-size: 6.8px; font-family: 'STIXGeneral'; fill: #151515">V</tspan>
+      <tspan x="12.958155" y="-0.5625" style="font-style: italic; font-size: 6.8px; font-family: 'STIXGeneral'; fill: #151515">I</tspan>
+      <tspan x="4.152863" y="0.4575" style="font-size: 4.76px; font-family: 'STIXGeneral'; fill: #151515">C</tspan>
+      <tspan x="15.221507" y="0.4575" style="font-size: 4.76px; font-family: 'STIXGeneral'; fill: #151515">g</tspan>
+      <tspan x="7.632308" y="-0.5625" style="font-size: 6.8px; font-family: 'STIXGeneral'; fill: #151515">,</tspan>
+     </text>
+    </g>
    </g>
-   <g id="patch_37">
-    <path d="M 185.166061 162.48303
-Q 185.166061 166.407273 185.166061 169.548891
-" clip-path="url(#p92ca34039b)" style="fill: none; stroke: #151515; stroke-width: 0.7; stroke-linecap: round"/>
-    <path d="M 186.366061 167.148891
-L 185.166061 169.548891
-L 183.966061 167.148891
-z
-" clip-path="url(#p92ca34039b)" style="fill: #151515; stroke: #151515; stroke-width: 0.7; stroke-linecap: round"/>
+   <g id="text_48">
+    <!-- $P,\ Q$ -->
+    <g style="fill: #151515" transform="translate(40.753939 204.616667)">
+     <text>
+      <tspan x="0" y="-0.46875" style="font-style: italic; font-size: 6.8px; font-family: 'STIXGeneral'; fill: #151515">P</tspan>
+      <tspan x="9.47871" y="-0.46875" style="font-style: italic; font-size: 6.8px; font-family: 'STIXGeneral'; fill: #151515">Q</tspan>
+      <tspan x="4.152863" y="-0.46875" style="font-size: 6.8px; font-family: 'STIXGeneral'; fill: #151515">,</tspan>
+     </text>
+    </g>
    </g>
-   <g id="patch_38">
-    <path d="M 194.584242 186.028485
-Q 194.584242 195.642879 194.584242 204.474649
-" clip-path="url(#p92ca34039b)" style="fill: none; stroke: #151515; stroke-width: 0.7; stroke-linecap: round"/>
-    <path d="M 195.784242 202.074649
-L 194.584242 204.474649
-L 193.384242 202.074649
+   <g id="patch_49">
+    <path d="M 14.853939 193.890909
+L 61.944848 193.890909
+L 61.944848 177.409091
+L 14.853939 177.409091
 z
-" clip-path="url(#p92ca34039b)" style="fill: #151515; stroke: #151515; stroke-width: 0.7; stroke-linecap: round"/>
+" clip-path="url(#p454f182c62)" style="fill: #ffffff; stroke: #151515; stroke-width: 0.7; stroke-linejoin: miter"/>
    </g>
-   <g id="patch_39">
-    <path d="M 200.86303 208.946061
-Q 207.926667 208.946061 214.207679 208.946061
-" clip-path="url(#p92ca34039b)" style="fill: none; stroke: #151515; stroke-width: 0.7; stroke-linecap: round"/>
-    <path d="M 211.807679 207.746061
-L 214.207679 208.946061
-L 211.807679 210.146061
+   <g id="patch_50">
+    <path d="M 76.85697 193.890909
+L 108.250909 193.890909
+L 108.250909 177.409091
+L 76.85697 177.409091
 z
-" clip-path="url(#p92ca34039b)" style="fill: #151515; stroke: #151515; stroke-width: 0.7; stroke-linecap: round"/>
+" clip-path="url(#p454f182c62)" style="fill: #ffffff; stroke: #151515; stroke-width: 0.7; stroke-linejoin: miter"/>
    </g>
-   <g id="patch_40">
-    <path d="M 214.990303 216.480606
-Q 207.926667 216.480606 201.645654 216.480606
-" clip-path="url(#p92ca34039b)" style="fill: none; stroke: #151515; stroke-width: 0.7; stroke-linecap: round"/>
-    <path d="M 204.045654 217.680606
-L 201.645654 216.480606
-L 204.045654 215.280606
+   <g id="patch_51">
+    <path d="M 123.16303 193.890909
+L 154.55697 193.890909
+L 154.55697 177.409091
+L 123.16303 177.409091
 z
-" clip-path="url(#p92ca34039b)" style="fill: #151515; stroke: #151515; stroke-width: 0.7; stroke-linecap: round"/>
+" clip-path="url(#p454f182c62)" style="fill: #ffffff; stroke: #151515; stroke-width: 0.7; stroke-linejoin: miter"/>
    </g>
-   <g id="patch_41">
-    <path d="M 175.747879 205.257273
-Q 175.747879 195.642879 175.747879 186.811109
-" clip-path="url(#p92ca34039b)" style="fill: none; stroke: #151515; stroke-width: 0.7; stroke-linecap: round"/>
-    <path d="M 174.547879 189.211109
-L 175.747879 186.811109
-L 176.947879 189.211109
+   <g id="patch_52">
+    <path d="M 169.469091 193.890909
+L 200.86303 193.890909
+L 200.86303 177.409091
+L 169.469091 177.409091
 z
-" clip-path="url(#p92ca34039b)" style="fill: #151515; stroke: #151515; stroke-width: 0.7; stroke-linecap: round"/>
+" clip-path="url(#p454f182c62)" style="fill: #ffffff; stroke: #151515; stroke-width: 0.7; stroke-linejoin: miter"/>
    </g>
-   <g id="patch_42">
-    <path d="M 169.469091 212.713333
-Q 114.137273 212.713333 59.588078 212.713333
-" clip-path="url(#p92ca34039b)" style="fill: none; stroke: #151515; stroke-width: 0.7; stroke-linecap: round"/>
-    <path d="M 61.988078 213.913333
-L 59.588078 212.713333
-L 61.988078 211.513333
+   <g id="patch_53">
+    <path d="M 169.469091 228.424242
+L 200.86303 228.424242
+L 200.86303 211.942424
+L 169.469091 211.942424
 z
-" clip-path="url(#p92ca34039b)" style="fill: #151515; stroke: #151515; stroke-width: 0.7; stroke-linecap: round"/>
+" clip-path="url(#p454f182c62)" style="fill: #ffffff; stroke: #151515; stroke-width: 0.7; stroke-linejoin: miter"/>
    </g>
-   <g id="patch_43">
-    <path d="M 92.553939 212.713333
-Q 92.553939 199.370909 92.553939 186.811109
-" clip-path="url(#p92ca34039b)" style="fill: none; stroke: #151515; stroke-width: 0.7; stroke-linecap: round"/>
-    <path d="M 91.353939 189.211109
-L 92.553939 186.811109
-L 93.753939 189.211109
+   <g id="patch_54">
+    <path d="M 17.993333 228.424242
+L 58.805455 228.424242
+L 58.805455 211.942424
+L 17.993333 211.942424
 z
-" clip-path="url(#p92ca34039b)" style="fill: #151515; stroke: #151515; stroke-width: 0.7; stroke-linecap: round"/>
+" clip-path="url(#p454f182c62)" style="fill: #ffffff; stroke: #151515; stroke-width: 0.7; stroke-linejoin: miter"/>
    </g>
-   <g id="patch_44">
-    <path d="M 38.399394 205.257273
-Q 38.399394 195.642879 38.399394 186.811109
-" clip-path="url(#p92ca34039b)" style="fill: none; stroke: #151515; stroke-width: 0.7; stroke-linecap: round"/>
-    <path d="M 37.199394 189.211109
-L 38.399394 186.811109
-L 39.599394 189.211109
+   <g id="text_49">
+    <text style="font-size: 6.9px; font-family: 'STIXGeneral'; fill: #151515" transform="translate(16.526394 183.97675)">Primary control</text>
+    <text style="font-size: 6.9px; font-family: 'STIXGeneral'; fill: #151515" transform="translate(17.268144 190.510727)">(Droop / VSM)</text>
+   </g>
+   <g id="text_50">
+    <text style="font-size: 6.9px; font-family: 'STIXGeneral'; fill: #151515" transform="translate(81.906916 183.97675)">Voltage</text>
+    <text style="font-size: 6.9px; font-family: 'STIXGeneral'; fill: #151515" transform="translate(82.800682 191.249242)">control</text>
+   </g>
+   <g id="text_51">
+    <text style="font-size: 6.9px; font-family: 'STIXGeneral'; fill: #151515" transform="translate(128.237773 184.655969)">Current</text>
+    <text style="font-size: 6.9px; font-family: 'STIXGeneral'; fill: #151515" transform="translate(129.659281 191.249242)">limiter</text>
+   </g>
+   <g id="text_52">
+    <text style="font-size: 6.9px; font-family: 'STIXGeneral'; fill: #151515" transform="translate(174.543834 184.655969)">Current</text>
+    <text style="font-size: 6.9px; font-family: 'STIXGeneral'; fill: #151515" transform="translate(175.412803 191.249242)">control</text>
+   </g>
+   <g id="text_53">
+    <text style="font-size: 6.9px; font-family: 'STIXGeneral'; text-anchor: middle; fill: #151515" x="185.166061" y="222.49106" transform="rotate(-0 185.166061 222.49106)">LCL filter</text>
+   </g>
+   <g id="text_54">
+    <text style="font-size: 6.9px; font-family: 'STIXGeneral'; fill: #151515" transform="translate(29.773855 219.141326)">Power</text>
+    <text style="font-size: 6.9px; font-family: 'STIXGeneral'; fill: #151515" transform="translate(23.260363 225.782576)">calculation</text>
+   </g>
+   <g id="patch_55">
+    <path d="M 61.944848 185.65
+Q 69.400909 185.65 76.074346 185.65
+" clip-path="url(#p454f182c62)" style="fill: none; stroke: #151515; stroke-width: 0.7; stroke-linecap: round"/>
+    <path d="M 73.674346 184.45
+L 76.074346 185.65
+L 73.674346 186.85
 z
-" clip-path="url(#p92ca34039b)" style="fill: #151515; stroke: #151515; stroke-width: 0.7; stroke-linecap: round"/>
+" clip-path="url(#p454f182c62)" style="fill: #151515; stroke: #151515; stroke-width: 0.7; stroke-linecap: round"/>
+   </g>
+   <g id="patch_56">
+    <path d="M 108.250909 185.65
+Q 115.70697 185.65 122.380407 185.65
+" clip-path="url(#p454f182c62)" style="fill: none; stroke: #151515; stroke-width: 0.7; stroke-linecap: round"/>
+    <path d="M 119.980407 184.45
+L 122.380407 185.65
+L 119.980407 186.85
+z
+" clip-path="url(#p454f182c62)" style="fill: #151515; stroke: #151515; stroke-width: 0.7; stroke-linecap: round"/>
+   </g>
+   <g id="patch_57">
+    <path d="M 154.55697 185.65
+Q 162.01303 185.65 168.686467 185.65
+" clip-path="url(#p454f182c62)" style="fill: none; stroke: #151515; stroke-width: 0.7; stroke-linecap: round"/>
+    <path d="M 166.286467 184.45
+L 168.686467 185.65
+L 166.286467 186.85
+z
+" clip-path="url(#p454f182c62)" style="fill: #151515; stroke: #151515; stroke-width: 0.7; stroke-linecap: round"/>
+   </g>
+   <g id="patch_58">
+    <path d="M 29.766061 169.95303
+Q 29.766061 173.681061 29.766061 176.626467
+" clip-path="url(#p454f182c62)" style="fill: none; stroke: #151515; stroke-width: 0.7; stroke-linecap: round"/>
+    <path d="M 30.966061 174.226467
+L 29.766061 176.626467
+L 28.566061 174.226467
+z
+" clip-path="url(#p454f182c62)" style="fill: #151515; stroke: #151515; stroke-width: 0.7; stroke-linecap: round"/>
+   </g>
+   <g id="patch_59">
+    <path d="M 185.166061 169.95303
+Q 185.166061 173.681061 185.166061 176.626467
+" clip-path="url(#p454f182c62)" style="fill: none; stroke: #151515; stroke-width: 0.7; stroke-linecap: round"/>
+    <path d="M 186.366061 174.226467
+L 185.166061 176.626467
+L 183.966061 174.226467
+z
+" clip-path="url(#p454f182c62)" style="fill: #151515; stroke: #151515; stroke-width: 0.7; stroke-linecap: round"/>
+   </g>
+   <g id="patch_60">
+    <path d="M 194.584242 193.890909
+Q 194.584242 202.916667 194.584242 211.1598
+" clip-path="url(#p454f182c62)" style="fill: none; stroke: #151515; stroke-width: 0.7; stroke-linecap: round"/>
+    <path d="M 195.784242 208.7598
+L 194.584242 211.1598
+L 193.384242 208.7598
+z
+" clip-path="url(#p454f182c62)" style="fill: #151515; stroke: #151515; stroke-width: 0.7; stroke-linecap: round"/>
+   </g>
+   <g id="patch_61">
+    <path d="M 200.86303 216.416061
+Q 207.926667 216.416061 214.207679 216.416061
+" clip-path="url(#p454f182c62)" style="fill: none; stroke: #151515; stroke-width: 0.7; stroke-linecap: round"/>
+    <path d="M 211.807679 215.216061
+L 214.207679 216.416061
+L 211.807679 217.616061
+z
+" clip-path="url(#p454f182c62)" style="fill: #151515; stroke: #151515; stroke-width: 0.7; stroke-linecap: round"/>
+   </g>
+   <g id="patch_62">
+    <path d="M 214.990303 223.950606
+Q 207.926667 223.950606 201.645654 223.950606
+" clip-path="url(#p454f182c62)" style="fill: none; stroke: #151515; stroke-width: 0.7; stroke-linecap: round"/>
+    <path d="M 204.045654 225.150606
+L 201.645654 223.950606
+L 204.045654 222.750606
+z
+" clip-path="url(#p454f182c62)" style="fill: #151515; stroke: #151515; stroke-width: 0.7; stroke-linecap: round"/>
+   </g>
+   <g id="patch_63">
+    <path d="M 175.747879 211.942424
+Q 175.747879 202.916667 175.747879 194.673533
+" clip-path="url(#p454f182c62)" style="fill: none; stroke: #151515; stroke-width: 0.7; stroke-linecap: round"/>
+    <path d="M 174.547879 197.073533
+L 175.747879 194.673533
+L 176.947879 197.073533
+z
+" clip-path="url(#p454f182c62)" style="fill: #151515; stroke: #151515; stroke-width: 0.7; stroke-linecap: round"/>
+   </g>
+   <g id="patch_64">
+    <path d="M 169.469091 220.183333
+Q 114.137273 220.183333 59.588078 220.183333
+" clip-path="url(#p454f182c62)" style="fill: none; stroke: #151515; stroke-width: 0.7; stroke-linecap: round"/>
+    <path d="M 61.988078 221.383333
+L 59.588078 220.183333
+L 61.988078 218.983333
+z
+" clip-path="url(#p454f182c62)" style="fill: #151515; stroke: #151515; stroke-width: 0.7; stroke-linecap: round"/>
+   </g>
+   <g id="patch_65">
+    <path d="M 92.553939 220.183333
+Q 92.553939 207.037121 92.553939 194.673533
+" clip-path="url(#p454f182c62)" style="fill: none; stroke: #151515; stroke-width: 0.7; stroke-linecap: round"/>
+    <path d="M 91.353939 197.073533
+L 92.553939 194.673533
+L 93.753939 197.073533
+z
+" clip-path="url(#p454f182c62)" style="fill: #151515; stroke: #151515; stroke-width: 0.7; stroke-linecap: round"/>
+   </g>
+   <g id="patch_66">
+    <path d="M 38.399394 211.942424
+Q 38.399394 202.916667 38.399394 194.673533
+" clip-path="url(#p454f182c62)" style="fill: none; stroke: #151515; stroke-width: 0.7; stroke-linecap: round"/>
+    <path d="M 37.199394 197.073533
+L 38.399394 194.673533
+L 39.599394 197.073533
+z
+" clip-path="url(#p454f182c62)" style="fill: #151515; stroke: #151515; stroke-width: 0.7; stroke-linecap: round"/>
    </g>
   </g>
-  <g id="patch_45">
-   <path d="M 6.84 227.024848
-L 246.24 227.024848
-L 246.24 147.96
-L 6.84 147.96
-L 6.84 227.024848
+  <g id="patch_67">
+   <path d="M 6.84 234.494848
+L 246.24 234.494848
+L 246.24 155.43
+L 6.84 155.43
+L 6.84 234.494848
 z
 " style="fill: none; stroke-dasharray: 1.95,1.3; stroke-dashoffset: 0; stroke: #666666; stroke-width: 0.65; stroke-linejoin: miter"/>
   </g>
-  <g id="patch_46">
-   <path d="M 84.96 136.4625
-Q 45.9 142.21125 6.84 147.96
+  <g id="patch_68">
+   <path d="M 89.91 143.865
+Q 48.375 149.6475 6.84 155.43
 " style="fill: none; stroke-dasharray: 1.8,1.2; stroke-dashoffset: 0; stroke: #777777; stroke-width: 0.6; stroke-linecap: round"/>
   </g>
-  <g id="patch_47">
-   <path d="M 100.08 136.4625
-Q 173.16 142.21125 246.24 147.96
+  <g id="patch_69">
+   <path d="M 105.75 143.865
+Q 175.995 149.6475 246.24 155.43
 " style="fill: none; stroke-dasharray: 1.8,1.2; stroke-dashoffset: 0; stroke: #777777; stroke-width: 0.6; stroke-linecap: round"/>
   </g>
-  <g id="text_44">
-   <g id="patch_48">
-    <path d="M 19.664 152.326
-L 58.122031 152.326
-L 58.122031 143.594
-L 19.664 143.594
+  <g id="text_55">
+   <g id="patch_70">
+    <path d="M 19.664 160.166
+L 58.122031 160.166
+L 58.122031 150.694
+L 19.664 150.694
 z
 " style="fill: #ffffff"/>
    </g>
-   <text style="font-size: 7.4px; font-family: 'STIXGeneral'; text-anchor: start" x="20.7" y="149.683969" transform="rotate(-0 20.7 149.683969)">GFM model</text>
+   <text style="font-size: 7.4px; font-family: 'STIXGeneral'; text-anchor: start" x="20.7" y="157.28" transform="rotate(-0 20.7 157.28)">GFM model</text>
   </g>
  </g>
  <defs>
-  <clipPath id="p0421ec8d89">
-   <rect x="1.8" y="1.8" width="249.48" height="136.08"/>
+  <clipPath id="p4318f291cf">
+   <rect x="1.8" y="1.8" width="249.48" height="143.55"/>
   </clipPath>
-  <clipPath id="p92ca34039b">
-   <rect x="9.36" y="152.28" width="233.1" height="73.304848"/>
+  <clipPath id="p454f182c62">
+   <rect x="9.36" y="159.75" width="233.1" height="73.304848"/>
   </clipPath>
  </defs>
 </svg>

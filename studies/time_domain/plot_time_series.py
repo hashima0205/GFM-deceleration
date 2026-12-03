@@ -1,4 +1,4 @@
-"""Redraw the paper's A/B/C time responses from saved observations."""
+"""Redraw the paper's Droop/VSM time responses from saved observations."""
 from pathlib import Path
 import argparse,csv,tomllib,tempfile
 from matplotlib.ticker import MultipleLocator
@@ -41,9 +41,9 @@ BUS_STYLES = {
 }
 REMOTE_BUSES = (2, 3, 7)
 CASE_STYLES = {
-    "A": ("#202020", "-"),
-    "B": ("#005d91", "--"),
-    "C": ("#9c4300", "-."),
+    "droop_fast": ("#202020", "-"),
+    "droop_slow": ("#005d91", "--"),
+    "vsm": ("#9c4300", "-."),
 }
 ANGLE_HEIGHT = 1.20
 AXES_BOTTOM = .28
@@ -95,8 +95,8 @@ def mean_angle_change(data):
 
 
 def phase_comparison(ax, rows, configs, data, stop):
-    setup_axis(ax, configs['C'], stop)
-    for case in ['A', 'B', 'C']:
+    setup_axis(ax, configs['vsm'], stop)
+    for case in ['droop_fast', 'droop_slow', 'vsm']:
         t = data[case].t_absolute_s.to_numpy()
         color, style = CASE_STYLES[case]
         ax.plot(t, mean_angle_change(data[case]), color=color, ls=style, lw=1.1,
@@ -157,7 +157,7 @@ def draw_columns(rows, configs, data, stop, output):
     height = 3 * panel_height + 2 * gap + bottom_margin + top_margin
     fig, axes = plt.subplots(3, 1, figsize=(COLUMN_WIDTH, height), sharex=True)
     for ax, field in zip(axes, ['U_pu', 'Ig_pu', 'Pcap_pu']):
-        electrical_panel(ax, field, configs['C'], data['C'], stop)
+        electrical_panel(ax, field, configs['vsm'], data['vsm'], stop)
     axes[-1].set_xlabel('Time / s')
     add_legend(axes[0])
     fig.subplots_adjust(left=.18, right=.995, bottom=bottom_margin/height,
@@ -170,7 +170,7 @@ def draw_wide(rows, configs, data, stop, output):
     phase_comparison(axes[0, 0], rows, configs, data, stop)
     for ax, field in zip([axes[0, 1], axes[1, 0], axes[1, 1]],
                          ['U_pu', 'Ig_pu', 'Pcap_pu']):
-        electrical_panel(ax, field, configs['C'], data['C'], stop)
+        electrical_panel(ax, field, configs['vsm'], data['vsm'], stop)
     for ax in axes[-1]:
         ax.set_xlabel('Time / s')
     add_legend(axes[0, 1])
@@ -186,12 +186,12 @@ def main():
     a = p.parse_args()
     with (Path(__file__).parent/'cases.csv').open() as f:
         cases = [row['case'] for row in csv.DictReader(f)]
-    if cases != ['A', 'B', 'C']:
-        raise ValueError('The paper layout expects cases A, B and C in that order')
+    if cases != ['droop_fast', 'droop_slow', 'vsm']:
+        raise ValueError('The paper layout expects droop_fast, droop_slow and vsm in that order')
     rows, configs, data = {}, {}, {}
     for case in cases:
         rows[case], configs[case] = case_info(case, a.data)
-    reference = configs['C']
+    reference = configs['vsm']
     stop = PLOT_STOP_S
     for case in cases:
         if any(configs[case][k] != reference[k] for k in ['fault_on', 'clearing']):

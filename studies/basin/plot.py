@@ -1,6 +1,7 @@
-"""Overlay two simulated fault paths on the archived Case C initial-state section."""
+"""Plot the computed rectangular basin section and optional fault trajectories."""
 import argparse
 from pathlib import Path
+import tomllib
 
 import matplotlib
 matplotlib.use("Agg")
@@ -11,34 +12,36 @@ from matplotlib.patches import Patch
 from matplotlib.ticker import MultipleLocator
 import numpy as np
 import pandas as pd
-from scipy.spatial import Delaunay
 
 HERE = Path(__file__).resolve().parent
-ROOTS = HERE / "data/roots.csv"
 OUTCOMES = {
-    "recovery": "#c3dfed",
-    "negative_running": "#f7d1ad",
-    "mixed": "#ecebe8",
+    "recovery": ("#c3dfed", "Recovery"),
+    "negative_running": ("#f7d1ad", "Negative running"),
+    "positive_running": ("#d6c8e6", "Positive running"),
+    "unresolved": ("#d9d9d9", "Unresolved"),
+    "numerical_failure": ("#efb4b4", "Numerical failure"),
 }
 COLORS = ["#006c79", "#962644"]
 VIEW = (-2.25, -0.2, -0.55, 0.08)
 
 
 def basin(ax, points):
-    xy = points[["angle_rad", "frequency_deviation_hz"]].to_numpy()
-    classes = points["classification"].to_numpy()
-    assert len(xy) == 376 and set(classes) == {"recovery", "negative_running"}
-    faces = Delaunay(xy / [2.05, 1.33]).simplices
-    labels = classes[faces]
-    mixed = np.any(labels != labels[:, :1], axis=1)
-    for name in ("recovery", "negative_running"):
-        ax.add_collection(PolyCollection(xy[faces[(~mixed) & (labels[:, 0] == name)]],
-                          color=OUTCOMES[name], edgecolors="face", linewidths=0.25))
-    ax.add_collection(PolyCollection(xy[faces[mixed]], facecolors=OUTCOMES["mixed"],
-                      edgecolors="#a3a39c", linewidths=0.18, hatch="////"))
+    """Color each cell by its own center simulation, with no triangulation/interpolation."""
+    if points.empty or points.duplicated(["angle_index", "frequency_index"]).any():
+        raise ValueError("Section must contain distinct grid cells")
+    unknown = set(points.classification) - OUTCOMES.keys()
+    if unknown:
+        raise ValueError(f"Unknown classifications: {sorted(unknown)}")
+    bounds = points[["angle_lower_rad", "angle_upper_rad", "frequency_lower_hz", "frequency_upper_hz"]].to_numpy()
+    if not np.isfinite(bounds).all() or (bounds[:, 0] >= bounds[:, 1]).any() or (bounds[:, 2] >= bounds[:, 3]).any():
+        raise ValueError("Invalid cell bounds")
+    vertices = [[(x0, y0), (x1, y0), (x1, y1), (x0, y1)] for x0, x1, y0, y1 in bounds]
+    colors = [OUTCOMES[label][0] for label in points.classification]
+    ax.add_collection(PolyCollection(vertices, facecolors=colors, edgecolors="none",
+                                    antialiaseds=False, rasterized=True))
 
 
-def trace_plot(ax, trace, color, marker, draw_fault=True):
+def trace_plot(ax, trace, color, marker, view, draw_fault=True):
     for stage, style in (("fault", "--"), ("post", "-")):
         if stage == "fault" and not draw_fault:
             continue
@@ -46,104 +49,110 @@ def trace_plot(ax, trace, color, marker, draw_fault=True):
         if stage == "post":
             part = part[part.t_post_s <= 30]
         ax.plot(part.theta_rad, part.df_Hz, color=color, ls=style, lw=1.7, zorder=4)
-        # Place post-fault arrows at distinct angles in this fixed view.
         if stage == "post":
-            x = part.theta_rad.to_numpy()
-            y = part.df_Hz.to_numpy()
+            x, y = part.theta_rad.to_numpy(), part.df_Hz.to_numpy()
             for level in (-0.97, -1.39, -1.96):
                 passed = np.flatnonzero((x[:-1] > level) & (x[1:] <= level))
                 if len(passed) == 0:
                     continue
                 i = int(passed[0])
-                screen_delta = ((x - x[i]) / 2.05)**2 + ((y - y[i]) / 1.33)**2
-                ends = np.flatnonzero((np.arange(len(x)) > i) & (screen_delta > 0.00065))
+                distance = ((x-x[i])/(view[1]-view[0]))**2 + ((y-y[i])/1.33)**2
+                ends = np.flatnonzero((np.arange(len(x)) > i) & (distance > .00065))
                 if len(ends) == 0:
                     continue
                 j = int(ends[0])
-                if VIEW[0] < x[j] < VIEW[1] and VIEW[2] < y[j] < VIEW[3]:
+                if view[0] < x[j] < view[1] and view[2] < y[j] < view[3]:
                     ax.annotate("", xy=(x[j], y[j]), xytext=(x[i], y[i]),
                                 arrowprops={"arrowstyle": "-|>", "color": color,
                                             "lw": 1.25, "mutation_scale": 10}, zorder=5)
     clearing = trace.loc[trace.stage.eq("post")].iloc[0]
     ax.scatter(clearing.theta_rad, clearing.df_Hz, s=34, marker=marker,
                facecolor="white", edgecolor=color, linewidth=1.25, zorder=7)
+    ax.annotate(rf"$T_\mathrm{{f}}={clearing.duration_s:.2f}\,\mathrm{{s}}$",
+                xy=(clearing.theta_rad, clearing.df_Hz), xytext=(-5, 10),
+                textcoords="offset points", ha="right", color=color, fontsize=9)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("recover", nargs="?", default=HERE/"data/recovery.csv")
-    parser.add_argument("rotate", nargs="?", default=HERE/"data/negative_rotation.csv")
-    parser.add_argument("output", nargs="?", type=Path, default=HERE/"figures/vsm_basin_fault_duration", help="Output path without a file extension")
-    parser.add_argument("--states", type=Path, default=HERE/"data/points.csv", help="Case C initial-state classification CSV")
+    parser.add_argument("--case", default="vsm")
+    parser.add_argument("--data", type=Path, default=HERE/"data", help="Parent directory containing the case folder")
+    parser.add_argument("--figures", type=Path, default=HERE/"figures")
     args = parser.parse_args()
-    for path in [args.states,args.recover,args.rotate]:
-        if not Path(path).is_file():
-            parser.error("Missing publication CSVs. Run: python studies/basin/import_data.py ARCHIVE. The saved PDF/PNG is available in studies/basin/figures/; the old 43-point section is not a substitute.")
-    points = pd.read_csv(args.states).query("case == 'C'")
-    recover, rotate = [pd.read_csv(path) for path in (args.recover, args.rotate)]
-    plt.rcParams.update({"font.size": 9, "pdf.fonttype": 42, "hatch.linewidth": 0.4,
+    directory = args.data/args.case
+    required = [directory/name for name in ("section.csv", "roots.csv", "run_record.toml")]
+    if any(not path.is_file() for path in required):
+        parser.error("Missing computed grid data. Run Julia studies/basin/compute_basin.jl first (see the study README).")
+    points, roots = [pd.read_csv(path) for path in required[:2]]
+    with required[2].open("rb") as stream:
+        settings = tomllib.load(stream)["options"]["effective_settings"]
+    grid = settings["grid"]
+    view = (grid["angle_min_rad"], grid["angle_max_rad"], grid["frequency_min_hz"], grid["frequency_max_hz"])
+    expected = grid["angle_cells"]*grid["frequency_cells"]
+    if len(points) > expected:
+        raise ValueError("More cells than specified in the run record")
+    partial = len(points) < expected
+    print(f"Grid: {len(points)}/{expected} cells; outcomes: {points.classification.value_counts().to_dict()}")
+    if partial:
+        print("Incomplete calculation: uncomputed cells remain white.")
+    traces = []
+    summary = directory/"trajectories.csv"
+    if summary.is_file():
+        for row in pd.read_csv(summary).sort_values("duration_s", ascending=False).itertuples():
+            if row.retcode != "Success":
+                raise ValueError(f"Failed fault trajectory: {row.filename}")
+            frame = pd.read_csv(directory/row.filename)
+            if set(frame.stage) != {"fault", "post"}:
+                raise ValueError(f"Incomplete fault trajectory: {row.filename}")
+            traces.append(frame)
+    else:
+        print("No trajectories.csv: drawing the basin section and equilibria only.")
+    plt.rcParams.update({"font.size": 9, "pdf.fonttype": 42,
                          "axes.spines.top": False, "axes.spines.right": False})
     fig, ax = plt.subplots(figsize=(6.5, 4.85))
-    fig.subplots_adjust(bottom=.25, left=.13, right=.975, top=.89)
+    fig.subplots_adjust(bottom=.15, left=.13, right=.975, top=.975)
     basin(ax, points)
-    roots = pd.read_csv(ROOTS)
-    stable = roots.query("kind == 'stable'").iloc[0]
-    saddle = roots.query("kind == 'saddle'").iloc[0]
-    ax.scatter(stable.remote_angle_rad, stable.remote_df_Hz, marker="*", s=118,
-               facecolor="#ffd859", edgecolor="#292620", linewidth=.95, zorder=8)
-    ax.scatter(saddle.remote_angle_rad, saddle.remote_df_Hz, marker="X", s=42,
-               facecolor="#47483f", edgecolor="white", linewidth=.4, zorder=7)
-    first = recover.iloc[0]
-    assert np.allclose([first.theta_rad,first.df_Hz],rotate.iloc[0][["theta_rad","df_Hz"]].astype(float))
-    ax.scatter(first.theta_rad, first.df_Hz, s=44, marker="^",
-               c="#292620", edgecolor="white", linewidth=.6, zorder=8)
-    shared_fault = recover.iloc[0].fault_G_pu == rotate.iloc[0].fault_G_pu
-    for frame, color, marker in zip((recover,rotate),COLORS,("o","s")):
+    for stage, marker, color, size in (("pre", "^", "#292620", 44), ("post", "*", "#ffd859", 118)):
+        root = roots.loc[roots.stage.eq(stage)].iloc[0]
+        ax.scatter(root.angle_rad, root.frequency_deviation_hz, marker=marker, s=size,
+                   facecolor=color, edgecolor="#292620" if stage == "post" else "white", linewidth=.8, zorder=8)
+    shared_fault = bool(traces) and len({float(frame.iloc[0].fault_G_pu) for frame in traces}) == 1
+    cutoff = min((float(frame.iloc[0].duration_s) for frame in traces), default=0)
+    for i, frame in enumerate(traces):
+        color, marker = COLORS[i % len(COLORS)], ("o", "s")[i % 2]
         if shared_fault:
-            part = frame.loc[frame.stage.eq("fault"),["t_post_s","theta_rad","df_Hz"]]
-            elapsed = part.t_post_s + frame.iloc[0].duration_s
-            cutoff = min(recover.iloc[0].duration_s,rotate.iloc[0].duration_s)
-            remaining = part[elapsed >= cutoff - 1e-11]
-            ax.plot(remaining.theta_rad,remaining.df_Hz,ls="--",lw=1.7,color=color,zorder=4)
-        trace_plot(ax,frame,color,marker,draw_fault=not shared_fault)
+            part = frame.loc[frame.stage.eq("fault")]
+            remaining = part[part.t_post_s + frame.iloc[0].duration_s >= cutoff - 1e-11]
+            ax.plot(remaining.theta_rad, remaining.df_Hz, ls="--", lw=1.7, color=color, zorder=4)
+        trace_plot(ax, frame, color, marker, view, draw_fault=not shared_fault)
     if shared_fault:
-        short = min((recover,rotate),key=lambda d: d.iloc[0].duration_s)
-        segment = short[short.stage.eq("fault")]
-        ax.plot(segment.theta_rad,segment.df_Hz,ls="--",lw=1.7,color="#545354",zorder=4)
-    ax.set(xlim=VIEW[:2], ylim=VIEW[2:], xlabel="Mean internal angle relative to Bus 6 [rad]",
+        short = min(traces, key=lambda frame: frame.iloc[0].duration_s)
+        part = short[short.stage.eq("fault")]
+        ax.plot(part.theta_rad, part.df_Hz, ls="--", lw=1.7, color="#545354", zorder=4)
+    ax.set(xlim=view[:2], ylim=view[2:], xlabel="Mean internal angle relative to Bus 6 [rad]",
            ylabel="Mean frequency deviation [Hz]")
-    ax.yaxis.set_major_locator(MultipleLocator(0.1))
+    ax.yaxis.set_major_locator(MultipleLocator(.1))
     ax.grid(alpha=.18, color="#505051")
-    ax.set_title("Case C  |  VSM recovery and negative rotation",loc="left",fontsize=13, pad=10)
-    paths = []
-    for frame, color, marker, name in zip((recover,rotate),COLORS,("o","s"),("Recovery","Negative rotation")):
-        r = frame.iloc[0]
-        paths.append(Line2D([],[],color=color,marker=marker,markerfacecolor="white",
-                     label=rf"{name}  ($T_f={r.duration_s:.3f}$ s, $G_f={r.fault_G_pu:g}$ pu)"))
-    ax.legend(handles=paths,loc="lower right",facecolor="white",framealpha=.95,
-              edgecolor="#d7d5d2",fontsize=9)
-    semantics = [
-        Patch(facecolor=OUTCOMES["recovery"],label="Recovery"),
-        Patch(facecolor=OUTCOMES["negative_running"],label="Negative running"),
-        Patch(facecolor=OUTCOMES["mixed"],edgecolor="#a3a39c",hatch="////",label="Mixed vertices"),
-        Line2D([],[],color="#555555",ls="--",label="Fault-on path"),
-        Line2D([],[],color="#555555",ls="-",label="Post-fault path"),
-        Line2D([],[],marker="^",ls="",color="#292620",label="Pre-fault point"),
-        Line2D([],[],marker="*",ls="",mfc="#ffd859",mec="#292620",ms=10,label="Stable equilibrium"),
-        Line2D([],[],marker="X",ls="",color="#47483f",label="Saddle projection"),
-    ]
-    fig.legend(handles=semantics,ncol=4,loc="lower center",frameon=False,
-               bbox_to_anchor=(.53,.056),fontsize=8.0,columnspacing=1.0)
-    fig.text(.53,.033,"Markers on paths indicate clearing. Background: 376 initial states, classified at 1,000 s.",
-             ha="center",fontsize=7.8)
-    fig.text(.53,.009,"Curves are projections of full-state trajectories. Coordinates are means over buses 2, 3 and 7.",
-             ha="center",fontsize=7.8)
-    destination=args.output.resolve()
-    for protected in [HERE/'data']:
-        if destination.is_relative_to(protected.resolve()):raise ValueError('Figure output cannot replace numerical data')
-    args.output.parent.mkdir(parents=True, exist_ok=True)
-    for suffix in (".png",".pdf"):
-        fig.savefig(str(args.output)+suffix,dpi=350,bbox_inches="tight",pad_inches=.09)
+    semantics = [Patch(facecolor=color, label=label) for key, (color, label) in OUTCOMES.items()
+                 if key in set(points.classification)]
+    if partial:
+        semantics.append(Patch(facecolor="white", edgecolor="#777777", label="Uncomputed"))
+    if traces:
+        semantics += [Line2D([], [], color="#555555", ls="--", label="Fault-on path"),
+                      Line2D([], [], color="#555555", label="Post-fault path")]
+    semantics += [Line2D([], [], marker="^", ls="", color="#292620", label="Pre-fault equilibrium"),
+                  Line2D([], [], marker="*", ls="", mfc="#ffd859", mec="#292620", ms=10, label="Post-fault equilibrium")]
+    ax.legend(handles=semantics, ncol=3, loc="lower center", frameon=True,
+              facecolor="white", framealpha=1, edgecolor="#d7d5d2",
+              bbox_to_anchor=(.5, .015), fontsize=8, columnspacing=1)
+    destination = args.figures.resolve()
+    protected = [HERE/"data", args.data.resolve()]
+    if any(destination.is_relative_to(path.resolve()) for path in protected):
+        raise ValueError("Figure output cannot replace numerical data")
+    destination.mkdir(parents=True, exist_ok=True)
+    name = "vsm_basin_grid" if args.case == "vsm" else f"basin_{args.case}_grid"
+    for suffix in ("png", "pdf"):
+        fig.savefig(destination/f"{name}.{suffix}", dpi=350, bbox_inches="tight", pad_inches=.09)
     plt.close(fig)
 
 

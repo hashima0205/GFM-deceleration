@@ -1,5 +1,5 @@
 include(joinpath(@__DIR__,"../../models/simulation.jl"))
-include(joinpath(@__DIR__,"../io.jl"))
+include(joinpath(@__DIR__,"../study_io.jl"))
 function compute_case(row;strict=false,horizon=nothing,save=true,output=joinpath(ROOT,"studies/time_domain/data"))
  c=load_config(joinpath(ROOT,"models/parameters.toml"),row)
  tag=row["case"];dir=joinpath(output,tag)
@@ -78,14 +78,14 @@ function run_case(row;strict=false,horizon=nothing,save=true,output=joinpath(ROO
 end
 
 function main()
-    selection=["A","B","C"];output=joinpath(@__DIR__,"data");horizon=nothing;strict=false;i=1
+    selection=["droop_fast","droop_slow","vsm"];output=joinpath(@__DIR__,"data");horizon=nothing;strict=false;i=1
     while i<=length(ARGS)
         a=ARGS[i]
         if a=="--strict";strict=true
         elseif a=="--case";i+=1;selection=split(ARGS[i],',')
         elseif a=="--data";i+=1;output=abspath(ARGS[i])
         elseif a=="--horizon";i+=1;horizon=parse(Float64,ARGS[i]);horizon>0 || error("Horizon must be positive")
-        else;error("Unknown argument $a; use --case A,B,C, --strict, --horizon, --data")
+        else;error("Unknown argument $a; use --case droop_fast,droop_slow,vsm, --strict, --horizon, --data")
         end
         i+=1
     end

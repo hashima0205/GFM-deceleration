@@ -1,49 +1,56 @@
 # VSM basin section and fault-duration comparison
 
-This study corresponds to the paper's single VSM Case C phase-plane figure. With `Gf = 20 pu`, a 0.15 s fault produces negative rotation and a 0.50 s fault is followed by recovery. The background is a prescribed initial-state section with 376 sampled points classified over 1000 s.
+`compute_basin.jl` generates a regular grid, computes the pre/post-fault equilibria from the current model parameters, and simulates each grid cell's center. `plot.py` colors each cell by that calculation and overlays the physical fault trajectories. No external point archive or saved time-domain results are needed.
 
-- `settings.toml`: case, two fault durations, conductance, horizon and solver policy.
-- `run.jl`: recompute section classifications and/or physical fault trajectories.
-- `plot.py`: redraw the paper figure from the point and trajectory CSVs.
-- `import_data.py`: import just the required data from the author's ZIP/extracted archive.
-- `data/`: equilibrium/saddle projections and, after import, the point/trajectory CSVs.
-- `figures/`: the supplied paper [PDF](figures/vsm_basin_fault_duration.pdf) and [PNG](figures/vsm_basin_fault_duration.png).
+- `settings.toml`: grid bounds/counts, fault durations, observation horizons and classification thresholds.
+- `compute_basin.jl`: equilibrium calculation, grid generation, cell classification and fault trajectories.
+- `plot.py`: computed cells and trajectories to PDF/PNG, without triangulation or color interpolation.
+- `data/<case>/`: new numerical results and the effective configuration used for each run.
+- `figures/`: figures. New grid figures use the name `vsm_basin_grid`; the existing manuscript figure is retained separately.
 
-## Current data status
+## Compute and plot
 
-The required `case_C_basin_two_trajectories.zip` is **not included yet**. Its 376-point background and two archived trajectory CSVs cannot be reconstructed from the supplied PNG/PDF. The old coarse 43-point section has been removed from this publication tree and is not presented as the paper's dataset.
-
-After obtaining the archive, import it once:
+Run from the repository root after the environment setup in the top-level README:
 
 ```bash
-python studies/basin/import_data.py /path/to/case_C_basin_two_trajectories.zip
+OPENBLAS_NUM_THREADS=1 JULIA_NUM_THREADS=8 julia +1.12.5 --project=. studies/basin/compute_basin.jl
 python studies/basin/plot.py
 ```
 
-The importer also accepts an extracted directory. It checks the expected columns, Case C point count and fault settings, and records hashes. Once these CSVs are imported and committed, replotting needs no external archive or Julia simulation.
+The default is VSM (`vsm`), a 41 × 21 grid (861 simulations), and fault trajectories of 0.15 s and 0.50 s. The grid covers −2.25 to −0.20 rad and −0.55 to 0.08 Hz. Its bounds are cell edges; the simulated points are cell centers. Each cell's single sampled outcome represents its full area, not a verification of all states inside it.
 
-## Recompute
+All cells are first simulated for 30 s. Only unresolved cells continue from the same final state to 60 s. Classification after extension uses the complete 0–60 s history. Fault trajectories use the same horizon policy and are plotted through 30 s after clearing. A run prints progress and elapsed wall time. `runtime_s` in the cell/trajectory CSVs provides timing for subsequent resolution choices; it is not total wall time for a threaded batch.
 
-```bash
-# Physical trajectories can be recomputed without the missing point archive.
-OPENBLAS_NUM_THREADS=1 julia +1.12.5 --project=. studies/basin/run.jl --mode trajectories
-
-# Recompute classifications at the imported 376 points and both trajectories.
-OPENBLAS_NUM_THREADS=1 JULIA_NUM_THREADS=8 julia +1.12.5 --project=. studies/basin/run.jl
-```
-
-`--case A,B,C` permits additional control cases without adding study directories. Section computation requires a point CSV with `case`, `angle_rad`, and `frequency_deviation_hz` columns containing the chosen cases. Use `--points FILE` for a new sampling design, `--mode section` or `--mode trajectories` to run only one task, and `--data DIR` for another run. `--horizon` and `--limit` support short execution checks; their outputs are not publication classifications.
-
-Each case writes a single section CSV, two trajectory CSVs and a summary under `data/<case>/`. Existing case directories are preserved; use `--data DIR` for another run. Initial/final states are retained in the section table. The plot entry is the paper's Case C renderer. To redraw newly computed paths with the imported background:
+For an initial coarse calculation, without replacing other results:
 
 ```bash
-python studies/basin/plot.py studies/basin/data/C/C_duration_0.5.csv studies/basin/data/C/C_duration_0.15.csv studies/basin/figures/vsm_basin_fault_duration --states studies/basin/data/points.csv
+OPENBLAS_NUM_THREADS=1 JULIA_NUM_THREADS=8 julia +1.12.5 --project=. studies/basin/compute_basin.jl --nx 15 --ny 9 --data /tmp/gfm-basin-coarse
+python studies/basin/plot.py --data /tmp/gfm-basin-coarse --figures /tmp/gfm-basin-coarse-figures
 ```
 
-## Section definition and interpretation
+`--nx` and `--ny` override the angle/frequency cell counts. Set physical bounds in `settings.toml`. `--horizon` and `--max-horizon` override the initial and extended observation times; require `0 < horizon <= max-horizon`. Equal horizons disable extension. `--case droop_fast,droop_slow,vsm` selects control cases. `--mode section` calculates only the grid; `--mode trajectories` calculates only the fault paths. The plotter can draw a section without trajectories; use the default `all` mode for the combined figure.
 
-Only the internal angles and frequency coordinates of GFMs at buses 2/3/7 are changed from the post-fault equilibrium. Their angle offsets are preserved. Electrical states, PI states, Q-filter states, Bus 1 and VSM washout states retain equilibrium values initially. Network voltages are reconstructed algebraically. All differential states then evolve.
+Existing nonempty case directories are never overwritten: use a new `--data` directory for each experiment. The plotter accepts the same parent `--data` directory and one `--case`. Plots replace only their matching grid PNG/PDF in `--figures`. The old manuscript PNG/PDF/SVG is not changed by this workflow.
 
-Coordinates are arithmetic means of unwrapped internal angles relative to Bus 6 and frequency deviations from 60 Hz. Fault trajectories are projections of full-state evolutions, generally outside the initial-state section. A background color at a projected clearing state does not predict its outcome. Triangle interiors are not verified by vertex classifications; finite-time rotation is not a proof of a stable rotating attractor.
+## Saved results
 
-The saved roots are from the same Case C post-fault model; the full equilibrium states are shared with the time-domain study. The imported archive identifies the new section and trajectories; archived figures originated from upstream `GFM-negative-rotation` commit `08448ac`.
+Each `data/<case>/` contains:
+
+- `run_record.toml`: current physical parameters, control case and effective settings, including command-line overrides.
+- `pre_root.csv`, `post_root.csv`, `roots.csv`: full equilibrium states, their projected coordinates, residuals and largest real eigenvalues. Both roots must be stable.
+- `section.csv`: grid indices, centers, cell edges, classification, actual observation time, extension flag, solver status, runtime, individual GFM labels and full initial/final states.
+- `trajectory_<duration>.csv`, `trajectories.csv`: fault/post-fault projections and per-trajectory classification/timing.
+
+Completed cells are flushed during calculation. On successful completion, the section is sorted in grid order. An interrupted batch may leave a partial CSV; the plotter reports missing cells and shows them in white. Such a partial plot is an exploratory result.
+
+## Section and classification
+
+Only the internal angles and frequency coordinates of GFMs at buses 2/3/7 are changed from the post-fault equilibrium. Their angle offsets are preserved. All electrical, controller and other GFM states start at that equilibrium. Network voltages are reconstructed algebraically; all differential states then evolve. Plot coordinates are arithmetic means of the remote group's unwrapped internal angles relative to Bus 6 and frequency deviations from 60 Hz.
+
+Recovery requires all GFMs to satisfy the final phase-error, tail frequency and tail phase-width thresholds. Phase error is measured modulo 2π, so recovery after a phase slip is included. Persistent negative/positive rotation requires a net shift exceeding two turns and rotation in the same direction in all three tail windows, plus a minimum tail-average rotation rate. A rotating individual GFM is sufficient for the corresponding group label. Otherwise the point is unresolved. Solver failures have a separate label. The thresholds are explicit in `settings.toml`; an unresolved point is never silently assigned to either basin.
+
+The grid uses blue for recovery and orange for negative running. Positive running, unresolved and numerical failures have separate colors/legend entries if present. There is no Mixed-triangle band. These are finite-time classifications, not proofs of asymptotic attraction. In particular, the physical fault trajectories are projections of full-state motions outside this prescribed initial-state section: the background color beneath a clearing marker does not determine that trajectory's outcome.
+
+## Preserved earlier data and figure
+
+The existing `vsm_basin_fault_duration` PNG/PDF/SVG and `data/roots.csv` are retained. That figure uses the earlier network parameters and the supplied 376-point background; its point/trajectory CSV archive has not yet been supplied here. It is not the output of the new grid calculation. `import_data.py` is also retained as the optional helper that extracts those old CSVs from a local ZIP/directory; it does not download anything and is not used by the grid workflow. The new plotter reads `data/<case>/` only.
