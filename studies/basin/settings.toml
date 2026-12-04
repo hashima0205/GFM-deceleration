@@ -26,3 +26,16 @@ running_tail_start = 0.4
 running_windows = 3
 running_window_turns = 0.2
 running_rate_turns_per_s = 0.0001
+
+# Manuscript case on the full grid. The bounds and classification come from above.
+[paper]
+case = "vsm"
+fault_durations_s = [0.10, 0.40]
+
+[paper.grid]
+angle_cells = 123
+frequency_cells = 63
+
+[paper.physical]
+L3_admittance_pu = 1.19
+load_G_pu = 2.605
