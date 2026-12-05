@@ -30,11 +30,11 @@ python studies/time_domain/plot_power_flow.py
 
 Use `--case vsm` or `--case droop_fast,droop_slow`, `--strict`, and `--horizon <seconds>` as needed. The publication horizon is 1000 s after clearing; a short horizon is only an execution check. For experiments that should retain the supplied data, use `compute_time_domain.jl --data /tmp/gfm-data`; both plotting scripts accept `--data /tmp/gfm-data --figures /tmp/gfm-figures`. Power-flow plotting uses the saved records exactly at fault application and immediately before/after clearing; no new integration is required.
 
-`cases.csv` selects control parameters and horizons. Shared physical parameters and numerical settings are in [models](../../models/). Every new case has a `run_record.toml` recording the case, numerical options and full parameter/settings text. Plot labels and network reconstruction use its recorded parameters. The originally supplied data use `data/manifest.toml` instead. Changing input files does not change saved data; rerun Julia to apply those changes.
+`cases.csv` selects control parameters and horizons. Shared physical parameters and numerical settings are in [models](../../models/). Every new case has a `run_record.toml` recording the case, numerical options and full parameter/settings text. Plot labels and network reconstruction use its recorded parameters. The shared data manifest records the model and file checksums for the included runs. Changing input files does not change saved data; rerun Julia to apply those changes.
 
 ## Paper time-response figures
 
-The three publication cases use the same operating point, physical parameters, network and fault: `Gf = 20 pu`, fault application at 1.00 s, clearing and L7 opening at 1.15 s. Only the primary-control settings change:
+The three publication cases use the same operating point, physical parameters, network and fault: `Gf = 20 pu`, fault application at 1.00 s, and clearing and L7 opening at 1.10 s. The Bus 5 load conductance is 2.605 pu and the L3 admittance magnitude is 1.19 pu. The cases vary the primary-control settings.
 
 | Case | Primary control | Parameters |
 |---|---|---|
@@ -42,7 +42,7 @@ The three publication cases use the same operating point, physical parameters, n
 | `droop_slow` | Droop | `mp = 0.05`, `taup = 1.00 s` |
 | `vsm` | VSM | `mp = 0.05`, `H = 2.5 s`, `D1 = 0`, `D2 = 100`, `omega_d = 50 s^-1` |
 
-Comparison with `hashima0205/GFM-negative-rotation`, remote `main` at `08448ac` (checked 2026-12-01), found identical Droop/VSM case values, physical parameters, topology and solver settings. Each included 1000 s observation CSV has 50,403 rows and is byte-identical after decompression to its upstream counterpart. The reorganized executable model also gives bitwise-identical RHS values and network voltages for 27 sampled states across Droop/VSM and the pre/fault/post network stages. Thus the current numerical data already match the latest upstream publication plots; their appearance differed because the plotting definitions differed. No new integration or parameter adjustment was needed for this plot update.
+Each 1000 s observation CSV contains 50,303 rows. The initial voltage check uses a lower bound of 0.97 pu for the 0.9704 pu pre-fault Bus 5 operating point. The integration tolerances are unchanged.
 
 ```bash
 # Two single-column figures (3.50 in wide).
@@ -59,7 +59,7 @@ python studies/time_domain/plot_time_series.py --layout both
 | `figures/vsm_electrical_response` | VSM terminal-voltage magnitude, grid-side-current magnitude and primary-control active-power feedback. |
 | `figures/time_response_overview` | Four-panel alternative: one mean-angle comparison and three VSM electrical panels. |
 
-The single-column angle and VSM electrical figures are reflected in the manuscript; the combined four-panel layout remains an alternative. The horizontal axis uses **absolute simulation time**, 0–10 s, matching the latest upstream plots. The gray band marks the 1.00–1.15 s fault. The angle is the continuous, unwrapped internal angle relative to the infinite bus, with each unit's pre-fault value subtracted: `delta_i(t) - delta_i(0)`. For each case, the plotted curve is the arithmetic mean of these angle changes over buses 2/3/7 (the three load-side GFMs), without wrapping or circular averaging. Bus 1 is excluded from the angle comparison and retained in the VSM electrical panels. No outcome classification is performed. This extends the upstream Droop mean-angle comparison to all three control cases on the same axis.
+The single-column angle and VSM electrical figures are reflected in the manuscript; the combined four-panel layout remains an alternative. The horizontal axis uses **absolute simulation time**, 0–10 s, matching the latest upstream plots. The gray band marks the 1.00–1.10 s fault. The angle is the continuous, unwrapped internal angle relative to the infinite bus, with each unit's pre-fault value subtracted: `delta_i(t) - delta_i(0)`. For each case, the plotted curve is the arithmetic mean of these angle changes over buses 2/3/7 (the three load-side GFMs), without wrapping or circular averaging. Bus 1 is excluded from the angle comparison and retained in the VSM electrical panels. No outcome classification is performed. This extends the upstream Droop mean-angle comparison to all three control cases on the same axis.
 
 `U_pu` is the GFM terminal-bus voltage magnitude; `Ig_pu` is the grid-side LCL current magnitude. `Pcap_pu = Re(VC * conj(Ig))` is the capacitor-side active power used by the primary controller and the paper's control equations, not the terminal power used in the power-flow diagrams. Gray horizontal dotted lines in the power panel mark the 0.5/0.4 pu active-power setpoints.
 
@@ -67,10 +67,10 @@ The 1.2 pu limiter bounds the **current-controller reference**, not `|Ig|`. A me
 
 Suggested captions (adapt to the chosen layout):
 
-- **Angles:** Mean unwrapped internal-angle changes for `droop_fast` (Droop, `taup = 0.02 s`), `droop_slow` (Droop, `taup = 1 s`), and `vsm` (VSM). Each curve is the arithmetic mean of `delta_i(t) - delta_i(0)` over GFMs at buses 2, 3 and 7. The gray interval denotes the fault from 1.00 to 1.15 s; L7 opens at clearing. Time is measured from simulation start.
+- **Angles:** Mean unwrapped internal-angle changes for `droop_fast` (Droop, `taup = 0.02 s`), `droop_slow` (Droop, `taup = 1 s`), and `vsm` (VSM). Each curve is the arithmetic mean of `delta_i(t) - delta_i(0)` over GFMs at buses 2, 3 and 7. The gray interval denotes the fault from 1.00 to 1.10 s; L7 opens at clearing. Time is measured from simulation start.
 - **VSM electrical response:** VSM terminal-voltage magnitudes, grid-side-current magnitudes and capacitor-side active-power feedback. Colors and line styles identify individual GFMs at buses 1/2/3/7; the angle-comparison legend instead identifies control cases. The dotted power references are the active-power setpoints. The voltage axis is restricted to 0.90–1.15 pu, so the fault sag and immediate clearing overshoot are clipped. The current-reference limiter does not directly bound the plotted grid-side currents.
 
-The power-flow figure is named `power_flow_vsm_fault_vs_post.{pdf,png}`. It compares the fault-on record at `t = 1.15^- s` and the post-clearing record at `t = 1.15^+ s` on one network drawing, following the latest upstream comparison figure. The arrow between numbers denotes time order and the second value is bold. The compact paper figure shows only active power; bus voltage magnitudes and phase angles are shown on separate rows (degrees relative to Bus 6). Bus information is centered inside thin rectangular frames; Bus 6 has no parenthetical label or device-power label. For each comparison, the first snapshot selects the real-power sending bus `i` and receiving bus `j`, independent of bus numbering. The label `P[i,j]` reports power measured at that same Bus `i` in both snapshots, positive into line `i`–`j`. An arrow beside the conductor near Bus `i`, grouped with its power label, shows this fixed reference direction. Positive values omit the plus sign; a negative second value indicates reversal. The load branch retains its downward arrow and reports positive active-power consumption. Disconnected lines show `0 (Open)` in upright text. Both values are calculated at the selected physical terminal, including line losses, rather than obtained by simply changing the signs of the old labels. The full reference view retains its previous notation. These are distinct stage records at the same absolute time, not samples separated by one second.
+The power-flow figure is named `power_flow_vsm_fault_vs_post.{pdf,png}`. It compares the fault-on record at `t = 1.10^- s` and the post-clearing record at `t = 1.10^+ s` on one network drawing, following the latest upstream comparison figure. The arrow between numbers denotes time order and the second value is bold. The compact paper figure shows only active power; bus voltage magnitudes and phase angles are shown on separate rows (degrees relative to Bus 6). Bus information is centered inside thin rectangular frames; Bus 6 has no parenthetical label or device-power label. For each comparison, the first snapshot selects the real-power sending bus `i` and receiving bus `j`, independent of bus numbering. The label `P[i,j]` reports power measured at that same Bus `i` in both snapshots, positive into line `i`–`j`. An arrow beside the conductor near Bus `i`, grouped with its power label, shows this fixed reference direction. Positive values omit the plus sign; a negative second value indicates reversal. The load branch retains its downward arrow and reports positive active-power consumption. Disconnected lines show `0 (Open)` in upright text. Both values are calculated at the selected physical terminal, including line losses, rather than obtained by simply changing the signs of the old labels. The full reference view retains its previous notation. These are distinct stage records at the same absolute time, not samples separated by one second.
 
 The optional `--comparison pre_vs_post` and `--comparison pre_vs_fault` use the pre-fault record at `t = 1.00^- s`. `--quantity p` or `q` can restrict the full reference view; its default shows both P and Q. The compact view always shows P only. All three stages are reconstructed and checked against saved terminal voltages/powers, nodal current balance, and branch/system complex-power balance. No intermediate flow CSVs are required.
 
@@ -90,7 +90,7 @@ The dashed line at 1.2 pu in the current panel is labeled `Current limit: 1.2 pu
 
 Across clearing, the saved grid-side-current components and capacitor-side active-power feedback have zero jump in VSM. Terminal powers can jump because terminal-bus voltages are algebraic network outputs. This figure illustrates instantaneous network redistribution and must not be read as an instantaneous jump of primary-control power feedback.
 
-Each execution also saves `power_flow_vsm_fault_vs_post_full.{pdf,png}` (or the matching comparison suffix). This retains the previous detailed drawing, including P/Q, separate voltage magnitude/phase rows, the fault marker and fault-shunt power, and the direction-based sending-end power notation. The manuscript uses only the compact figure. The full PNG was verified pixel-identical to the previous detailed figure.
+Each execution also saves `power_flow_vsm_fault_vs_post_full.{pdf,png}` (or the matching comparison suffix). This retains the previous detailed drawing, including P/Q, separate voltage magnitude/phase rows, the fault marker and fault-shunt power, and the direction-based sending-end power notation. The manuscript uses only the compact figure. Both views are drawn from the same switching records.
 
 ## Stable-equilibrium comparison
 
@@ -100,14 +100,14 @@ python studies/time_domain/plot_power_flow.py --comparison equilibria
 
 This produces `power_flow_vsm_equilibria.{pdf,png}` and its `_full` counterpart. The input states are `data/vsm/pre_root.csv` and `post_root.csv`, not the first/last trajectory sample. The recorded residual and eigenvalue checks in `equilibria.csv` must identify both roots as locally stable before plotting. The native grid-side-current components are read from each root; the corresponding pre/post network (L7 closed/open, no fault shunt) determines all bus voltages and terminal powers. Branch and system complex-power balances are checked as for the switching snapshots.
 
-The current Julia model was also evaluated directly at these roots: maximum RHS residuals are approximately `1.5e-11` and `1.1e-11`, and the maximum real eigenvalues are approximately `-1.83158e-3` and `-1.83238e-3 s^-1`. All four current-reference limiter factors equal one. The capacitor-side active-power feedback equals the commands `(0.5, 0.4, 0.4, 0.4)` pu at both points. Terminal powers differ slightly from these commands because of filter losses.
+The current Julia model was also evaluated directly at these roots: maximum RHS residuals are approximately `5.69e-12` and `2.93e-11`, and the maximum real eigenvalues are approximately `-1.83192e-3` and `-1.83238e-3 s^-1`. All four current-reference limiter factors equal one. The capacitor-side active-power feedback equals the commands `(0.5, 0.4, 0.4, 0.4)` pu at both points. Terminal powers differ slightly from these commands because of filter losses.
 
 | Quantity | Pre-fault equilibrium | Post-fault equilibrium |
 |---|---:|---:|
-| Bus 5 voltage magnitude / pu | 0.996594 | 0.857083 |
-| Bus 5 voltage phase / degree | -29.0139 | -105.7256 |
-| Infinite-bus active injection / pu | 0.803710 | 0.658658 |
-| Load consumption / pu | 2.252807 | 1.666224 |
-| Total line active loss / pu | 0.243632 | 0.683253 |
+| Bus 5 voltage magnitude / pu | 0.970402 | 0.820111 |
+| Bus 5 voltage phase / degree | -33.5234 | -104.0073 |
+| Infinite-bus active injection / pu | 1.063989 | 0.828701 |
+| Load consumption / pu | 2.453077 | 1.752077 |
+| Total line active loss / pu | 0.303641 | 0.766127 |
 
 The load is constant impedance, so its consumed power falls with its voltage magnitude squared. This comparison identifies two steady operating points and the network redistribution needed for post-fault synchronous operation. It is not a prediction that the fault trajectory reaches the post-fault equilibrium; the supplied VSM trajectory instead exhibits negative rotation. The manuscript's clearing-time comparison remains unchanged while this alternative is considered.

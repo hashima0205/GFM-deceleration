@@ -1,4 +1,4 @@
 stage,differential_jump,washout_jump,accepted_internal_steps,rejected_internal_steps
 pre,0.0,0.0,200,0
-fault,0.0,0.0,501,17
-post,0.0,0.0,1154490,10596
+fault,0.0,0.0,455,19
+post,0.0,0.0,1331302,13629

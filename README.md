@@ -6,7 +6,7 @@ Four grid-forming inverters in an eight-bus network are compared under Droop and
 
 <p align="center"><img src="docs/figures/system.png" alt="Eight-bus network and GFM model" width="520"></p>
 
-The fault is represented at the Bus 4 end of L7. The reference Droop/VSM runs apply it at 1.00 s and clear it at 1.15 s by removing the shunt and opening L7.
+The fault is represented at the Bus 4 end of L7. The reference Droop/VSM runs apply it at 1.00 s and clear it at 1.10 s by removing the shunt and opening L7.
 
 ## Paper and code
 
@@ -17,7 +17,7 @@ The fault is represented at the Bus 4 end of L7. The reference Droop/VSM runs ap
 
 `studies/` contains these two studies. Each keeps its own scripts, numerical results in `data/`, and plots in `figures/`. Shared equations, physical parameters, solver settings are in [models](models/). The [complete model specification](docs/model.md) gives the equations, line impedances, controller parameters, switching and initialization in one page.
 
-The current model uses rounded network parameters: L2/L3 admittance magnitudes 5.03/1.00 pu and load conductance 2.27 pu. The included numerical data and figures still use the preceding parameters; regenerate time-domain results before using them to evaluate the rounded settings. The supplied Basin figure also predates this change.
+The shared model uses L2/L3 admittance magnitudes of 5.03/1.19 pu and a Bus 5 load conductance of 2.605 pu. The time-domain data and figures are computed with these parameters. The supplied Basin figure retains its own provenance in the basin study guide.
 
 The Basin study can generate its own regular grid and equilibria from the current model, then plot each cell's computed outcome. It observes each point for 30 s and extends unresolved points to 60 s. The previously supplied 376-point manuscript figure and existing data are retained separately; their original point/trajectory archive is still unavailable.
 
@@ -66,7 +66,7 @@ For time-domain studies, `compute_time_domain.jl` saves numerical results to `da
 | Droop/VSM time responses | [Time-domain study](studies/time_domain/), `cases.csv`, `data/droop_fast`, `data/droop_slow`, `data/vsm` | [Time-response PDF](studies/time_domain/figures/time_response_angle.pdf) | `python studies/time_domain/plot_time_series.py` |
 | VSM electrical responses | Time-domain `data/vsm/observations.csv.gz` | [VSM voltage/current/power PDF](studies/time_domain/figures/vsm_electrical_response.pdf) | `python studies/time_domain/plot_time_series.py` |
 | Combined four-panel time-response layout (candidate) | Time-domain `data/droop_fast`, `data/droop_slow`, `data/vsm` | [Two-column PDF](studies/time_domain/figures/time_response_overview.pdf) | `python studies/time_domain/plot_time_series.py --layout wide` |
-| VSM power flows across fault clearing | Time-domain `data/vsm/observations.csv.gz`, stage-exact records at 1.15 s | [Compact PDF](studies/time_domain/figures/power_flow_vsm_fault_vs_post.pdf); [full reference](studies/time_domain/figures/power_flow_vsm_fault_vs_post_full.pdf) | `python studies/time_domain/plot_power_flow.py` |
+| VSM power flows across fault clearing | Time-domain `data/vsm/observations.csv.gz`, stage-exact records at 1.10 s | [Compact PDF](studies/time_domain/figures/power_flow_vsm_fault_vs_post.pdf); [full reference](studies/time_domain/figures/power_flow_vsm_fault_vs_post_full.pdf) | `python studies/time_domain/plot_power_flow.py` |
 | Stable-equilibrium power-flow comparison (candidate) | Time-domain `data/vsm/pre_root.csv`, `post_root.csv`, `equilibria.csv` | [Compact PDF](studies/time_domain/figures/power_flow_vsm_equilibria.pdf); [full reference](studies/time_domain/figures/power_flow_vsm_equilibria_full.pdf) | `python studies/time_domain/plot_power_flow.py --comparison equilibria` |
 | VSM basin grid / fault duration | [Basin study](studies/basin/), `data/vsm/` | New output: `vsm_basin_grid.pdf`; [retained manuscript figure](studies/basin/figures/vsm_basin_fault_duration.pdf) | `python studies/basin/plot.py` after the Julia grid run |
 

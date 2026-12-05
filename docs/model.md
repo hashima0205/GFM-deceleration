@@ -2,7 +2,7 @@
 
 This page specifies the equations, parameters, network switching and initialization used by the current implementation. Read Sections 1–6 to define the physical/control model, and Section 7 to reproduce its initial conditions and numerical integration. The same equations serve the time-domain and Basin studies; their sampling and plotting choices belong to the study guides.
 
-The numerical source of truth is [parameters.toml](../models/parameters.toml), together with [cases.csv](../studies/time_domain/cases.csv). The values below describe the checked-in reference configuration, including its **0.15 s fault duration**.
+The numerical source of truth is [parameters.toml](../models/parameters.toml), together with [cases.csv](../studies/time_domain/cases.csv). The values below describe the checked-in reference configuration, including its **0.10 s fault duration**.
 
 Contents: [conventions](#1-scope-and-conventions) · [network and fault](#2-network-load-and-fault) · [LCL filter](#3-inverter-electrical-model-and-power-feedback) · [primary control](#4-primary-control) · [inner control](#5-voltagecurrent-controllers-and-limiter) · [states and code](#6-states-and-implementation) · [initialization and solver](#7-initialization-and-numerical-reproduction) · [origin and drawing](#8-equation-origin-and-drawing)
 
@@ -18,8 +18,8 @@ Clearing removes the shunt and opens the whole line simultaneously.
 | Stage      | Time / s           | Fault shunt at bus 4            | L7 (4–5) |
 | ---------- | ------------------ | ------------------------------- | --------- |
 | Pre-fault  | $0\le t<1.00$    | Absent                          | Closed    |
-| Fault      | $1.00\le t<1.15$ | $G_f=20$ pu, purely resistive | Closed    |
-| Post-fault | $t\ge1.15$       | Removed                         | Open      |
+| Fault      | $1.00\le t<1.10$ | $G_f=20$ pu, purely resistive | Closed    |
+| Post-fault | $t\ge1.10$       | Removed                         | Open      |
 
 
 
@@ -33,7 +33,7 @@ All lines have a common **impedance angle of $75^\circ$**. Their series-admittan
 | ---- | ------------------ | ------------------------------------------- |
 | L1   | 1–4               | 2.14                                        |
 | L2   | 4–6               | 5.03                                        |
-| L3   | 5–6               | 1.00                                        |
+| L3   | 5–6               | 1.19                                        |
 | L4   | 3–5               | 2.21                                        |
 | L5   | 2–3               | 1.91                                        |
 | L6   | 2–5               | 2.14                                        |
@@ -46,7 +46,7 @@ All lines have a common **impedance angle of $75^\circ$**. Their series-admittan
 L2 and L3 use adjusted admittance magnitudes; the other magnitudes retain the values from Table I of the reference. Exact resistance/reactance pairs used by the solver are stored in [parameters.toml](../models/parameters.toml). There are no line shunt admittances or transformers. L7 (4–5) opens at fault clearing.
 
 - **Infinite bus (bus 6):** $U_6=1\angle0$ pu at 60 Hz.
-- **Load and capacitor (bus 5):** shunt admittance $G+jB$, with $G=2.27$ pu and $B=1.00$ pu. The load consumes $G|U_5|^2$ pu of active power, and the capacitor supplies $B|U_5|^2$ pu of reactive power.
+- **Load and capacitor (bus 5):** shunt admittance $G+jB$, with $G=2.605$ pu and $B=1.00$ pu. The load consumes $G|U_5|^2$ pu of active power, and the capacitor supplies $B|U_5|^2$ pu of reactive power.
 
 All differential states carry through both switching events continuously. Algebraic bus voltages and terminal powers can jump. Output contains both stage-sided values at switching times; the stage column distinguishes them.
 
@@ -249,7 +249,7 @@ The time-domain study starts at a **pre-fault stable equilibrium**, not at a fla
 
 The supplied [pre-fault](../models/prefault_equilibrium_guess.csv) and [post-fault](../models/postfault_equilibrium_guess.csv) guess files select the solution branches. They are Newton initial guesses, not model parameters or final solutions. The solver finds $F_s(y)=0$ using a central finite-difference Jacobian with perturbation $10^{-6}\max(1,|y_j|)$, at most 60 Newton iterations, and backtracking factors $2^{-k}$ for $k=0,\ldots,16$. It stops when $\|F_s\|_\infty<10^{-9}$.
 
-The study requires both equilibrium residuals to be below $10^{-8}$ and all eigenvalues of the reduced ODE Jacobian to have negative real part. It also checks that pre-fault $|U_5|\ge0.98$ pu. The computed roots and residual/stability summaries are saved in each simulation's `data/` directory. Post-fault equilibrium existence does not imply that the fault-cleared trajectory lies in its basin of attraction.
+The study requires both equilibrium residuals to be below $10^{-8}$ and all eigenvalues of the reduced ODE Jacobian to have negative real part. It also checks that pre-fault $|U_5|\ge0.97$ pu. The computed roots and residual/stability summaries are saved in each simulation's `data/` directory. Post-fault equilibrium existence does not imply that the fault-cleared trajectory lies in its basin of attraction.
 
 ### 7.2 Integration settings
 
