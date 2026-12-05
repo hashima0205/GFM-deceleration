@@ -173,32 +173,59 @@ function trajectories(base, initial, target, settings, dir)
              ["b$(b)_classification" for b in BUS]),records)
 end
 
-function main()
+function run_settings(preset)
     settings = deepcopy(BASIN_SETTINGS)
-    selection = [settings["case"]]
-    mode = "all"
-    output = joinpath(@__DIR__,"data")
-    i = 1
-    while i <= length(ARGS)
-        a = ARGS[i]
-        i += 1
-        i <= length(ARGS) || error("Missing value for $a")
-        v = ARGS[i]
-        if a == "--case"; selection = split(v,',')
-        elseif a == "--mode"; mode = v
-        elseif a == "--data"; output = abspath(v)
-        elseif a == "--horizon"; settings["horizon_s"] = parse(Float64,v)
-        elseif a == "--max-horizon"; settings["max_horizon_s"] = parse(Float64,v)
-        elseif a == "--nx"; settings["grid"]["angle_cells"] = parse(Int,v)
-        elseif a == "--ny"; settings["grid"]["frequency_cells"] = parse(Int,v)
-        else; error("Unknown argument $a; use --case, --mode, --data, --horizon, --max-horizon, --nx, --ny")
-        end
-        i += 1
+    paper = pop!(settings, "paper")
+    if preset == "paper"
+        merge!(settings["grid"], pop!(paper, "grid"))
+        merge!(settings, paper)
+    elseif preset != "default"
+        error("Use --preset default or paper")
     end
+    settings
+end
+
+function section_config(base, settings)
+    haskey(settings, "physical") || return base
+    physical = settings["physical"]
+    y3, load_G = physical["L3_admittance_pu"], physical["load_G_pu"]
+    isfinite(y3) && y3 > 0 || error("L3 admittance must be positive and finite")
+    isfinite(load_G) && load_G >= 0 || error("Load conductance must be nonnegative and finite")
+    lines = copy(base.lines)
+    # Scale resistance and reactance together to preserve the impedance angle.
+    lines[3,:] .*= inv(y3 * hypot(lines[3,1], lines[3,2]))
+    Config(base.control, base.mp, base.taup, base.H, base.D1, base.D2, base.wd, base.machines,
+           lines, load_G, base.B, base.faultG, base.fault_on, base.clearing)
+end
+
+function main(args=ARGS)
+    allowed = ("--preset", "--case", "--mode", "--data", "--horizon", "--max-horizon", "--nx", "--ny")
+    options = Dict{String,String}()
+    for i in 1:2:length(args)
+        flag = args[i]
+        flag in allowed || error("Unknown argument $flag; use $(join(allowed, ", "))")
+        i < length(args) || error("Missing value for $flag")
+        options[flag] = args[i+1]
+    end
+    preset = get(options, "--preset", "default")
+    settings = run_settings(preset)
+    selection = split(get(options, "--case", settings["case"]), ',')
+    mode = get(options, "--mode", "all")
+    default_output = joinpath(@__DIR__, preset == "paper" ? "data_paper" : "data")
+    output = abspath(get(options, "--data", default_output))
+    grid = settings["grid"]
+    for (flag, table, key, value_type) in (
+        ("--horizon", settings, "horizon_s", Float64),
+        ("--max-horizon", settings, "max_horizon_s", Float64),
+        ("--nx", grid, "angle_cells", Int),
+        ("--ny", grid, "frequency_cells", Int),
+    )
+        haskey(options, flag) && (table[key] = parse(value_type, options[flag]))
+    end
+
     mode in ("all","section","trajectories") || error("Use --mode all, section or trajectories")
     0 < settings["horizon_s"] <= settings["max_horizon_s"] || error("Require 0 < horizon <= max-horizon")
     settings["section_save_s"] > 0 || error("section_save_s must be positive")
-    grid = settings["grid"]
     all(grid[k] >= 1 for k in ("angle_cells","frequency_cells")) || error("Grid dimensions must be positive")
     grid["angle_min_rad"] < grid["angle_max_rad"] || error("Invalid angle bounds")
     grid["frequency_min_hz"] < grid["frequency_max_hz"] || error("Invalid frequency bounds")
@@ -210,8 +237,9 @@ function main()
     for row in rows
         row["case"] in selection || continue
         dir = joinpath(output,row["case"])
-        prepare_output(dir,row; kind="basin",section="studies/basin/settings.toml",options=Dict("mode"=>mode,"effective_settings"=>settings))
-        c = load_config(PARAMETERS_FILE,row)
+        c = section_config(load_config(PARAMETERS_FILE, row), settings)
+        prepare_output(dir,row; kind="basin",section="studies/basin/settings.toml",
+                       options=Dict("mode"=>mode,"preset"=>preset,"effective_settings"=>settings))
         initial,target = equilibria(c,row,dir)
         # Compile the common solver before starting threaded cell calculations.
         warmup = @elapsed solvepart(target,make_stage(c,"post"),0.,.01; strict=settings["strict"],step=.01)
